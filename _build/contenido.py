@@ -206,6 +206,7 @@ LANDINGS = [
     "description": "Llena mesas todo el año: contenido, redes, Meta Ads, Google Ads y SEO local para restaurantes de Mallorca, con una periodista mallorquina.",
     "h1": "Marketing para restaurantes en Mallorca",
     "service_type": "Marketing para restaurantes", "audience": "Restaurantes independientes",
+    "video_slot": "Vídeo de restaurantes",
     "answer": ("Ayudamos a restaurantes independientes de Mallorca a llenar mesas en temporada y fuera de ella. "
                "Creamos su contenido, gestionamos sus redes, lanzamos campañas en Meta Ads y Google Ads y cuidamos su ficha de Google, "
                "para que sean la primera opción tanto del turista como de quien busca dónde cenar esta noche."),
@@ -254,6 +255,7 @@ LANDINGS = [
     "description": "Más reservas directas para hoteles boutique y agroturismos en Mallorca: contenido, redes, newsletters, Google Ads, SEO y prensa.",
     "h1": "Marketing para hoteles y agroturismos en Mallorca",
     "service_type": "Marketing hotelero", "audience": "Hoteles boutique, hoteles independientes y agroturismos",
+    "video_slot": "Vídeo de hoteles y agroturismos",
     "og": "mar-fabregas-maar-studio-revista",
     "answer": ("Ayudamos a hoteles boutique, hoteles independientes y agroturismos de Mallorca a conseguir más reservas directas "
                "y a llenar también los meses de temporada media y baja. Contenido, redes, newsletters, Google Ads, SEO, influencers y prensa, "
@@ -270,9 +272,9 @@ LANDINGS = [
              {"title": "SEO local y Google", "href": "/seo-local/", "price": f"Desde {P_SEO_MES} €/mes",
               "text": "Ficha de Google, reseñas y contenido para aparecer cuando buscan dónde alojarse en tu zona de Mallorca."},
          ]},
-        {"title": "Newsletters para huéspedes", "id": "newsletters",
+        {"title": "Newsletters para huéspedes", "id": "newsletters", "slot": "Foto de hotel: habitación o desayuno",
          "html": "<p>Tus antiguos huéspedes son tu mejor público. Preparamos newsletters cuidadas, en su idioma, con novedades de temporada, experiencias y motivos para volver a reservar directamente contigo, sin pasar por una OTA.</p>"},
-        {"title": "Marketing para agroturismos y hoteles de interior", "id": "agroturismos",
+        {"title": "Marketing para agroturismos y hoteles de interior", "id": "agroturismos", "slot": "Foto de agroturismo: finca o piscina",
          "html": "<p>Cada vez más agroturismos abren todo el año. Para llenarlos fuera del verano hay que contar lo que los hace únicos: el paisaje, la finca, la cocina de producto, la calma y las experiencias de interior, como senderismo, ciclismo o gastronomía.</p>",
          "list": ["Contenido que enseña la finca en cada estación, no solo en agosto.",
                   "SEO para búsquedas como «agroturismo en Mallorca con piscina» o «hotel rural en la Serra de Tramuntana».",
@@ -358,7 +360,7 @@ LANDINGS = [
     "sections": [
         {"title": "Meta Ads: Instagram y Facebook", "id": "meta-ads", "image": ("burc-mallorca-gyozas", "Bandeja de gyozas de Burc, contenido usado en campañas de Meta Ads"),
          "html": "<p>Con Meta Ads llevamos tu mejor contenido a quien todavía no te conoce: turistas que ya están en la isla o que planean su viaje, y residentes de tu zona. Ideal para aperturas, temporadas, eventos y menús especiales.</p>"},
-        {"title": "Google Ads", "id": "google-ads",
+        {"title": "Google Ads", "id": "google-ads", "slot": "Captura o foto de campaña",
          "html": "<p>Con Google Ads apareces cuando alguien busca activamente: «restaurante en Palma», «hotel boutique en Sóller», «agroturismo con piscina en Mallorca». Es la forma más directa de captar reservas en tu web.</p>"},
         {"title": "Cómo trabajamos las campañas", "id": "metodo",
          "list": ["Definimos el objetivo: reservas, llamadas, visitas o seguidores.",

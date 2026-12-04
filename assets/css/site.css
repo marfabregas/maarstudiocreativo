@@ -158,3 +158,8 @@ figure figcaption{font-size:.8rem;color:var(--cocoa);margin-top:.4rem}
 .legal th,.legal td{border:1px solid rgba(108,86,67,.25);padding:.5rem;text-align:left}
 .legal .intro-box,.legal .contact-box{background:var(--cream);padding:1.25rem;border-radius:var(--radius);margin:1.5rem 0}
 .legal h3{margin-top:1.5rem}
+/* Huecos de la vista previa */
+.slot{border:2px dashed var(--cocoa);background:repeating-linear-gradient(45deg,var(--cream),var(--cream) 12px,#ebe1d2 12px,#ebe1d2 24px);color:var(--cocoa);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.35rem;padding:1rem;border-radius:var(--radius);width:100%;font-size:.85rem}
+.slot strong{font-size:.95rem;color:var(--navy)}
+.slot__icon{font-size:1.6rem;line-height:1}
+.slot-tag{position:absolute;top:1rem;right:1rem;z-index:2;background:rgba(250,248,245,.92);color:var(--navy);border:2px dashed var(--cocoa);padding:.5rem .8rem;font-size:.8rem;max-width:20rem;border-radius:var(--radius)}

@@ -9,6 +9,10 @@ from datetime import date
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Vista previa: PREVIEW=/ruta python3 _build/build.py genera una copia navegable con rutas relativas
+# y huecos marcados para las fotos y vídeos pendientes. No toca los archivos del repositorio.
+PREVIEW = os.environ.get("PREVIEW", "")
+OUT = PREVIEW or ROOT
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import contenido as C  # noqa: E402
 
@@ -23,6 +27,15 @@ def dims(name, w):
         with Image.open(os.path.join(ROOT, "assets/img", f"{name}-{w}.webp")) as im:
             _dims[key] = im.size
     return _dims[key]
+
+
+def slot(label, detail, kind="foto", ratio="4/5"):
+    """Hueco para material pendiente: solo se ve en la vista previa."""
+    if not PREVIEW:
+        return ""
+    icon = "▶" if kind == "video" else "◻"
+    return (f'<div class="slot" style="aspect-ratio:{ratio}"><span class="slot__icon">{icon}</span>'
+            f'<strong>{e(label)}</strong><span>{e(detail)}</span></div>')
 
 
 def img(name, alt, sizes="(min-width: 900px) 50vw, 100vw", eager=False, cls=""):
@@ -215,6 +228,10 @@ def cta_html(title=None, text=None):
 def case_html(key, heading="h3"):
     c = C.CASES[key]
     gal = "".join(f"<figure>{img(n, a, sizes='(min-width: 900px) 25vw, 50vw')}</figure>" for n, a in c["photos"])
+    if PREVIEW and not c["photos"]:
+        gal = "".join(slot(f"Foto {i} de {c['name']}", "Pendiente de recibir", ratio="2/3") for i in range(1, 4))
+    if PREVIEW:
+        gal += slot(f"Reel de {c['name']}", "Vídeo vertical 9:16, se reproduce al pulsar", "video", "2/3")
     return f'''<article class="case" id="{key}"><div class="case__head">
 <div><span class="case__tag">{e(c["tag"])}</span><{heading}>{e(c["name"])}</{heading}><p>{e(c["tagline"])}</p></div>
 <div><p>{c["text"]}</p>{f'<p class="note">Servicios: {e(c["services"])}</p>' if c["services"] else ""}</div></div>
@@ -244,11 +261,38 @@ def cards(items, cls="grid--3"):
     return f'<div class="grid {cls}">' + "".join(out) + "</div>"
 
 
+def relativize(html_text, path):
+    import re
+    depth = 0 if path == "/" or path.endswith(".html") and path.count("/") == 1 else path.strip("/").count("/") + 1
+    pre = "../" * depth
+
+    def fix(u):
+        if u.startswith("//"):
+            return u
+        frag = ""
+        if "#" in u:
+            u, frag = u.split("#", 1)
+            frag = "#" + frag
+        u = u.lstrip("/")
+        if u == "" or u.endswith("/"):
+            u += "index.html"
+        return pre + u + frag
+    html_text = re.sub(r'(href|src|poster|action)="(/[^"]*)"', lambda m: f'{m.group(1)}="{fix(m.group(2))}"', html_text)
+    html_text = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + re.sub(r'(?<![\w.])/(assets/\S+)', lambda n: pre + n.group(1), m.group(1)) + '"', html_text)
+    banner = ('<div style="background:#4B0100;color:#FAF8F5;text-align:center;font-size:.85rem;padding:.5rem 1rem">'
+              'Vista previa sin publicar · los recuadros marcados son fotos y vídeos pendientes</div>')
+    html_text = html_text.replace("<body>", "<body>" + banner, 1)
+    html_text = html_text.replace('<form class="form"', '<form class="form" onsubmit="event.preventDefault();this.querySelector(\'button\').textContent=\'En la vista previa el formulario no se envía\'"')
+    return html_text
+
+
 def write(path, content):
+    if PREVIEW:
+        content = relativize(content, path)
     rel = path.strip("/")
-    out = os.path.join(ROOT, rel, "index.html") if not rel.endswith(".html") else os.path.join(ROOT, rel)
+    out = os.path.join(OUT, rel, "index.html") if not rel.endswith(".html") else os.path.join(OUT, rel)
     if path == "/":
-        out = os.path.join(ROOT, "index.html")
+        out = os.path.join(OUT, "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write(content)
@@ -265,7 +309,8 @@ def hero_media():
         return (f'<video autoplay muted loop playsinline preload="metadata" poster="{poster}" aria-hidden="true">'
                 f'<source src="{v["mobile"]}" type="video/mp4" media="(max-width: 767px)">'
                 f'<source src="{v["desktop"]}" type="video/mp4"></video>')
-    return img(C.HOME["poster"], C.HOME["poster_alt"], sizes="100vw", eager=True)
+    tag = ('<div class="slot-tag">▶ Hueco para el vídeo de portada · horizontal 1920×1080 y vertical 720×1280, sin sonido, 8-15 s</div>' if PREVIEW else "")
+    return img(C.HOME["poster"], C.HOME["poster_alt"], sizes="100vw", eager=True) + tag
 
 
 def build_home():
@@ -318,6 +363,9 @@ def build_landing(p):
             inner += '<ul class="list">' + "".join(f"<li>{x}</li>" for x in s["list"]) + "</ul>"
         if s.get("cards"):
             inner += cards(s["cards"], s.get("grid", "grid--3"))
+        if PREVIEW and s.get("slot") and not s.get("image"):
+            secs.append(f'<section class="{cls}" id="{s.get("id", "")}"><div class="wrap split{" split--rev" if i % 2 else ""}"><div><h2>{e(s["title"])}</h2>{inner}</div><div>{slot(s["slot"], "Pendiente de recibir")}</div></div></section>')
+            continue
         if s.get("image"):
             n, a = s["image"]
             secs.append(f'<section class="{cls}" id="{s.get("id", "")}"><div class="wrap split{" split--rev" if i % 2 else ""}"><div><h2>{e(s["title"])}</h2>{inner}</div><div>{img(n, a)}</div></div></section>')
@@ -335,6 +383,7 @@ def build_landing(p):
     body = f'''<section class="page-hero"><div class="wrap">{crumbs_html(crumbs)}<span class="eyebrow">{e(p["eyebrow"])}</span><h1>{e(p["h1"])}</h1>
 <p class="lead">{p["answer"]}</p>
 <div class="btns"><a class="btn" href="/contacto/">Agenda una llamada</a>{f'<a class="btn btn--ghost" href="#precios">Ver precios</a>' if p.get("prices") else ''}</div></div></section>
+{f'<section class="section"><div class="wrap">{slot(p["video_slot"], "Vídeo de cabecera horizontal 16:9, sin sonido, en bucle", "video", "16/9")}</div></section>' if PREVIEW and p.get("video_slot") else ""}
 {"".join(secs)}
 {prices}
 {cases}
@@ -440,5 +489,6 @@ if __name__ == "__main__":
     build_legal()
     build_404()
     indexable = ["/"] + [p["path"] for p in C.LANDINGS] + ["/contacto/"] + (["/blog/"] if C.BLOG["posts"] else [])
-    build_sitemap(indexable)
-    build_llms()
+    if not PREVIEW:
+        build_sitemap(indexable)
+        build_llms()
