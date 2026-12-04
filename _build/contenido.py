@@ -21,7 +21,7 @@ NAV_SERVICES = [
 ]
 
 FOOTER_ABOUT = ("Agencia de marketing boutique en Mallorca para restaurantes y hoteles con personalidad. "
-                "Contenido, redes, publicidad online, SEO local e influencers, en castellano, catalán, inglés y otros idiomas con traductores.")
+                "Contenido, redes sociales, publicidad online y SEO local con una sola estrategia.")
 
 CTA = {
     "title": "¿Hablamos de tu temporada?",
@@ -147,6 +147,7 @@ HOME = {
     "description": "Agencia de marketing boutique en Mallorca para restaurantes y hoteles: contenido, redes, Meta Ads, Google Ads, SEO local e influencers.",
     "eyebrow": "Agencia de marketing boutique · Mallorca",
     "h1": "Agencia de marketing para restaurantes y hoteles en Mallorca",
+    "h1_html": "Agencia de marketing para <em>restaurantes y hoteles</em> en Mallorca",
     "lead": "Para que seas la primera opción, tanto para el turista que planea su viaje como para quien busca dónde cenar esta noche.",
     "poster": "mallorca-restaurant-week-palma-catedral",
     "poster_alt": "Terraza con vistas a la Catedral de Palma, Mallorca",
@@ -156,10 +157,11 @@ HOME = {
                "restaurantes, hoteles y agroturismos. Creamos el contenido, gestionamos tus redes sociales y lanzamos campañas en Meta Ads y Google Ads. "
                "Trabajamos con un número limitado de proyectos para dedicar a cada uno el tiempo que merece."),
     "sectors_title": "Especialistas en hostelería",
+    "marquee": ["Restaurantes", "Hoteles", "Agroturismos", "Beach clubs", "Mallorca"],
     "sectors": [
-        {"title": "Restaurantes", "href": "/restaurantes/", "more": "Marketing para restaurantes",
+        {"title": "Restaurantes", "href": "/restaurantes/", "more": "Marketing para restaurantes", "image": ("izakaya-palma-cena", "Clienta cenando en el restaurante Izakaya de Palma"),
          "text": "Restaurantes de autor, con concepto o pequeños grupos que quieren llenar mesas en temporada y fuera de ella, con el turista en temporada alta y con el cliente local todo el año."},
-        {"title": "Hoteles y agroturismos", "href": "/hoteles-y-agroturismos/", "more": "Marketing para hoteles y agroturismos",
+        {"title": "Hoteles y agroturismos", "href": "/hoteles-y-agroturismos/", "more": "Marketing para hoteles y agroturismos", "image": ("mallorca-restaurant-week-palma-catedral", "Terraza con vistas a la Catedral de Palma"), "slot": "Foto de hotel o agroturismo",
          "text": "Hoteles boutique y agroturismos que quieren más reservas directas y una imagen a la altura de la experiencia que ofrecen."},
     ],
     "services_title": "Encuentra lo que buscas en una sola agencia",
@@ -214,6 +216,7 @@ HOME = {
 LANDINGS = [
 {
     "path": "/restaurantes/", "crumb": "Restaurantes", "eyebrow": "Restaurantes en Mallorca",
+    "hero": "mallorca-restaurant-week-restaurante", "hero_alt": "Interior de un restaurante de Mallorca",
     "title": "Marketing para restaurantes en Mallorca | Maar Studio Creativo",
     "description": "Llena mesas todo el año: contenido, redes, Meta Ads, Google Ads y SEO local para restaurantes de Mallorca, de la mano de una periodista.",
     "h1": "Marketing para restaurantes en Mallorca",
