@@ -193,8 +193,8 @@ def layout(path, title, description, body, schemas, noindex=False, og_image="mar
 <link rel="icon" href="/assets/img/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
 <meta name="theme-color" content="#13273D">
-<link rel="preload" href="/assets/fonts/noto-serif-display-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/be-vietnam-pro-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/noto-serif-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/be-vietnam-pro-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 {"".join(ld(s) for s in schemas)}
 </head>

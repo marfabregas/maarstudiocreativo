@@ -147,7 +147,7 @@ HOME = {
     "description": "Agencia de marketing boutique en Mallorca para restaurantes y hoteles: contenido, redes, Meta Ads, Google Ads, SEO local e influencers.",
     "eyebrow": "Agencia de marketing boutique · Mallorca",
     "h1": "Agencia de marketing para restaurantes y hoteles en Mallorca",
-    "h1_html": "Agencia de marketing para <em>restaurantes y hoteles</em> en Mallorca",
+    "h1_html": "Agencia de marketing para restaurantes y hoteles en Mallorca",
     "lead": "Para que seas la primera opción, tanto para el turista que planea su viaje como para quien busca dónde cenar esta noche.",
     "poster": "mallorca-restaurant-week-palma-catedral",
     "poster_alt": "Terraza con vistas a la Catedral de Palma, Mallorca",
