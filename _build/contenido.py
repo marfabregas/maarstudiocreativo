@@ -1,0 +1,461 @@
+# -*- coding: utf-8 -*-
+"""Textos de la web. Edita aquí y ejecuta: python3 _build/build.py"""
+
+SITE = {
+    "name": "Maar Studio Creativo",
+    "url": "https://maarstudiocreativo.com",
+    "phone": "+34 608 46 38 78",
+    "email": "marfabregas@maarstudiocreativo.com",
+    "whatsapp": "https://wa.me/34608463878?text=Hola%20Maar%2C%20me%20gustar%C3%ADa%20hablar%20de%20mi%20proyecto",
+    "instagram": "https://www.instagram.com/maarstudio__/",
+    "linkedin": "https://www.linkedin.com/in/marf%C3%A0bregas/",
+    # Cuando tengas Cal.com o Calendly, pega aquí el enlace y el botón de la página de contacto lo usará.
+    "booking_url": "",
+    "same_as": ["https://www.instagram.com/maarstudio__/", "https://www.linkedin.com/in/marf%C3%A0bregas/"],
+}
+
+NAV_SERVICES = [
+    ("/redes-sociales-contenido-influencers/", "Redes sociales, contenido e influencers"),
+    ("/publicidad-online/", "Publicidad online: Meta Ads y Google Ads"),
+    ("/seo-local/", "SEO local"),
+]
+
+FOOTER_ABOUT = ("Estudio boutique de marketing en Mallorca para restaurantes y hoteles con personalidad. "
+                "Contenido, redes, publicidad online, SEO local e influencers, en castellano, catalán e inglés.")
+
+CTA = {
+    "title": "¿Hablamos de tu temporada?",
+    "text": "Trabajamos con un número limitado de proyectos para dedicar a cada uno el tiempo que merece. Cuéntanos qué necesitas y te decimos con sinceridad si encajamos.",
+}
+
+ABOUT = {
+    "title": "Una periodista mallorquina detrás de cada proyecto",
+    "html": ("<p>Maar Studio Creativo nace de Mar Fàbregas, periodista de formación y mallorquina. Antes de fundar el estudio, "
+             "trabajó en comunicación y marketing turístico para empresas hoteleras de lujo de la isla: conoce el sector desde dentro, "
+             "con sus temporadas, sus clientes y su ritmo.</p>"
+             "<p>Esa mirada de periodista es la base del estudio: encontrar la historia de cada negocio y contarla bien, "
+             "en el canal adecuado y en el idioma de cada cliente. Por eso trabajamos con pocos proyectos a la vez "
+             "y nos implicamos en todo el recorrido, desde que alguien descubre el restaurante o el hotel hasta que reserva y vuelve.</p>"),
+    "schema": "Periodista mallorquina especializada en marketing para restauración y hotelería. Ha trabajado en comunicación turística para empresas hoteleras de lujo de Mallorca.",
+}
+
+# ---------------- Casos ----------------
+CASES = {
+    "mallorca-restaurant-week": {
+        "name": "Mallorca Restaurant Week", "tag": "Restauración · Evento gastronómico",
+        "tagline": "Uno de los grandes encuentros gastronómicos de la isla, con una selección de los restaurantes más destacados de Mallorca.",
+        "text": "Para la edición de 2026 gestionamos toda la presencia digital: estrategia en redes sociales, planificación y gestión de campañas en Meta Ads. Una comunicación pensada para ampliar el alcance del evento y llevar a cada restaurante participante a su público.",
+        "services": "estrategia de redes sociales, gestión de redes y Meta Ads",
+        "photos": [("mallorca-restaurant-week-restaurante", "Interior de un restaurante participante en Mallorca Restaurant Week 2026"),
+                   ("mallorca-restaurant-week-vieira", "Vieira emplatada en un restaurante de Mallorca Restaurant Week"),
+                   ("mallorca-restaurant-week-palma-catedral", "Terraza con vistas a la Catedral de Palma durante Mallorca Restaurant Week"),
+                   ("mallorca-restaurant-week-plato", "Plato de pescado crudo con salsa amarilla en Mallorca Restaurant Week")],
+    },
+    "izakaya": {
+        "name": "Izakaya", "tag": "Restauración · Cocina japonesa en Palma",
+        "tagline": "Alta gastronomía japonesa en el corazón de Palma.",
+        "text": "Creamos un universo de contenido que transmite la experiencia de Izakaya con una mirada cuidada y sensorial: no solo los platos, sino el carácter, el ritmo y la personalidad del restaurante antes del primer bocado.",
+        "services": "creación de contenido de foto y vídeo para redes",
+        "photos": [("izakaya-palma-tataki-atun", "Tataki de atún del restaurante japonés Izakaya en Palma"),
+                   ("izakaya-palma-cena", "Clienta cenando en el restaurante Izakaya de Palma"),
+                   ("izakaya-palma-pescado", "Pescado fresco sobre fondo dorado, sesión de contenido para Izakaya Palma"),
+                   ("izakaya-palma-sashimi", "Sashimi con flores comestibles en Izakaya Palma")],
+    },
+    "captain-hook": {
+        "name": "Captain Hook", "tag": "Restauración · Frente al mar",
+        "tagline": "Gastronomía con el mar como telón de fondo.",
+        "text": "Desarrollamos la estrategia de redes sociales, creamos el contenido y gestionamos las campañas de Meta Ads durante la temporada, para construir una presencia digital sólida y llegar tanto al turista como al público local.",
+        "services": "estrategia y gestión de redes, creación de contenido y Meta Ads",
+        "photos": [("captain-hook-terraza-mar", "Comensal en la terraza de Captain Hook junto al mar en Mallorca"),
+                   ("captain-hook-ensalada", "Ensalada y copa de vino en Captain Hook, Mallorca"),
+                   ("captain-hook-coctel", "Clienta con un cóctel en Captain Hook"),
+                   ("captain-hook-wrap", "Wrap servido en Captain Hook, sesión de contenido para redes")],
+    },
+    "burc": {
+        "name": "Burc", "tag": "Restauración · Temporada de verano",
+        "tagline": "Donde la gastronomía y el verano se encuentran.",
+        "text": "Gestionamos su presencia en redes sociales durante la temporada de verano, con contenido propio y campañas de Meta Ads para ampliar su alcance y reforzar su presencia digital.",
+        "services": "gestión de redes, creación de contenido y Meta Ads",
+        "photos": [("burc-mallorca-gyozas", "Bandeja de gyozas del restaurante Burc en Mallorca"),
+                   ("burc-mallorca-nachos", "Clienta probando unos nachos en Burc"),
+                   ("burc-mallorca-sesion-contenido", "Sesión de contenido para redes sociales en el restaurante Burc"),
+                   ("burc-mallorca-sandwich", "Sándwich y patatas del restaurante Burc")],
+    },
+    "nou": {
+        "name": "Nou", "tag": "Restauración · Hamburguesería",
+        "tagline": "Una hamburguesería con identidad propia.",
+        "text": "Creamos su universo de contenido y gestionamos campañas de Meta Ads, con una comunicación visual coherente con la marca y orientada a ampliar su presencia y su alcance.",
+        "services": "creación de contenido y Meta Ads",
+        "photos": [("nou-hamburgueseria-hamburguesa", "Hamburguesa con queso y patatas de la hamburguesería Nou"),
+                   ("nou-hamburgueseria-tacos", "Tacos servidos en Nou"),
+                   ("nou-hamburgueseria-clienta", "Clienta comiendo un taco en Nou"),
+                   ("nou-hamburgueseria-postre", "Postre en copa en la terraza de Nou")],
+    },
+    "the-battle-of-stars": {
+        "name": "The Battle of Stars", "tag": "Evento deportivo · Golf solidario",
+        "tagline": "Cuando el deporte se une por algo más grande.",
+        "text": "Desarrollamos y gestionamos la comunicación digital antes, durante y después del torneo, con una narrativa de contenido que trasladó la energía del evento a redes y dio visibilidad a la lucha contra la ELA y la esclerosis múltiple.",
+        "services": "comunicación digital, creación de contenido y gestión de redes",
+        "photos": [("the-battle-of-stars-golf-green", "Jugador en el green durante The Battle of Stars"),
+                   ("the-battle-of-stars-golf-jugador", "Golfista mirando el recorrido en The Battle of Stars"),
+                   ("the-battle-of-stars-golf-equipo", "Participantes celebrando en el campo de golf"),
+                   ("the-battle-of-stars-golf-jugadora", "Jugadora sonriendo en The Battle of Stars")],
+    },
+    "sa-roqueta": {
+        "name": "Sa Roqueta", "tag": "Moda · Boutique mediterránea",
+        "tagline": "Boutique familiar inspirada en el Mediterráneo.",
+        "text": "Desarrollamos su universo de contenido y gestionamos sus redes, con una narrativa visual que refleja el carácter mediterráneo de la marca, su estilo y su manera de entender la moda.",
+        "services": "creación de contenido y gestión de redes",
+        "photos": [("sa-roqueta-playa", "Sesión de moda de Sa Roqueta junto al mar en Mallorca"),
+                   ("sa-roqueta-boutique", "Fachada de la boutique Sa Roqueta"),
+                   ("sa-roqueta-moda", "Modelo con camisa de rayas de Sa Roqueta"),
+                   ("sa-roqueta-playa-moda", "Modelo con pantalón estampado en una playa de piedras")],
+    },
+}
+
+# ---------------- Precios ----------------
+P_REDES = 400
+P_SESION = 350
+P_INFLUENCERS = 500
+P_ADS = 250
+P_SEO_MES = 300
+P_SEO_PUESTA = 450
+P_PACK = 900
+
+# ---------------- Inicio ----------------
+HOME = {
+    "title": "Marketing para restaurantes y hoteles en Mallorca | Maar",
+    "description": "Estudio boutique de marketing en Mallorca para restaurantes y hoteles: contenido, redes, Meta Ads, Google Ads, SEO local e influencers.",
+    "eyebrow": "Estudio boutique de marketing · Mallorca",
+    "h1": "Marketing para restaurantes y hoteles en Mallorca",
+    "lead": "Para que seas la primera opción, tanto para el turista que planea su viaje como para quien busca dónde cenar esta noche.",
+    "poster": "mallorca-restaurant-week-palma-catedral",
+    "poster_alt": "Terraza con vistas a la Catedral de Palma, Mallorca",
+    # Coloca aquí los vídeos de portada cuando los tengas (MP4, sin sonido).
+    "video": {"desktop": "/assets/video/portada-1920.mp4", "mobile": "/assets/video/portada-movil-720.mp4"},
+    "answer": ("<strong>Maar Studio Creativo</strong> es un estudio boutique de marketing en Mallorca especializado en "
+               "restaurantes, hoteles y agroturismos independientes. Creamos el contenido, gestionamos las redes, "
+               "lanzamos las campañas en Meta Ads y Google Ads, cuidamos el SEO local y conectamos con influencers y prensa. "
+               "Trabajamos en castellano, catalán e inglés y con un número limitado de proyectos por temporada."),
+    "sectors_title": "Especialistas en hostelería",
+    "sectors": [
+        {"title": "Restaurantes", "href": "/restaurantes/", "more": "Marketing para restaurantes",
+         "text": "Restaurantes de autor, con concepto o pequeños grupos que quieren llenar mesas en temporada y fuera de ella, con el turista y con el público local."},
+        {"title": "Hoteles y agroturismos", "href": "/hoteles-y-agroturismos/", "more": "Marketing para hoteles y agroturismos",
+         "text": "Hoteles boutique, independientes y agroturismos que quieren más reservas directas y una imagen a la altura de la experiencia que ofrecen."},
+    ],
+    "services_title": "Todo el camino del cliente, en un solo estudio",
+    "services_lead": "Desde que alguien te descubre en Instagram o en Google hasta que reserva, vuelve y te recomienda.",
+    "services": [
+        {"title": "Redes sociales, contenido e influencers", "href": "/redes-sociales-contenido-influencers/", "price": f"Gestión de redes desde {P_REDES} €/mes",
+         "text": "Fotografía y vídeo propios, gestión de Instagram y TikTok, colaboraciones con creadores y relación con la prensa."},
+        {"title": "Publicidad online", "href": "/publicidad-online/", "price": f"Desde {P_ADS} €/mes de gestión",
+         "text": "Campañas en Meta Ads (Instagram y Facebook) y Google Ads orientadas a reservas, llamadas y visitas."},
+        {"title": "SEO local", "href": "/seo-local/", "price": f"Desde {P_SEO_MES} €/mes",
+         "text": "Ficha de Google, reseñas, web y contenido para aparecer en Google Maps y en las respuestas de la inteligencia artificial."},
+    ],
+    "why_title": "Lo que nos hace diferentes",
+    "why": [
+        ("Somos de aquí.", "Conocemos Mallorca, sus temporadas, su público local y al turista que llega cada año."),
+        ("Mirada de periodista.", "Buscamos la historia de tu negocio y la contamos como merece, también ante la prensa."),
+        ("Experiencia dentro del sector.", "Hemos trabajado en comunicación para hoteles de lujo de la isla."),
+        ("Todo el recorrido.", "Contenido, redes, publicidad, Google e influencers con una sola estrategia y un solo interlocutor."),
+        ("Pocos proyectos.", "Trabajamos con un número limitado de clientes por temporada para dedicarles tiempo de verdad."),
+        ("Tres idiomas.", "Castellano, catalán e inglés, para hablar a cada cliente en su idioma."),
+    ],
+    "steps_title": "Un proceso claro, de principio a fin",
+    "steps_lead": "Cada proyecto empieza por entender tu negocio, no por publicar.",
+    "steps": [
+        ("Conocernos", "Una primera llamada para entender tu negocio, tus clientes y tus objetivos de temporada."),
+        ("Estrategia", "Definimos mensajes, canales, calendario y presupuesto, con objetivos medibles."),
+        ("Producción", "Sesiones de foto y vídeo, textos, campañas y acciones con creadores o prensa."),
+        ("Medir y ajustar", "Informes claros cada mes y ajustes según lo que funciona."),
+    ],
+    "cases_title": "Proyectos recientes",
+    "cases_lead": "Algunos de los negocios con los que hemos trabajado en Mallorca.",
+    "cases": ["mallorca-restaurant-week", "izakaya", "captain-hook", "burc", "nou", "the-battle-of-stars", "sa-roqueta"],
+    "faqs": [
+        ("¿Qué hace Maar Studio Creativo?",
+         "Somos un estudio boutique de marketing en Mallorca especializado en restaurantes, hoteles y agroturismos. Creamos contenido, gestionamos redes sociales, hacemos campañas en Meta Ads y Google Ads, trabajamos el SEO local y organizamos acciones con influencers y prensa."),
+        ("¿Con qué tipo de negocios trabajáis?",
+         "Con restaurantes independientes y pequeños grupos de restauración, hoteles boutique e independientes, agroturismos y hoteles de interior, y beach clubs de Mallorca. No trabajamos con grandes cadenas ni con restauración de volumen."),
+        ("¿En qué zona trabajáis?",
+         "En toda Mallorca. Las sesiones de foto y vídeo las hacemos en tu negocio, y el resto del trabajo se coordina en persona o en remoto."),
+        ("¿En qué idiomas trabajáis?",
+         "En castellano, catalán e inglés, tanto para la comunicación contigo como para los contenidos y las campañas."),
+        ("¿Cuánto cuesta trabajar con Maar?",
+         f"Depende de los servicios. Como referencia, la gestión de redes sociales empieza en {P_REDES} € al mes, la publicidad online en {P_ADS} € al mes de gestión y el SEO local en {P_SEO_MES} € al mes. Un plan completo con contenido, redes y publicidad empieza en {P_PACK} € al mes."),
+        ("¿Por qué trabajáis con pocos proyectos?",
+         "Porque queremos conocer a fondo cada negocio y estar presentes de verdad. Así cada cliente tiene una estrategia propia y un trato directo."),
+    ],
+}
+
+# ---------------- Landings ----------------
+LANDINGS = [
+{
+    "path": "/restaurantes/", "crumb": "Restaurantes", "eyebrow": "Restaurantes en Mallorca",
+    "title": "Marketing para restaurantes en Mallorca | Maar Studio",
+    "description": "Llena mesas todo el año: contenido, redes, Meta Ads, Google Ads y SEO local para restaurantes de Mallorca, con una periodista mallorquina.",
+    "h1": "Marketing para restaurantes en Mallorca",
+    "service_type": "Marketing para restaurantes", "audience": "Restaurantes independientes",
+    "answer": ("Ayudamos a restaurantes independientes de Mallorca a llenar mesas en temporada y fuera de ella. "
+               "Creamos su contenido, gestionamos sus redes, lanzamos campañas en Meta Ads y Google Ads y cuidamos su ficha de Google, "
+               "para que sean la primera opción tanto del turista como de quien busca dónde cenar esta noche."),
+    "sections": [
+        {"title": "Lo que vemos cada temporada", "id": "retos",
+         "html": "<p>La restauración en Mallorca vive una temporada intensa y un invierno largo. Los buenos restaurantes compiten con cientos de opciones, el turista decide en Google Maps o en Instagram en pocos minutos y el público local necesita motivos para volver.</p>",
+         "list": ["Depender solo del turista y notar demasiado la temporada baja.",
+                  "Una ficha de Google con pocas reseñas o fotos antiguas.",
+                  "Redes sin tiempo para publicar con constancia ni con calidad.",
+                  "Anuncios que se lanzan sin estrategia y sin medir reservas."]},
+        {"title": "Qué hacemos por tu restaurante", "id": "servicios",
+         "cards": [
+             {"title": "Contenido y redes", "href": "/redes-sociales-contenido-influencers/", "price": f"Desde {P_REDES} €/mes",
+              "text": "Fotos y vídeos de tus platos, tu equipo y tu ambiente, y gestión de Instagram y TikTok con un calendario pensado para tu temporada."},
+             {"title": "Publicidad online", "href": "/publicidad-online/", "price": f"Desde {P_ADS} €/mes",
+              "text": "Campañas en Meta Ads y Google Ads para llegar a quien está cerca y con ganas de reservar, también al residente en invierno."},
+             {"title": "SEO local y Google", "href": "/seo-local/", "price": f"Desde {P_SEO_MES} €/mes",
+              "text": "Tu ficha de Google al día, más reseñas y una web que aparezca cuando buscan dónde comer en tu zona."},
+         ]},
+        {"title": "Influencers y prensa para restaurantes", "id": "influencers", "image": ("izakaya-palma-cena", "Clienta cenando en el restaurante Izakaya de Palma"),
+         "html": "<p>Como periodistas, sabemos qué hace que una apertura, un nuevo menú o un chef interesen a un medio. Organizamos visitas de creadores de contenido locales e internacionales y preparamos notas de prensa y contactos con los medios de la isla.</p><p>Elegimos perfiles con público real en Mallorca, no solo con muchos seguidores.</p>"},
+    ],
+    "cases_title": "Restaurantes con los que hemos trabajado",
+    "cases": ["mallorca-restaurant-week", "izakaya", "captain-hook", "burc", "nou"],
+    "related": [
+        {"title": "Hoteles y agroturismos", "href": "/hoteles-y-agroturismos/", "text": "Si tu restaurante forma parte de un hotel o agroturismo, mira cómo trabajamos con alojamientos."},
+        {"title": "Redes sociales y contenido", "href": "/redes-sociales-contenido-influencers/", "text": "Cómo planificamos el contenido y las redes de un restaurante durante todo el año."},
+        {"title": "SEO local", "href": "/seo-local/", "text": "Qué necesita tu ficha de Google para aparecer cuando buscan dónde comer."},
+    ],
+    "faqs": [
+        ("¿Cómo puede un restaurante de Mallorca conseguir más clientes fuera de temporada?",
+         "Hablando también al público residente: contenido que muestre el restaurante en invierno, campañas en Meta Ads dirigidas a la gente de la zona, menús o eventos de temporada baja y una ficha de Google cuidada para quien busca dónde comer cerca."),
+        ("¿Cuánto cuesta el marketing para un restaurante en Mallorca?",
+         f"Con nosotros, la gestión de redes sociales empieza en {P_REDES} € al mes y una sesión de foto o vídeo en {P_SESION} €. La publicidad online empieza en {P_ADS} € al mes de gestión, más la inversión en anuncios. Te preparamos un presupuesto cerrado tras la primera llamada."),
+        ("¿Qué es mejor para un restaurante, Instagram o Google?",
+         "Los dos, porque cumplen funciones distintas. Instagram despierta las ganas y construye marca; Google Maps es donde se decide la reserva en el momento. Lo ideal es que el contenido que creamos sirva para ambos."),
+        ("¿Trabajáis con influencers para restaurantes?",
+         "Sí. Seleccionamos creadores con público real en Mallorca, organizamos la visita y medimos el resultado. También preparamos notas de prensa y contactos con medios locales."),
+        ("¿Hacéis las fotos y los vídeos vosotros?",
+         "Sí. Hacemos las sesiones en tu restaurante, con platos, equipo, ambiente y clientes, pensadas para redes, web, Google y anuncios."),
+    ],
+},
+{
+    "path": "/hoteles-y-agroturismos/", "crumb": "Hoteles y agroturismos", "eyebrow": "Hoteles y agroturismos en Mallorca",
+    "title": "Marketing para hoteles y agroturismos en Mallorca | Maar",
+    "description": "Más reservas directas para hoteles boutique y agroturismos en Mallorca, también fuera de temporada: contenido, redes, Google Ads, SEO y prensa.",
+    "h1": "Marketing para hoteles y agroturismos en Mallorca",
+    "service_type": "Marketing hotelero", "audience": "Hoteles boutique, hoteles independientes y agroturismos",
+    "og": "mar-fabregas-maar-studio-revista",
+    "answer": ("Ayudamos a hoteles boutique, hoteles independientes y agroturismos de Mallorca a conseguir más reservas directas "
+               "y a llenar también los meses de temporada media y baja. Contenido, redes, Google Ads, SEO, influencers y prensa, "
+               "con la experiencia de haber trabajado en comunicación para hoteles de lujo de la isla."),
+    "sections": [
+        {"title": "Conocemos el sector desde dentro", "id": "experiencia", "image": ("mar-fabregas-maar-studio-revista", "Mar Fàbregas, fundadora de Maar Studio Creativo, revisando una revista en el estudio"),
+         "html": "<p>Antes de fundar Maar, Mar Fàbregas trabajó en comunicación y marketing turístico para empresas hoteleras de lujo de Mallorca. Sabemos cómo se decide una estancia, cuánto pesan las OTA y qué espera el huésped que busca algo con carácter.</p><p>Hablamos el idioma de tus huéspedes: castellano, catalán, inglés y el tono de cada mercado.</p>"},
+        {"title": "Qué hacemos por tu hotel", "id": "servicios",
+         "cards": [
+             {"title": "Contenido y redes", "href": "/redes-sociales-contenido-influencers/", "price": f"Desde {P_REDES} €/mes",
+              "text": "Fotografía y vídeo de habitaciones, gastronomía, entorno y experiencias, y redes que transmiten lo que se vive en tu hotel."},
+             {"title": "Google Ads y Meta Ads", "href": "/publicidad-online/", "price": f"Desde {P_ADS} €/mes",
+              "text": "Campañas para captar reservas directas en los mercados que te interesan y en los meses que más lo necesitas."},
+             {"title": "SEO local y Google", "href": "/seo-local/", "price": f"Desde {P_SEO_MES} €/mes",
+              "text": "Ficha de Google, reseñas y contenido para aparecer cuando buscan dónde alojarse en tu zona de Mallorca."},
+         ]},
+        {"title": "Marketing para agroturismos y hoteles de interior", "id": "agroturismos",
+         "html": "<p>Cada vez más agroturismos abren todo el año. Para llenarlos fuera del verano hay que contar lo que los hace únicos: el paisaje, la finca, la cocina de producto, la calma y las experiencias de interior, como senderismo, ciclismo o gastronomía.</p>",
+         "list": ["Contenido que enseña la finca en cada estación, no solo en agosto.",
+                  "SEO para búsquedas como «agroturismo en Mallorca con piscina» o «hotel rural en la Serra de Tramuntana».",
+                  "Campañas en los mercados que viajan en primavera y otoño.",
+                  "Colaboraciones con creadores y medios de viaje y gastronomía."]},
+        {"title": "Influencers y prensa de viajes", "id": "prensa",
+         "html": "<p>Como periodistas, preparamos notas de prensa, viajes de medios y visitas de creadores de contenido de viajes. Buscamos apariciones que generen reservas y menciones de calidad, que además ayudan a que Google y la inteligencia artificial recomienden tu hotel.</p>"},
+    ],
+    "related": [
+        {"title": "Restaurantes", "href": "/restaurantes/", "text": "Si tu hotel tiene restaurante abierto al público, también podemos ayudarte a llenarlo."},
+        {"title": "Publicidad online", "href": "/publicidad-online/", "text": "Cómo planteamos las campañas para conseguir reservas directas."},
+        {"title": "SEO local", "href": "/seo-local/", "text": "Qué necesita tu hotel para aparecer en Google Maps y en las respuestas de la IA."},
+    ],
+    "cta_title": "¿Preparamos tu próxima temporada?",
+    "cta_text": "El invierno es el mejor momento para crear contenido, ordenar tu ficha de Google y planificar campañas. Hablemos.",
+    "faqs": [
+        ("¿Cómo puede un hotel boutique de Mallorca conseguir más reservas directas?",
+         "Con una web y una ficha de Google cuidadas, contenido propio que transmita la experiencia, campañas en Google Ads y Meta Ads dirigidas a sus mercados y apariciones en medios y creadores de viajes. Todo enlazado para que el huésped reserve en tu web y no en una OTA."),
+        ("¿Trabajáis con agroturismos?",
+         "Sí. Los agroturismos y hoteles de interior son uno de nuestros clientes principales, sobre todo los que abren fuera del verano y necesitan llegar a viajeros de primavera, otoño e invierno."),
+        ("¿Qué experiencia tenéis con hoteles?",
+         "Mar Fàbregas, fundadora del estudio, ha trabajado en comunicación y marketing turístico para empresas hoteleras de lujo de Mallorca antes de crear Maar."),
+        ("¿Trabajáis con grandes cadenas hoteleras?",
+         "No es nuestro foco. Trabajamos con hoteles independientes, boutique y agroturismos, donde un estudio pequeño y cercano aporta más."),
+        ("¿En qué idiomas hacéis el contenido para hoteles?",
+         "En castellano, catalán e inglés, y adaptamos el tono a cada mercado."),
+    ],
+},
+{
+    "path": "/redes-sociales-contenido-influencers/", "crumb": "Redes sociales, contenido e influencers", "eyebrow": "Servicio", "is_service": True,
+    "title": "Redes sociales y contenido para restaurantes y hoteles | Maar",
+    "description": f"Gestión de redes desde {P_REDES} €/mes, sesiones de foto y vídeo e influencers y prensa para restaurantes y hoteles en Mallorca.",
+    "h1": "Redes sociales, contenido e influencers para restaurantes y hoteles en Mallorca",
+    "service_type": "Gestión de redes sociales, creación de contenido y marketing de influencers",
+    "og": "izakaya-palma-tataki-atun",
+    "answer": (f"Creamos fotos y vídeos propios, gestionamos Instagram y TikTok y organizamos colaboraciones con influencers y prensa "
+               f"para restaurantes, hoteles y agroturismos de Mallorca. La gestión de redes sociales empieza en {P_REDES} € al mes."),
+    "sections": [
+        {"title": "Creación de contenido", "id": "contenido", "image": ("izakaya-palma-tataki-atun", "Tataki de atún del restaurante Izakaya en Palma, fotografía de Maar Studio"),
+         "html": "<p>Hacemos sesiones de foto y vídeo en tu negocio: platos, habitaciones, equipo, ambiente y clientes. Pensamos cada sesión para que sirva en redes, en la web, en Google y en los anuncios, en formato vertical y horizontal.</p>"},
+        {"title": "Gestión de redes sociales", "id": "redes",
+         "list": ["Estrategia y calendario mensual alineados con tu temporada.",
+                  "Publicaciones, reels y stories con textos en castellano, catalán o inglés.",
+                  "Respuesta a comentarios y mensajes en el horario acordado.",
+                  "Informe mensual con lo que ha funcionado y lo que cambiamos."]},
+        {"title": "Influencers y prensa", "id": "influencers", "image": ("captain-hook-coctel", "Clienta con un cóctel en Captain Hook, Mallorca"),
+         "html": "<p>Seleccionamos creadores con público real en Mallorca y en tus mercados, organizamos la visita y medimos el resultado. Como periodistas, también preparamos notas de prensa y contactos con medios locales, de viajes y de gastronomía.</p>"},
+    ],
+    "prices_title": "Precios de redes sociales y contenido",
+    "prices": [("Gestión de redes sociales", P_REDES, "al mes, una red social con calendario, publicaciones y stories"),
+               ("Sesión de foto o vídeo", P_SESION, "por sesión en tu negocio, con edición incluida"),
+               ("Campaña con influencers y prensa", P_INFLUENCERS, "por campaña, según número de perfiles y alcance"),
+               ("Plan completo: contenido, redes y publicidad", P_PACK, "al mes")],
+    "prices_note": "Precios orientativos sin IVA. Te enviamos un presupuesto cerrado tras la primera llamada.",
+    "cases_title": "Proyectos de contenido y redes",
+    "cases": ["izakaya", "captain-hook", "sa-roqueta"],
+    "related": [
+        {"title": "Restaurantes", "href": "/restaurantes/", "text": "Redes y contenido pensados para llenar mesas."},
+        {"title": "Hoteles y agroturismos", "href": "/hoteles-y-agroturismos/", "text": "Contenido que transmite la experiencia y genera reservas."},
+        {"title": "Publicidad online", "href": "/publicidad-online/", "text": "Llevamos tu mejor contenido a más gente con Meta Ads."},
+    ],
+    "faqs": [
+        ("¿Cuánto cuesta la gestión de redes sociales de un restaurante en Mallorca?",
+         f"Con nosotros empieza en {P_REDES} € al mes por una red social, con estrategia, calendario, publicaciones, stories e informe mensual. El precio final depende del número de redes y de publicaciones."),
+        ("¿Las fotos y los vídeos están incluidos en la gestión de redes?",
+         f"Las sesiones se presupuestan aparte, desde {P_SESION} € por sesión, o se incluyen en un plan mensual completo."),
+        ("¿Qué redes sociales gestionáis?",
+         "Sobre todo Instagram y TikTok, que es donde se decide a dónde ir a comer o dónde alojarse. También Facebook cuando tiene sentido para tu público."),
+        ("¿Cómo elegís a los influencers?",
+         "Por su público real, no por su número de seguidores: dónde vive su audiencia, cómo interactúa y si encaja con tu negocio. Después medimos visitas, reservas y alcance."),
+        ("¿Podéis ayudarme a salir en prensa?",
+         "Sí. Mar Fàbregas es periodista y preparamos notas de prensa y contactos con medios cuando hay algo que contar, como una apertura, un nuevo chef o una temporada."),
+    ],
+},
+{
+    "path": "/publicidad-online/", "crumb": "Publicidad online", "eyebrow": "Servicio", "is_service": True,
+    "title": "Meta Ads y Google Ads para restaurantes y hoteles | Maar",
+    "description": f"Campañas en Meta Ads y Google Ads para restaurantes, hoteles y agroturismos de Mallorca. Gestión desde {P_ADS} €/mes más inversión.",
+    "h1": "Publicidad online para restaurantes y hoteles en Mallorca: Meta Ads y Google Ads",
+    "service_type": "Gestión de publicidad en Meta Ads y Google Ads",
+    "og": "burc-mallorca-gyozas",
+    "answer": (f"Gestionamos campañas en Meta Ads (Instagram y Facebook) y Google Ads para que restaurantes, hoteles y agroturismos de Mallorca "
+               f"consigan reservas, llamadas y visitas. La gestión empieza en {P_ADS} € al mes, más la inversión en anuncios."),
+    "sections": [
+        {"title": "Meta Ads: Instagram y Facebook", "id": "meta-ads", "image": ("burc-mallorca-gyozas", "Bandeja de gyozas de Burc, contenido usado en campañas de Meta Ads"),
+         "html": "<p>Con Meta Ads llevamos tu mejor contenido a quien todavía no te conoce: turistas que ya están en la isla o que planean su viaje, y residentes de tu zona. Ideal para aperturas, temporadas, eventos y menús especiales.</p>"},
+        {"title": "Google Ads", "id": "google-ads",
+         "html": "<p>Con Google Ads apareces cuando alguien busca activamente: «restaurante en Palma», «hotel boutique en Sóller», «agroturismo con piscina en Mallorca». Es la forma más directa de captar reservas en tu web.</p>"},
+        {"title": "Cómo trabajamos las campañas", "id": "metodo",
+         "list": ["Definimos el objetivo: reservas, llamadas, visitas o seguidores.",
+                  "Creamos los anuncios con contenido propio, no con fotos de banco.",
+                  "Medimos conversiones en tu web y en tu sistema de reservas cuando es posible.",
+                  "Informe mensual claro y ajustes continuos del presupuesto."]},
+    ],
+    "prices_title": "Precios de publicidad online",
+    "prices": [("Gestión de Meta Ads", P_ADS, "al mes, más la inversión en anuncios"),
+               ("Gestión de Google Ads", P_ADS, "al mes, más la inversión en anuncios")],
+    "prices_note": "Precios orientativos sin IVA. La inversión en anuncios la pagas directamente a Meta o a Google, y te recomendamos el presupuesto según tus objetivos.",
+    "cases_title": "Proyectos con campañas de Meta Ads",
+    "cases": ["mallorca-restaurant-week", "captain-hook", "nou"],
+    "related": [
+        {"title": "Restaurantes", "href": "/restaurantes/", "text": "Campañas para llenar mesas, también fuera de temporada."},
+        {"title": "Hoteles y agroturismos", "href": "/hoteles-y-agroturismos/", "text": "Campañas para conseguir reservas directas."},
+        {"title": "Redes sociales y contenido", "href": "/redes-sociales-contenido-influencers/", "text": "El contenido que hace que tus anuncios funcionen."},
+    ],
+    "faqs": [
+        ("¿Qué es mejor para un restaurante, Meta Ads o Google Ads?",
+         "Depende del objetivo. Meta Ads funciona para despertar el interés de quien aún no te conoce; Google Ads, para captar a quien ya está buscando dónde comer o dormir. Muchas veces la mejor opción es combinarlos."),
+        ("¿Cuánto hay que invertir en anuncios?",
+         "Te recomendamos un presupuesto según tus objetivos y tu temporada. La inversión se paga directamente a Meta o a Google, aparte de nuestra gestión."),
+        ("¿Cuánto cuesta la gestión de campañas?",
+         f"Desde {P_ADS} € al mes por plataforma, más la inversión en anuncios."),
+        ("¿Podéis medir cuántas reservas llegan de los anuncios?",
+         "Sí, cuando tu web o tu sistema de reservas lo permite. Si no, medimos llamadas, clics para reservar y visitas."),
+    ],
+},
+{
+    "path": "/seo-local/", "crumb": "SEO local", "eyebrow": "Servicio", "is_service": True,
+    "title": "SEO local para restaurantes y hoteles en Mallorca | Maar",
+    "description": "Aparece en Google Maps y en las respuestas de la IA cuando buscan dónde comer o dormir en Mallorca. Ficha de Google, reseñas, web y contenido.",
+    "h1": "SEO local para restaurantes y hoteles en Mallorca",
+    "service_type": "SEO local y posicionamiento en Google",
+    "og": "mallorca-restaurant-week-palma-catedral",
+    "answer": (f"Hacemos que tu restaurante, hotel o agroturismo aparezca en Google Maps, en las búsquedas locales y en las respuestas de herramientas de inteligencia artificial como ChatGPT o Gemini. "
+               f"El SEO local empieza en {P_SEO_MES} € al mes, y la puesta a punto de tu ficha de Google en {P_SEO_PUESTA} €."),
+    "sections": [
+        {"title": "Por qué importa el SEO local", "id": "por-que", "image": ("mallorca-restaurant-week-palma-catedral", "Terraza con vistas a la Catedral de Palma"),
+         "html": "<p>Cuando alguien busca «restaurante cerca», «dónde cenar en Palma» o «agroturismo en Mallorca», Google enseña primero el mapa con tres negocios. Y cada vez más gente pregunta directamente a la inteligencia artificial. Si tu ficha y tu web no están cuidadas, la reserva se la lleva otro.</p>"},
+        {"title": "Qué incluye", "id": "incluye",
+         "list": ["Puesta a punto de tu ficha de Google: categorías, horarios, fotos, carta, enlaces de reserva y publicaciones.",
+                  "Estrategia para conseguir más reseñas y responderlas bien.",
+                  "Revisión de tu web: velocidad, textos, datos estructurados y páginas por servicio o zona.",
+                  "Presencia coherente en directorios, guías y medios locales.",
+                  "Contenido pensado para que la inteligencia artificial te entienda y te cite.",
+                  "Informe mensual de posiciones, llamadas y visitas desde Google."]},
+        {"title": "SEO para la era de la inteligencia artificial", "id": "ia",
+         "html": "<p>Herramientas como ChatGPT, Perplexity o Gemini recomiendan restaurantes y hoteles a partir de lo que encuentran en la web: tu ficha de Google, tus reseñas, tu web y lo que dicen de ti los medios. Trabajamos todas esas piezas a la vez para que tu negocio sea una respuesta clara y fiable.</p>"},
+    ],
+    "prices_title": "Precios de SEO local",
+    "prices": [("Puesta a punto de la ficha de Google", P_SEO_PUESTA, "pago único"),
+               ("SEO local mensual", P_SEO_MES, "al mes, con informe mensual")],
+    "prices_note": "Precios orientativos sin IVA. Te enviamos un presupuesto cerrado tras revisar tu ficha y tu web.",
+    "related": [
+        {"title": "Restaurantes", "href": "/restaurantes/", "text": "SEO local para que te encuentren cuando buscan dónde comer."},
+        {"title": "Hoteles y agroturismos", "href": "/hoteles-y-agroturismos/", "text": "SEO para aparecer cuando buscan dónde alojarse en tu zona."},
+        {"title": "Redes sociales y contenido", "href": "/redes-sociales-contenido-influencers/", "text": "Fotos propias que también mejoran tu ficha de Google."},
+    ],
+    "faqs": [
+        ("¿Qué es el SEO local?",
+         "Es el trabajo para que un negocio aparezca en Google Maps y en los resultados de búsqueda de su zona: ficha de Google, reseñas, web y presencia en otros sitios de internet."),
+        ("¿Cuánto tarda en notarse el SEO local?",
+         "La puesta a punto de la ficha de Google suele notarse en pocas semanas. El trabajo de web, reseñas y menciones se acumula durante varios meses."),
+        ("¿Cómo consigo que ChatGPT o Google recomienden mi restaurante?",
+         "Con información clara y coherente en tu web y en tu ficha de Google, buenas reseñas y menciones en medios y guías. Esas son las fuentes que usan las herramientas de inteligencia artificial."),
+        ("¿Cuánto cuesta el SEO local?",
+         f"La puesta a punto de la ficha de Google cuesta desde {P_SEO_PUESTA} € en un pago único, y el SEO local mensual empieza en {P_SEO_MES} € al mes."),
+        ("¿Necesito una web nueva para hacer SEO local?",
+         "No siempre. Revisamos la que tienes y te decimos qué mejorar. Si hace falta, proponemos cambios concretos."),
+    ],
+},
+]
+
+CONTACT = {
+    "title": "Contacto | Maar Studio Creativo, marketing en Mallorca",
+    "description": "Cuéntanos tu proyecto o agenda una llamada con Maar Studio Creativo, estudio de marketing para restaurantes y hoteles en Mallorca.",
+    "h1": "Hablemos de tu restaurante u hotel",
+    "lead": "Cuéntanos qué necesitas y te respondemos en uno o dos días laborables. Si lo prefieres, agenda directamente una llamada.",
+    "types": ["Restaurante", "Hotel", "Agroturismo", "Beach club", "Otro"],
+    "booking_text": "Una primera llamada de unos 20 minutos, sin compromiso, para conocer tu negocio y ver si encajamos.",
+}
+
+BLOG = {
+    "title": "Blog de marketing para restaurantes y hoteles | Maar",
+    "description": "Guías y consejos de marketing para restaurantes, hoteles y agroturismos de Mallorca: redes, Google, publicidad y prensa.",
+    "h1": "Blog de marketing para restaurantes y hoteles",
+    "lead": "Guías prácticas para restaurantes, hoteles y agroturismos de Mallorca, escritas desde la experiencia del día a día.",
+    "categories": [("Restaurantes", "cómo llenar mesas todo el año"), ("Hoteles y agroturismos", "reservas directas y temporada media"),
+                   ("Redes y contenido", "Instagram, TikTok, fotos y vídeos"), ("Google y SEO local", "ficha de Google, reseñas e inteligencia artificial"),
+                   ("Publicidad", "Meta Ads y Google Ads")],
+    "posts": [],
+}
+
+LLMS_INTRO = ("Maar Studio Creativo es un estudio boutique de marketing con base en Mallorca (Illes Balears, España), fundado por la periodista "
+              "mallorquina Mar Fàbregas. Está especializado en restaurantes, hoteles boutique e independientes, agroturismos y beach clubs. "
+              "Trabaja con un número limitado de proyectos por temporada y cubre todo el camino del cliente: contenido, redes sociales, "
+              "Meta Ads, Google Ads, SEO local, influencers y prensa.")
+
+LLMS_FACTS = [
+    "Zona de trabajo: toda Mallorca.",
+    "Idiomas: castellano, catalán e inglés.",
+    "Fundadora: Mar Fàbregas, periodista, con experiencia en comunicación turística para empresas hoteleras de lujo de Mallorca.",
+    f"Precios orientativos: gestión de redes desde {P_REDES} €/mes; sesión de foto o vídeo desde {P_SESION} €; influencers y prensa desde {P_INFLUENCERS} € por campaña; Meta Ads o Google Ads desde {P_ADS} €/mes de gestión más inversión; SEO local desde {P_SEO_MES} €/mes; plan completo desde {P_PACK} €/mes.",
+    "Clientes: Mallorca Restaurant Week, Izakaya (Palma), Captain Hook, Burc, Nou, The Battle of Stars y Sa Roqueta.",
+    "No trabaja con grandes cadenas hoteleras ni con restauración de volumen.",
+    "Contacto: marfabregas@maarstudiocreativo.com · +34 608 46 38 78 · https://maarstudiocreativo.com/contacto/",
+]

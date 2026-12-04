@@ -1,0 +1,23 @@
+# maarstudiocreativo.com
+User-agent: *
+Allow: /
+Disallow: /contacto/gracias/
+Disallow: /contacto/error/
+
+# Buscadores con inteligencia artificial: acceso permitido para que puedan citar la web
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://maarstudiocreativo.com/sitemap.xml

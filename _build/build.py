@@ -1,0 +1,445 @@
+#!/usr/bin/env python3
+"""Genera las páginas HTML estáticas de maarstudiocreativo.com.
+
+Uso (desde la raíz del repositorio):  python3 _build/build.py
+Edita los textos en _build/contenido.py y vuelve a ejecutar el script.
+"""
+import json, os, sys, html
+from datetime import date
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import contenido as C  # noqa: E402
+
+SITE = C.SITE
+TODAY = date.today().isoformat()
+_dims = {}
+
+
+def dims(name, w):
+    key = (name, w)
+    if key not in _dims:
+        with Image.open(os.path.join(ROOT, "assets/img", f"{name}-{w}.webp")) as im:
+            _dims[key] = im.size
+    return _dims[key]
+
+
+def img(name, alt, sizes="(min-width: 900px) 50vw, 100vw", eager=False, cls=""):
+    w, h = dims(name, 800)
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    c = f' class="{cls}"' if cls else ""
+    return (f'<img{c} src="/assets/img/{name}-800.webp" srcset="/assets/img/{name}-800.webp 800w, '
+            f'/assets/img/{name}-1600.webp 1600w" sizes="{sizes}" width="{w}" height="{h}" '
+            f'alt="{html.escape(alt)}" {load} decoding="async">')
+
+
+def e(s):
+    return html.escape(s, quote=True)
+
+
+def ld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "</script>"
+
+
+ORG_ID = SITE["url"] + "/#organizacion"
+PERSON_ID = SITE["url"] + "/#mar-fabregas"
+
+
+def org_schema():
+    return {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "@id": ORG_ID,
+        "name": SITE["name"],
+        "alternateName": "Maar Studio",
+        "url": SITE["url"] + "/",
+        "logo": SITE["url"] + "/assets/img/logo-maar-studio.png",
+        "image": SITE["url"] + "/assets/img/mar-fabregas-maar-studio-1600.webp",
+        "description": C.HOME["description"],
+        "telephone": SITE["phone"],
+        "email": SITE["email"],
+        "address": {"@type": "PostalAddress", "addressRegion": "Illes Balears", "addressLocality": "Mallorca", "addressCountry": "ES"},
+        "areaServed": {"@type": "Place", "name": "Mallorca"},
+        "knowsLanguage": ["es", "ca", "en"],
+        "priceRange": "€€",
+        "founder": {"@id": PERSON_ID},
+        "sameAs": SITE["same_as"],
+        "knowsAbout": ["Marketing para restaurantes", "Marketing hotelero", "Gestión de redes sociales", "Creación de contenido",
+                        "Meta Ads", "Google Ads", "SEO local", "Marketing de influencers", "Relaciones con la prensa"],
+    }
+
+
+def person_schema():
+    return {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": PERSON_ID,
+        "name": "Mar Fàbregas",
+        "jobTitle": "Fundadora y directora de Maar Studio Creativo",
+        "description": C.ABOUT["schema"],
+        "worksFor": {"@id": ORG_ID},
+        "homeLocation": {"@type": "Place", "name": "Mallorca"},
+        "knowsLanguage": ["es", "ca", "en"],
+        "image": SITE["url"] + "/assets/img/mar-fabregas-maar-studio-1600.webp",
+        "sameAs": [SITE["linkedin"]],
+    }
+
+
+def crumbs_schema(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE["url"] + u} for i, (n, u) in enumerate(items)]}
+
+
+def faq_schema(faqs):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
+
+
+def service_schema(p):
+    s = {"@context": "https://schema.org", "@type": "Service", "name": p["h1"], "serviceType": p["service_type"],
+         "description": p["description"], "url": SITE["url"] + p["path"], "provider": {"@id": ORG_ID},
+         "areaServed": {"@type": "Place", "name": "Mallorca"},
+         "audience": {"@type": "BusinessAudience", "audienceType": p.get("audience", "Restaurantes y hoteles independientes")}}
+    if p.get("prices"):
+        s["offers"] = [{"@type": "Offer", "name": n, "priceCurrency": "EUR",
+                        "priceSpecification": {"@type": "PriceSpecification", "minPrice": v, "priceCurrency": "EUR"}}
+                       for n, v, _ in p["prices"]]
+    return s
+
+
+# ---------- piezas de HTML ----------
+
+def header(path):
+    def a(href, label):
+        cur = ' aria-current="page"' if href == path else ""
+        return f'<a href="{href}"{cur}>{e(label)}</a>'
+    serv = "".join(f"<li>{a(u, l)}</li>" for u, l in C.NAV_SERVICES)
+    return f'''<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="header"><div class="wrap header__in">
+<a class="header__logo" href="/" aria-label="Maar Studio Creativo, inicio"><img src="/assets/img/logo-maar.webp" width="480" height="199" alt="Maar Studio Creativo"></a>
+<button class="menu-toggle" aria-controls="nav" aria-expanded="false" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+<nav id="nav" class="nav" aria-label="Principal"><ul>
+<li>{a("/restaurantes/", "Restaurantes")}</li>
+<li>{a("/hoteles-y-agroturismos/", "Hoteles y agroturismos")}</li>
+<li class="has-sub"><a href="/#servicios">Servicios</a><ul class="sub">{serv}</ul></li>
+<li>{a("/#casos", "Casos")}</li>
+<li>{a("/blog/", "Blog")}</li>
+<li><a class="btn" href="/contacto/">Hablemos</a></li>
+</ul></nav></div></header>'''
+
+
+WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>'
+
+
+def footer():
+    serv = "".join(f'<li><a href="{u}">{e(l)}</a></li>' for u, l in C.NAV_SERVICES)
+    return f'''<footer class="footer"><div class="wrap">
+<div class="footer__grid">
+<div><img class="footer__logo" src="/assets/img/logo-maar-studio.webp" width="480" height="101" alt="Maar Studio Creativo" loading="lazy">
+<p>{e(C.FOOTER_ABOUT)}</p></div>
+<div><h2>Para quién</h2><ul><li><a href="/restaurantes/">Restaurantes</a></li><li><a href="/hoteles-y-agroturismos/">Hoteles y agroturismos</a></li></ul>
+<h2 style="margin-top:1.5rem">Servicios</h2><ul>{serv}</ul></div>
+<div><h2>Estudio</h2><ul><li><a href="/#casos">Casos</a></li><li><a href="/#sobre-maar">Sobre Maar</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contacto/">Contacto</a></li></ul></div>
+<div><h2>Contacto</h2><ul>
+<li><a href="{SITE["whatsapp"]}">WhatsApp</a></li>
+<li><a href="tel:{SITE["phone"].replace(" ", "")}">{SITE["phone"]}</a></li>
+<li><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></li>
+<li><a href="{SITE["instagram"]}" rel="noopener">Instagram</a> · <a href="{SITE["linkedin"]}" rel="noopener">LinkedIn</a></li>
+<li>Mallorca, Illes Balears</li></ul></div>
+</div>
+<div class="footer__bottom"><span>© {date.today().year} Maar Studio Creativo</span>
+<span><a href="/politica-privacidad.html">Política de privacidad</a> · <a href="/politica-cookies.html">Política de cookies</a></span></div>
+</div></footer>
+<a class="wa-float" href="{SITE["whatsapp"]}" aria-label="Escríbenos por WhatsApp">{WA_ICON}</a>'''
+
+
+def layout(path, title, description, body, schemas, noindex=False, og_image="mar-fabregas-maar-studio"):
+    url = SITE["url"] + path
+    robots = '<meta name="robots" content="noindex, follow">' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large">'
+    # hreflang: de momento solo castellano. Cuando existan /en/ y /ca/ se añaden aquí.
+    alt = f'<link rel="alternate" hreflang="es" href="{url}">\n<link rel="alternate" hreflang="x-default" href="{url}">'
+    return f'''<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(description)}">
+{robots}
+<link rel="canonical" href="{url}">
+{alt}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Maar Studio Creativo">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(description)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE["url"]}/assets/img/{og_image}-1600.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/img/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<meta name="theme-color" content="#13273D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Noto+Serif+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+{"".join(ld(s) for s in schemas)}
+</head>
+<body>
+{header(path)}
+<main id="contenido">
+{body}
+</main>
+{footer()}
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
+'''
+
+
+def faq_html(faqs, title="Preguntas frecuentes"):
+    items = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faqs)
+    return f'<section class="section" id="preguntas"><div class="wrap"><h2>{e(title)}</h2><div class="faq">{items}</div></div></section>'
+
+
+def cta_html(title=None, text=None):
+    title = title or C.CTA["title"]
+    text = text or C.CTA["text"]
+    return f'''<section class="section section--navy cta"><div class="wrap">
+<h2>{e(title)}</h2><p class="lead">{e(text)}</p>
+<div class="btns"><a class="btn btn--light" href="/contacto/">Agenda una llamada</a><a class="btn btn--ghost" href="{SITE["whatsapp"]}">Escríbenos por WhatsApp</a></div>
+</div></section>'''
+
+
+def case_html(key, heading="h3"):
+    c = C.CASES[key]
+    gal = "".join(f"<figure>{img(n, a, sizes='(min-width: 900px) 25vw, 50vw')}</figure>" for n, a in c["photos"])
+    return f'''<article class="case" id="{key}"><div class="case__head">
+<div><span class="case__tag">{e(c["tag"])}</span><{heading}>{e(c["name"])}</{heading}><p>{e(c["tagline"])}</p></div>
+<div><p>{c["text"]}</p><p class="note">Servicios: {e(c["services"])}</p></div></div>
+<div class="gallery">{gal}</div></article>'''
+
+
+def prices_html(prices, note):
+    rows = "".join(f"<tr><td>{e(n)}<br><span class=\"note\">{e(d)}</span></td><td>desde {v:,} €".replace(",", ".") + "</td></tr>" for n, v, d in prices)
+    return f'<table class="prices"><tbody>{rows}</tbody></table><p class="note">{e(note)}</p>'
+
+
+def crumbs_html(items):
+    parts = []
+    for i, (n, u) in enumerate(items):
+        parts.append(f'<a href="{u}">{e(n)}</a>' if i < len(items) - 1 else f'<span aria-current="page">{e(n)}</span>')
+    return '<nav class="crumbs" aria-label="Migas de pan">' + "<span>›</span>".join(parts) + "</nav>"
+
+
+def cards(items, cls="grid--3"):
+    out = []
+    for it in items:
+        price = f'<p class="price">{e(it["price"])}</p>' if it.get("price") else ""
+        if it.get("href"):
+            out.append(f'<a class="card card--link" href="{it["href"]}"><h3>{e(it["title"])}</h3><p>{e(it["text"])}</p>{price}<span class="more">{e(it.get("more", "Ver más"))} →</span></a>')
+        else:
+            out.append(f'<div class="card"><h3>{e(it["title"])}</h3><p>{e(it["text"])}</p>{price}</div>')
+    return f'<div class="grid {cls}">' + "".join(out) + "</div>"
+
+
+def write(path, content):
+    rel = path.strip("/")
+    out = os.path.join(ROOT, rel, "index.html") if not rel.endswith(".html") else os.path.join(ROOT, rel)
+    if path == "/":
+        out = os.path.join(ROOT, "index.html")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(content)
+    print("  ", os.path.relpath(out, ROOT))
+
+
+# ---------- páginas ----------
+
+def hero_media():
+    v = C.HOME["video"]
+    poster = f'/assets/img/{C.HOME["poster"]}-1600.webp'
+    have = all(os.path.exists(os.path.join(ROOT, p.lstrip("/"))) for p in (v["desktop"], v["mobile"]))
+    if have:
+        return (f'<video autoplay muted loop playsinline preload="metadata" poster="{poster}" aria-hidden="true">'
+                f'<source src="{v["mobile"]}" type="video/mp4" media="(max-width: 767px)">'
+                f'<source src="{v["desktop"]}" type="video/mp4"></video>')
+    return img(C.HOME["poster"], C.HOME["poster_alt"], sizes="100vw", eager=True)
+
+
+def build_home():
+    H = C.HOME
+    sectors = cards(H["sectors"], "grid--2")
+    services = cards(H["services"], "grid--3")
+    why = "".join(f"<li><strong>{e(t)}</strong> {e(d)}</li>" for t, d in H["why"])
+    steps = "".join(f"<li><h3>{e(t)}</h3><p>{e(d)}</p></li>" for t, d in H["steps"])
+    cases = "".join(case_html(k) for k in H["cases"])
+    A = C.ABOUT
+    body = f'''
+<section class="hero"><div class="hero__media">{hero_media()}</div>
+<div class="wrap hero__content"><span class="eyebrow">{e(H["eyebrow"])}</span><h1>{e(H["h1"])}</h1>
+<p class="lead">{e(H["lead"])}</p>
+<div class="btns"><a class="btn" href="/contacto/">Agenda una llamada</a><a class="btn btn--ghost" href="#casos">Ver proyectos</a></div></div></section>
+
+<section class="section"><div class="wrap"><p class="answer">{H["answer"]}</p>
+<h2 style="margin-top:3rem">{e(H["sectors_title"])}</h2>{sectors}</div></section>
+
+<section class="section section--cream" id="servicios"><div class="wrap"><span class="eyebrow">Servicios</span><h2>{e(H["services_title"])}</h2>
+<p class="lead">{e(H["services_lead"])}</p>{services}</div></section>
+
+<section class="section"><div class="wrap split"><div><span class="eyebrow">Por qué Maar</span><h2>{e(H["why_title"])}</h2><ul class="list">{why}</ul></div>
+<div>{img("captain-hook-terraza-mar", "Comensal en la terraza junto al mar de Captain Hook, Mallorca, en una sesión de contenido de Maar Studio")}</div></div></section>
+
+<section class="section section--cream" id="sobre-maar"><div class="wrap split split--rev"><div><span class="eyebrow">Sobre Maar</span><h2>{e(A["title"])}</h2>{A["html"]}
+<p style="margin-top:1.5rem"><a href="{SITE["linkedin"]}" rel="noopener">Mar Fàbregas en LinkedIn</a></p></div>
+<div>{img("mar-fabregas-maar-studio", "Mar Fàbregas, periodista y fundadora de Maar Studio Creativo, en su estudio de Mallorca")}</div></div></section>
+
+<section class="section section--navy"><div class="wrap"><span class="eyebrow">Cómo trabajamos</span><h2>{e(H["steps_title"])}</h2><p class="lead">{e(H["steps_lead"])}</p><ol class="steps">{steps}</ol></div></section>
+
+<section class="section" id="casos"><div class="wrap"><span class="eyebrow">Casos</span><h2>{e(H["cases_title"])}</h2><p class="lead">{e(H["cases_lead"])}</p>{cases}</div></section>
+
+{faq_html(H["faqs"])}
+{cta_html()}'''
+    schemas = [org_schema(), person_schema(),
+               {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE["url"] + "/#web", "name": SITE["name"],
+                "url": SITE["url"] + "/", "inLanguage": "es", "publisher": {"@id": ORG_ID}},
+               faq_schema(H["faqs"])]
+    write("/", layout("/", H["title"], H["description"], body, schemas))
+
+
+def build_landing(p):
+    crumbs = [("Inicio", "/")] + ([("Servicios", "/#servicios")] if p.get("is_service") else []) + [(p["crumb"], p["path"])]
+    secs = []
+    for i, s in enumerate(p["sections"]):
+        cls = "section section--cream" if i % 2 == 0 else "section"
+        inner = s.get("html", "")
+        if s.get("list"):
+            inner += '<ul class="list">' + "".join(f"<li>{x}</li>" for x in s["list"]) + "</ul>"
+        if s.get("cards"):
+            inner += cards(s["cards"], s.get("grid", "grid--3"))
+        if s.get("image"):
+            n, a = s["image"]
+            secs.append(f'<section class="{cls}" id="{s.get("id", "")}"><div class="wrap split{" split--rev" if i % 2 else ""}"><div><h2>{e(s["title"])}</h2>{inner}</div><div>{img(n, a)}</div></div></section>')
+        else:
+            secs.append(f'<section class="{cls}" id="{s.get("id", "")}"><div class="wrap"><h2>{e(s["title"])}</h2>{inner}</div></section>')
+    prices = ""
+    if p.get("prices"):
+        prices = f'<section class="section" id="precios"><div class="wrap"><h2>{e(p.get("prices_title", "Precios"))}</h2>{prices_html(p["prices"], p["prices_note"])}</div></section>'
+    cases = ""
+    if p.get("cases"):
+        cases = f'<section class="section section--cream" id="casos"><div class="wrap"><h2>{e(p["cases_title"])}</h2>' + "".join(case_html(k) for k in p["cases"]) + "</div></section>"
+    related = ""
+    if p.get("related"):
+        related = f'<section class="section"><div class="wrap"><h2>{e(p.get("related_title", "También te puede interesar"))}</h2>{cards(p["related"], "grid--3")}</div></section>'
+    body = f'''<section class="page-hero"><div class="wrap">{crumbs_html(crumbs)}<span class="eyebrow">{e(p["eyebrow"])}</span><h1>{e(p["h1"])}</h1>
+<p class="lead">{p["answer"]}</p>
+<div class="btns"><a class="btn" href="/contacto/">Agenda una llamada</a>{f'<a class="btn btn--ghost" href="#precios">Ver precios</a>' if p.get("prices") else ''}</div></div></section>
+{"".join(secs)}
+{prices}
+{cases}
+{related}
+{faq_html(p["faqs"])}
+{cta_html(p.get("cta_title"), p.get("cta_text"))}'''
+    schemas = [service_schema(p), crumbs_schema(crumbs), faq_schema(p["faqs"])]
+    write(p["path"], layout(p["path"], p["title"], p["description"], body, schemas, og_image=p.get("og", "mar-fabregas-maar-studio")))
+
+
+def build_contact():
+    P = C.CONTACT
+    opts = "".join(f"<option>{e(o)}</option>" for o in P["types"])
+    booking = (f'<a class="btn" href="{SITE["booking_url"]}" rel="noopener">Ver disponibilidad y reservar</a>' if SITE.get("booking_url")
+               else f'<a class="btn" href="{SITE["whatsapp"]}">Pídenos una cita por WhatsApp</a>')
+    body = f'''<section class="page-hero"><div class="wrap">{crumbs_html([("Inicio", "/"), ("Contacto", "/contacto/")])}<span class="eyebrow">Contacto</span><h1>{e(P["h1"])}</h1><p class="lead">{e(P["lead"])}</p></div></section>
+<section class="section"><div class="wrap split" style="align-items:start">
+<div><h2>Cuéntanos tu proyecto</h2>
+<form class="form" action="/contacto/enviar.php" method="post">
+<div><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" required autocomplete="name"></div>
+<div><label for="f-negocio">Negocio</label><input id="f-negocio" name="negocio" autocomplete="organization"></div>
+<div><label for="f-tipo">Tipo de negocio</label><select id="f-tipo" name="tipo">{opts}</select></div>
+<div><label for="f-email">Email</label><input id="f-email" type="email" name="email" required autocomplete="email"></div>
+<div><label for="f-tel">Teléfono (opcional)</label><input id="f-tel" type="tel" name="telefono" autocomplete="tel"></div>
+<div><label for="f-msg">¿En qué te podemos ayudar?</label><textarea id="f-msg" name="mensaje" required></textarea></div>
+<div class="hp" aria-hidden="true"><label for="f-web">No rellenar</label><input id="f-web" name="web" tabindex="-1" autocomplete="off"></div>
+<label class="check"><input type="checkbox" name="privacidad" required> <span>He leído y acepto la <a href="/politica-privacidad.html">política de privacidad</a>.</span></label>
+<div><button class="btn" type="submit">Enviar</button></div>
+</form></div>
+<div><h2>Agenda una llamada</h2><p>{e(P["booking_text"])}</p><div class="btns">{booking}</div>
+<h2 style="margin-top:3rem">Otras formas de contacto</h2><ul class="list">
+<li>WhatsApp: <a href="{SITE["whatsapp"]}">{SITE["phone"]}</a></li>
+<li>Teléfono: <a href="tel:{SITE["phone"].replace(" ", "")}">{SITE["phone"]}</a></li>
+<li>Email: <a href="mailto:{SITE["email"]}">{SITE["email"]}</a></li>
+<li>Instagram: <a href="{SITE["instagram"]}" rel="noopener">@maarstudio__</a></li>
+<li>Trabajamos en toda Mallorca, en castellano, catalán e inglés.</li></ul></div>
+</div></section>'''
+    write("/contacto/", layout("/contacto/", P["title"], P["description"], body,
+                               [org_schema(), crumbs_schema([("Inicio", "/"), ("Contacto", "/contacto/")])]))
+    ok = f'''<section class="page-hero"><div class="wrap"><h1>Gracias, hemos recibido tu mensaje</h1><p class="lead">Te respondemos en uno o dos días laborables. Si es urgente, escríbenos por <a href="{SITE["whatsapp"]}">WhatsApp</a>.</p><div class="btns"><a class="btn" href="/">Volver al inicio</a></div></div></section>'''
+    write("/contacto/gracias/", layout("/contacto/gracias/", "Gracias · Maar Studio Creativo", "Mensaje recibido.", ok, [], noindex=True))
+    ko = f'''<section class="page-hero"><div class="wrap"><h1>No hemos podido enviar tu mensaje</h1><p class="lead">Revisa que hayas rellenado los campos obligatorios o escríbenos directamente por <a href="{SITE["whatsapp"]}">WhatsApp</a> o a <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>.</p><div class="btns"><a class="btn" href="/contacto/">Volver al formulario</a></div></div></section>'''
+    write("/contacto/error/", layout("/contacto/error/", "Error · Maar Studio Creativo", "No se pudo enviar el mensaje.", ko, [], noindex=True))
+
+
+def build_blog():
+    B = C.BLOG
+    cats = "".join(f"<li><strong>{e(n)}</strong> · {e(d)}</li>" for n, d in B["categories"])
+    body = f'''<section class="page-hero"><div class="wrap">{crumbs_html([("Inicio", "/"), ("Blog", "/blog/")])}<span class="eyebrow">Blog</span><h1>{e(B["h1"])}</h1><p class="lead">{e(B["lead"])}</p></div></section>
+<section class="section"><div class="wrap"><h2>Lo que vas a encontrar aquí</h2><ul class="list">{cats}</ul>
+<p class="note">Estamos preparando los primeros artículos.</p></div></section>{cta_html()}'''
+    # noindex mientras no haya artículos: una página vacía no aporta y puede restar.
+    write("/blog/", layout("/blog/", B["title"], B["description"], body, [crumbs_schema([("Inicio", "/"), ("Blog", "/blog/")])], noindex=not B["posts"]))
+
+
+def build_legal():
+    import re
+    for fname in ("politica-privacidad.html", "politica-cookies.html"):
+        src = open(os.path.join(ROOT, "_build/legal", fname), encoding="utf-8").read()
+        title, updated = re.match(r"<!-- (.*?) \| (.*?) -->", src).groups()
+        inner = src.split("-->", 1)[1]
+        body = (f'<section class="page-hero"><div class="wrap">{crumbs_html([("Inicio", "/"), (title, "/" + fname)])}'
+                f'<h1>{e(title)}</h1><p class="note">{e(updated)}</p></div></section>'
+                f'<section class="section"><div class="wrap prose legal">{inner}</div></section>')
+        write("/" + fname, layout("/" + fname, f"{title} · Maar Studio Creativo", f"{title} de maarstudiocreativo.com.", body, [], noindex=True))
+
+
+def build_404():
+    body = '''<section class="page-hero"><div class="wrap"><h1>Esta página no existe</h1><p class="lead">Puede que la dirección haya cambiado. Estas son las páginas principales:</p>
+<ul class="list"><li><a href="/">Inicio</a></li><li><a href="/restaurantes/">Marketing para restaurantes</a></li><li><a href="/hoteles-y-agroturismos/">Marketing para hoteles y agroturismos</a></li><li><a href="/contacto/">Contacto</a></li></ul></div></section>'''
+    write("/404.html", layout("/404.html", "Página no encontrada · Maar Studio Creativo", "Página no encontrada.", body, [], noindex=True))
+
+
+def build_sitemap(pages):
+    urls = "".join(f"<url><loc>{SITE['url']}{p}</loc><lastmod>{TODAY}</lastmod>"
+                   f'<xhtml:link rel="alternate" hreflang="es" href="{SITE["url"]}{p}"/></url>' for p in pages)
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+           'xmlns:xhtml="http://www.w3.org/1999/xhtml">' + urls + "</urlset>\n")
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(xml)
+    print("   sitemap.xml")
+
+
+def build_llms():
+    lines = [f"# {SITE['name']}", "", f"> {C.HOME['description']}", "", C.LLMS_INTRO, "", "## Páginas principales", ""]
+    lines.append(f"- [Inicio y presentación]({SITE['url']}/): quién es Maar, servicios, casos y forma de trabajar")
+    for p in C.LANDINGS:
+        lines.append(f"- [{p['h1']}]({SITE['url']}{p['path']}): {p['description']}")
+    lines += [f"- [Contacto]({SITE['url']}/contacto/): formulario, cita y WhatsApp", "", "## Datos clave", ""]
+    lines += [f"- {x}" for x in C.LLMS_FACTS]
+    with open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    print("   llms.txt")
+
+
+if __name__ == "__main__":
+    print("Generando páginas:")
+    build_home()
+    for p in C.LANDINGS:
+        build_landing(p)
+    build_contact()
+    build_blog()
+    build_legal()
+    build_404()
+    indexable = ["/"] + [p["path"] for p in C.LANDINGS] + ["/contacto/"] + (["/blog/"] if C.BLOG["posts"] else [])
+    build_sitemap(indexable)
+    build_llms()
