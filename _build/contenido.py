@@ -396,7 +396,7 @@ LANDINGS = [
     "service_type": "SEO local y posicionamiento en Google",
     "og": "mallorca-restaurant-week-palma-catedral",
     "answer": (f"Hacemos que tu restaurante, hotel o agroturismo aparezca en Google Maps, en las búsquedas locales y en las respuestas de herramientas de inteligencia artificial como ChatGPT o Gemini. "
-               f"El SEO local empieza en {P_SEO_MES} € al mes, y la puesta a punto de tu ficha de Google en {P_SEO_PUESTA} €."),
+               f"El SEO local empieza en {P_SEO_MES} €, tanto la puesta a punto de tu ficha de Google como el servicio mensual."),
     "sections": [
         {"title": "Por qué importa el SEO local", "id": "por-que", "image": ("mallorca-restaurant-week-palma-catedral", "Terraza con vistas a la Catedral de Palma"),
          "html": "<p>Cuando alguien busca «restaurante cerca», «dónde cenar en Palma» o «agroturismo en Mallorca», Google enseña primero el mapa con tres negocios. Y cada vez más gente pregunta directamente a la inteligencia artificial. Si tu ficha y tu web no están cuidadas, la reserva se la lleva otro.</p>"},
@@ -427,7 +427,7 @@ LANDINGS = [
         ("¿Cómo consigo que ChatGPT o Google recomienden mi restaurante?",
          "Con información clara y coherente en tu web y en tu ficha de Google, buenas reseñas y menciones en medios y guías. Esas son las fuentes que usan las herramientas de inteligencia artificial."),
         ("¿Cuánto cuesta el SEO local?",
-         f"La puesta a punto de la ficha de Google cuesta desde {P_SEO_PUESTA} € en un pago único, y el SEO local mensual empieza en {P_SEO_MES} € al mes."),
+         f"Empieza en {P_SEO_MES} €, tanto la puesta a punto de la ficha de Google (pago único) como el SEO local mensual."),
         ("¿Necesito una web nueva para hacer SEO local?",
          "No siempre. Revisamos la que tienes y te decimos qué mejorar. Si hace falta, proponemos cambios concretos."),
     ],
