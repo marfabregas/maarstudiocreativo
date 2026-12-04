@@ -112,7 +112,7 @@ def service_schema(p):
     s = {"@context": "https://schema.org", "@type": "Service", "name": p["h1"], "serviceType": p["service_type"],
          "description": p["description"], "url": SITE["url"] + p["path"], "provider": {"@id": ORG_ID},
          "areaServed": {"@type": "Place", "name": "Mallorca"},
-         "audience": {"@type": "BusinessAudience", "audienceType": p.get("audience", "Restaurantes y hoteles independientes")}}
+         "audience": {"@type": "BusinessAudience", "audienceType": p.get("audience", "Restaurantes, hoteles y agroturismos")}}
     if p.get("prices"):
         s["offers"] = [{"@type": "Offer", "name": n, "priceCurrency": "EUR",
                         "priceSpecification": {"@type": "PriceSpecification", "minPrice": v, "priceCurrency": "EUR"}}
@@ -135,7 +135,7 @@ def header(path):
 <li>{a("/restaurantes/", "Restaurantes")}</li>
 <li>{a("/hoteles-y-agroturismos/", "Hoteles y agroturismos")}</li>
 <li class="has-sub"><a href="/#servicios">Servicios</a><ul class="sub">{serv}</ul></li>
-<li>{a("/#casos", "Casos")}</li>
+<li>{a("/proyectos/", "Proyectos")}</li>
 <li>{a("/blog/", "Blog")}</li>
 <li><a class="btn" href="/contacto/">Hablemos</a></li>
 </ul></nav></div></header>'''
@@ -152,7 +152,7 @@ def footer():
 <p>{e(C.FOOTER_ABOUT)}</p></div>
 <div><h2>Para quién</h2><ul><li><a href="/restaurantes/">Restaurantes</a></li><li><a href="/hoteles-y-agroturismos/">Hoteles y agroturismos</a></li></ul>
 <h2 style="margin-top:1.5rem">Servicios</h2><ul>{serv}</ul></div>
-<div><h2>Estudio</h2><ul><li><a href="/#casos">Casos</a></li><li><a href="/#sobre-maar">Sobre Maar Studio Creativo</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contacto/">Contacto</a></li></ul></div>
+<div><h2>Estudio</h2><ul><li><a href="/proyectos/">Proyectos</a></li><li><a href="/#sobre-maar">Sobre Maar Studio Creativo</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contacto/">Contacto</a></li></ul></div>
 <div><h2>Contacto</h2><ul>
 <li><a href="{SITE["whatsapp"]}">WhatsApp</a></li>
 <li><a href="tel:{SITE["phone"].replace(" ", "")}">{SITE["phone"]}</a></li>
@@ -161,7 +161,7 @@ def footer():
 <li>Mallorca, Illes Balears</li></ul></div>
 </div>
 <div class="footer__bottom"><span>© {date.today().year} Maar Studio Creativo</span>
-<span><a href="/politica-privacidad.html">Política de privacidad</a> · <a href="/politica-cookies.html">Política de cookies</a></span></div>
+<span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/politica-privacidad.html">Privacidad</a> · <a href="/politica-cookies.html">Cookies</a></span></div>
 </div></footer>
 <a class="wa-float" href="{SITE["whatsapp"]}" aria-label="Escríbenos por WhatsApp">{WA_ICON}</a>'''
 
@@ -193,9 +193,8 @@ def layout(path, title, description, body, schemas, noindex=False, og_image="mar
 <link rel="icon" href="/assets/img/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
 <meta name="theme-color" content="#13273D">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Noto+Serif+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/noto-serif-display-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/be-vietnam-pro-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 {"".join(ld(s) for s in schemas)}
 </head>
@@ -225,17 +224,35 @@ def cta_html(title=None, text=None):
 </div></section>'''
 
 
-def case_html(key, heading="h3"):
-    c = C.CASES[key]
-    gal = "".join(f"<figure>{img(n, a, sizes='(min-width: 900px) 25vw, 50vw')}</figure>" for n, a in c["photos"])
-    if PREVIEW and not c["photos"]:
-        gal = "".join(slot(f"Foto {i} de {c['name']}", "Pendiente de recibir", ratio="2/3") for i in range(1, 4))
-    if PREVIEW:
-        gal += slot(f"Reel de {c['name']}", "Vídeo vertical 9:16, se reproduce al pulsar", "video", "2/3")
-    return f'''<article class="case" id="{key}"><div class="case__head">
-<div><span class="case__tag">{e(c["tag"])}</span><{heading}>{e(c["name"])}</{heading}><p>{e(c["tagline"])}</p></div>
-<div><p>{c["text"]}</p>{f'<p class="note">Servicios: {e(c["services"])}</p>' if c["services"] else ""}</div></div>
-{f'<div class="gallery">{gal}</div>' if gal else ""}</article>'''
+def case_links(c):
+    """Páginas de sector y servicio relacionadas con un proyecto, según su etiqueta y servicios."""
+    out = []
+    if c["tag"].startswith("Restauración"):
+        out.append({"title": "Marketing para restaurantes", "href": "/restaurantes/", "text": "Cómo ayudamos a restaurantes de Mallorca a llenar mesas todo el año."})
+    sv = c["services"].lower()
+    if "redes" in sv or "contenido" in sv:
+        out.append({"title": "Redes sociales y contenido", "href": "/redes-sociales-contenido-influencers/", "text": "Fotos, vídeos y gestión de redes con fotógrafos y videógrafos para cada proyecto."})
+    if "meta ads" in sv:
+        out.append({"title": "Publicidad online", "href": "/publicidad-online/", "text": "Campañas en Meta Ads y Google Ads orientadas a reservas y visitas."})
+    if len(out) < 3:
+        out.append({"title": "SEO local", "href": "/seo-local/", "text": "Para que te encuentren en Google Maps y en las respuestas de la IA."})
+    return out[:3]
+
+
+def project_cards(keys):
+    out = []
+    for k in keys:
+        c = C.CASES[k]
+        if c["photos"]:
+            n, a = c["photos"][0]
+            media = img(n, a, sizes="(min-width: 1024px) 33vw, (min-width: 700px) 50vw, 100vw")
+        elif PREVIEW:
+            media = slot(f"Portada de {c['name']}", "Pendiente de recibir", ratio="4/5")
+        else:
+            media = f'<div class="project__ph"><span>{e(c["name"])}</span></div>'
+        out.append(f'<a class="project" href="/proyectos/{k}/"><div class="project__media">{media}</div>'
+                   f'<span class="project__tag">{e(c["tag"])}</span><h3>{e(c["name"])}</h3></a>')
+    return '<div class="projects">' + "".join(out) + "</div>"
 
 
 def prices_html(prices, note):
@@ -316,16 +333,16 @@ def hero_media():
 def build_home():
     H = C.HOME
     sectors = cards(H["sectors"], "grid--2")
-    services = cards(H["services"], "grid--3")
+    services = cards(H["services"], "grid--4")
     why = "".join(f"<li><strong>{e(t)}</strong> {e(d)}</li>" for t, d in H["why"])
     steps = "".join(f"<li><h3>{e(t)}</h3><p>{e(d)}</p></li>" for t, d in H["steps"])
-    cases = "".join(case_html(k) for k in H["cases"])
+    cases = project_cards(H["cases"])
     A = C.ABOUT
     body = f'''
 <section class="hero"><div class="hero__media">{hero_media()}</div>
 <div class="wrap hero__content"><span class="eyebrow">{e(H["eyebrow"])}</span><h1>{e(H["h1"])}</h1>
 <p class="lead">{e(H["lead"])}</p>
-<div class="btns"><a class="btn" href="/contacto/">Agenda una llamada</a><a class="btn btn--ghost" href="#casos">Ver proyectos</a></div></div></section>
+<div class="btns"><a class="btn" href="/contacto/">Agenda una llamada</a><a class="btn btn--ghost" href="/proyectos/">Ver proyectos</a></div></div></section>
 
 <section class="section"><div class="wrap"><p class="answer">{H["answer"]}</p>
 <h2 style="margin-top:3rem">{e(H["sectors_title"])}</h2>{sectors}</div></section>
@@ -342,7 +359,8 @@ def build_home():
 
 <section class="section section--navy"><div class="wrap"><span class="eyebrow">Cómo trabajamos</span><h2>{e(H["steps_title"])}</h2><p class="lead">{e(H["steps_lead"])}</p><ol class="steps">{steps}</ol></div></section>
 
-<section class="section" id="casos"><div class="wrap"><span class="eyebrow">Casos</span><h2>{e(H["cases_title"])}</h2><p class="lead">{e(H["cases_lead"])}</p>{cases}</div></section>
+<section class="section" id="proyectos"><div class="wrap"><span class="eyebrow">Proyectos</span><h2>{e(H["cases_title"])}</h2><p class="lead">{e(H["cases_lead"])}</p>{cases}
+<div class="btns"><a class="btn btn--ghost" href="/proyectos/">Ver todos los proyectos</a></div></div></section>
 
 {faq_html(H["faqs"])}
 {cta_html()}'''
@@ -376,7 +394,8 @@ def build_landing(p):
         prices = f'<section class="section" id="precios"><div class="wrap"><h2>{e(p.get("prices_title", "Precios"))}</h2>{prices_html(p["prices"], p["prices_note"])}</div></section>'
     cases = ""
     if p.get("cases"):
-        cases = f'<section class="section section--cream" id="casos"><div class="wrap"><h2>{e(p["cases_title"])}</h2>' + "".join(case_html(k) for k in p["cases"]) + "</div></section>"
+        cases = (f'<section class="section section--cream" id="proyectos"><div class="wrap"><h2>{e(p["cases_title"])}</h2>' + project_cards(p["cases"])
+                 + '<div class="btns"><a class="btn btn--ghost" href="/proyectos/">Ver todos los proyectos</a></div></div></section>')
     related = ""
     if p.get("related"):
         related = f'<section class="section"><div class="wrap"><h2>{e(p.get("related_title", "También te puede interesar"))}</h2>{cards(p["related"], "grid--3")}</div></section>'
@@ -392,6 +411,45 @@ def build_landing(p):
 {cta_html(p.get("cta_title"), p.get("cta_text"))}'''
     schemas = [service_schema(p), crumbs_schema(crumbs), faq_schema(p["faqs"])]
     write(p["path"], layout(p["path"], p["title"], p["description"], body, schemas, og_image=p.get("og", "mar-fabregas-maar-studio")))
+
+
+def build_projects():
+    P = C.PROJECTS
+    crumbs = [("Inicio", "/"), ("Proyectos", "/proyectos/")]
+    body = f'''<section class="page-hero"><div class="wrap">{crumbs_html(crumbs)}<span class="eyebrow">Trabajo</span><h1>{e(P["h1"])}</h1><p class="lead">{e(P["lead"])}</p></div></section>
+<section class="section"><div class="wrap">{project_cards(P["order"])}</div></section>
+{cta_html()}'''
+    items = [{"@type": "ListItem", "position": i + 1, "url": f"{SITE['url']}/proyectos/{k}/", "name": C.CASES[k]["name"]} for i, k in enumerate(P["order"])]
+    schemas = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": P["h1"], "url": SITE["url"] + "/proyectos/",
+                "description": P["description"], "publisher": {"@id": ORG_ID},
+                "mainEntity": {"@type": "ItemList", "itemListElement": items}}, crumbs_schema(crumbs)]
+    write("/proyectos/", layout("/proyectos/", P["title"], P["description"], body, schemas))
+    order = P["order"]
+    for i, k in enumerate(order):
+        c = C.CASES[k]
+        path = f"/proyectos/{k}/"
+        cr = crumbs + [(c["name"], path)]
+        gal = "".join(f"<figure>{img(n, a, sizes='(min-width: 900px) 50vw, 100vw')}</figure>" for n, a in c["photos"])
+        if PREVIEW and not c["photos"]:
+            gal = "".join(slot(f"Foto {j} de {c['name']}", "Pendiente de recibir", ratio="4/5") for j in range(1, 5))
+        if PREVIEW:
+            gal += slot(f"Reel de {c['name']}", "Vídeo vertical 9:16, se reproduce al pulsar", "video", "9/16")
+        others = [order[(i + j) % len(order)] for j in (1, 2, 3)]
+        services = f'<p class="project-meta"><span>Qué hicimos</span>{e(c["services"][:1].upper() + c["services"][1:])}.</p>' if c["services"] else ""
+        body = f'''<section class="page-hero"><div class="wrap">{crumbs_html(cr)}<span class="eyebrow">{e(c["tag"])}</span><h1>{e(c["name"])}</h1><p class="lead">{e(c["tagline"])}</p></div></section>
+<section class="section"><div class="wrap project-body"><div class="prose"><p>{c["text"]}</p></div>{services}</div>
+{f'<div class="wrap"><div class="project-gallery">{gal}</div></div>' if gal else ""}</section>
+<section class="section section--cream"><div class="wrap"><h2>Servicios de este proyecto</h2>{cards(case_links(c), "grid--3")}</div></section>
+<section class="section"><div class="wrap"><h2>Otros proyectos</h2>{project_cards(others)}</div></section>
+{cta_html()}'''
+        desc = f"{c['name']}: {c['tagline']} Proyecto de Maar Studio Creativo en Mallorca."
+        work = {"@context": "https://schema.org", "@type": "CreativeWork", "name": f"{c['name']} · Maar Studio Creativo",
+                "url": SITE["url"] + path, "description": c["tagline"], "creator": {"@id": ORG_ID},
+                "about": {"@type": "Organization", "name": c["name"]}, "locationCreated": {"@type": "Place", "name": "Mallorca"}}
+        if c["photos"]:
+            work["image"] = [f"{SITE['url']}/assets/img/{n}-1600.webp" for n, _ in c["photos"]]
+        write(path, layout(path, f"{c['name']} · Proyecto de Maar Studio Creativo", desc, body, [work, crumbs_schema(cr)],
+                           og_image=c["photos"][0][0] if c["photos"] else "mar-fabregas-maar-studio"))
 
 
 def build_contact():
@@ -412,6 +470,7 @@ def build_contact():
 <div class="hp" aria-hidden="true"><label for="f-web">No rellenar</label><input id="f-web" name="web" tabindex="-1" autocomplete="off"></div>
 <label class="check"><input type="checkbox" name="privacidad" required> <span>He leído y acepto la <a href="/politica-privacidad.html">política de privacidad</a>.</span></label>
 <div><button class="btn" type="submit">Enviar</button></div>
+<p class="note form__rgpd"><strong>Información básica sobre protección de datos.</strong> Responsable: Maar Studio Creativo. Finalidad: responder a tu consulta y, si lo pides, enviarte un presupuesto. Legitimación: tu consentimiento. Destinatarios: no se ceden datos a terceros salvo obligación legal. Derechos: acceso, rectificación, supresión y otros, escribiendo a {SITE["email"]}. Más información en la <a href="/politica-privacidad.html">política de privacidad</a>.</p>
 </form></div>
 <div><h2>Agenda una llamada</h2><p>{e(P["booking_text"])}</p><div class="btns">{booking}</div>
 <h2 style="margin-top:3rem">Otras formas de contacto</h2><ul class="list">
@@ -441,8 +500,12 @@ def build_blog():
 
 def build_legal():
     import re
-    for fname in ("politica-privacidad.html", "politica-cookies.html"):
+    def fill(v, label):
+        return e(v) if v else f'<mark class="pending">{label} pendiente</mark>'
+    for fname in ("aviso-legal.html", "politica-privacidad.html", "politica-cookies.html"):
         src = open(os.path.join(ROOT, "_build/legal", fname), encoding="utf-8").read()
+        src = (src.replace("{TITULAR}", fill(C.LEGAL["titular"], "Nombre completo del titular"))
+                  .replace("{NIF}", fill(C.LEGAL["nif"], "NIF")).replace("{DOMICILIO}", fill(C.LEGAL["domicilio"], "Domicilio")))
         title, updated = re.match(r"<!-- (.*?) \| (.*?) -->", src).groups()
         inner = src.split("-->", 1)[1]
         body = (f'<section class="page-hero"><div class="wrap">{crumbs_html([("Inicio", "/"), (title, "/" + fname)])}'
@@ -469,9 +532,13 @@ def build_sitemap(pages):
 
 def build_llms():
     lines = [f"# {SITE['name']}", "", f"> {C.HOME['description']}", "", C.LLMS_INTRO, "", "## Páginas principales", ""]
-    lines.append(f"- [Inicio y presentación]({SITE['url']}/): quién es Maar Studio Creativo, servicios, casos y forma de trabajar")
+    lines.append(f"- [Inicio y presentación]({SITE['url']}/): quién es Maar Studio Creativo, servicios y forma de trabajar")
     for p in C.LANDINGS:
         lines.append(f"- [{p['h1']}]({SITE['url']}{p['path']}): {p['description']}")
+    lines.append(f"- [Proyectos]({SITE['url']}/proyectos/): {C.PROJECTS['description']}")
+    for k in C.PROJECTS["order"]:
+        c = C.CASES[k]
+        lines.append(f"- [{c['name']}]({SITE['url']}/proyectos/{k}/): {c['tagline']}")
     lines += [f"- [Contacto]({SITE['url']}/contacto/): formulario, cita y WhatsApp", "", "## Datos clave", ""]
     lines += [f"- {x}" for x in C.LLMS_FACTS]
     with open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8") as f:
@@ -484,11 +551,12 @@ if __name__ == "__main__":
     build_home()
     for p in C.LANDINGS:
         build_landing(p)
+    build_projects()
     build_contact()
     build_blog()
     build_legal()
     build_404()
-    indexable = ["/"] + [p["path"] for p in C.LANDINGS] + ["/contacto/"] + (["/blog/"] if C.BLOG["posts"] else [])
+    indexable = ["/"] + [p["path"] for p in C.LANDINGS] + ["/proyectos/"] + [f"/proyectos/{k}/" for k in C.PROJECTS["order"]] + ["/contacto/"] + (["/blog/"] if C.BLOG["posts"] else [])
     if not PREVIEW:
         build_sitemap(indexable)
         build_llms()
