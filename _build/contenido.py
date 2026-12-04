@@ -20,7 +20,7 @@ NAV_SERVICES = [
     ("/seo-local/", "SEO local"),
 ]
 
-FOOTER_ABOUT = ("Estudio boutique de marketing en Mallorca para restaurantes y hoteles con personalidad. "
+FOOTER_ABOUT = ("Agencia de marketing boutique en Mallorca para restaurantes y hoteles con personalidad. "
                 "Contenido, redes, publicidad online, SEO local e influencers, en castellano, catalán e inglés.")
 
 CTA = {
@@ -124,16 +124,16 @@ P_PACK = 900
 
 # ---------------- Inicio ----------------
 HOME = {
-    "title": "Marketing para restaurantes y hoteles en Mallorca | Maar",
-    "description": "Estudio boutique de marketing en Mallorca para restaurantes y hoteles: contenido, redes, Meta Ads, Google Ads, SEO local e influencers.",
-    "eyebrow": "Estudio boutique de marketing · Mallorca",
-    "h1": "Marketing para restaurantes y hoteles en Mallorca",
+    "title": "Agencia de marketing para restaurantes y hoteles en Mallorca | Maar",
+    "description": "Agencia de marketing boutique en Mallorca para restaurantes y hoteles: contenido, redes, Meta Ads, Google Ads, SEO local e influencers.",
+    "eyebrow": "Agencia de marketing boutique · Mallorca",
+    "h1": "Agencia de marketing para restaurantes y hoteles en Mallorca",
     "lead": "Para que seas la primera opción, tanto para el turista que planea su viaje como para quien busca dónde cenar esta noche.",
     "poster": "mallorca-restaurant-week-palma-catedral",
     "poster_alt": "Terraza con vistas a la Catedral de Palma, Mallorca",
     # Coloca aquí los vídeos de portada cuando los tengas (MP4, sin sonido).
     "video": {"desktop": "/assets/video/portada-1920.mp4", "mobile": "/assets/video/portada-movil-720.mp4"},
-    "answer": ("<strong>Maar Studio Creativo</strong> es un estudio boutique de marketing en Mallorca especializado en "
+    "answer": ("<strong>Maar Studio Creativo</strong> es una agencia de marketing boutique en Mallorca especializada en "
                "restaurantes, hoteles y agroturismos independientes. Creamos el contenido, gestionamos las redes, "
                "lanzamos las campañas en Meta Ads y Google Ads, cuidamos el SEO local y conectamos con influencers y prensa. "
                "Trabajamos en castellano, catalán e inglés y con un número limitado de proyectos por temporada."),
@@ -176,7 +176,7 @@ HOME = {
     "cases": ["mallorca-restaurant-week", "izakaya", "captain-hook", "burc", "nou", "the-battle-of-stars", "sa-roqueta"],
     "faqs": [
         ("¿Qué hace Maar Studio Creativo?",
-         "Somos un estudio boutique de marketing en Mallorca especializado en restaurantes, hoteles y agroturismos. Creamos contenido, gestionamos redes sociales, hacemos campañas en Meta Ads y Google Ads, trabajamos el SEO local y organizamos acciones con influencers y prensa."),
+         "Somos una agencia de marketing boutique en Mallorca especializada en restaurantes, hoteles y agroturismos. Creamos contenido, gestionamos redes sociales, hacemos campañas en Meta Ads y Google Ads, trabajamos el SEO local y organizamos acciones con influencers y prensa."),
         ("¿Con qué tipo de negocios trabajáis?",
          "Con restaurantes independientes y pequeños grupos de restauración, hoteles boutique e independientes, agroturismos y hoteles de interior, y beach clubs de Mallorca. No trabajamos con grandes cadenas ni con restauración de volumen."),
         ("¿En qué zona trabajáis?",
@@ -427,7 +427,7 @@ LANDINGS = [
 
 CONTACT = {
     "title": "Contacto | Maar Studio Creativo, marketing en Mallorca",
-    "description": "Cuéntanos tu proyecto o agenda una llamada con Maar Studio Creativo, estudio de marketing para restaurantes y hoteles en Mallorca.",
+    "description": "Cuéntanos tu proyecto o agenda una llamada con Maar Studio Creativo, agencia de marketing boutique para restaurantes y hoteles en Mallorca.",
     "h1": "Hablemos de tu restaurante u hotel",
     "lead": "Cuéntanos qué necesitas y te respondemos en uno o dos días laborables. Si lo prefieres, agenda directamente una llamada.",
     "types": ["Restaurante", "Hotel", "Agroturismo", "Beach club", "Otro"],
@@ -445,7 +445,7 @@ BLOG = {
     "posts": [],
 }
 
-LLMS_INTRO = ("Maar Studio Creativo es un estudio boutique de marketing con base en Mallorca (Illes Balears, España), fundado por la periodista "
+LLMS_INTRO = ("Maar Studio Creativo es una agencia de marketing boutique con base en Mallorca (Illes Balears, España), fundado por la periodista "
               "mallorquina Mar Fàbregas. Está especializado en restaurantes, hoteles boutique e independientes, agroturismos y beach clubs. "
               "Trabaja con un número limitado de proyectos por temporada y cubre todo el camino del cliente: contenido, redes sociales, "
               "Meta Ads, Google Ads, SEO local, influencers y prensa.")
