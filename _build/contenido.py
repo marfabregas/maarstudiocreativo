@@ -282,7 +282,7 @@ LANDINGS = [
         ("¿Cómo puede un hotel boutique de Mallorca conseguir más reservas directas?",
          "Con una web y una ficha de Google cuidadas, contenido propio que transmita la experiencia, campañas en Google Ads y Meta Ads dirigidas a sus mercados y apariciones en medios y creadores de viajes. Todo enlazado para que el huésped reserve en tu web y no en una OTA."),
         ("¿Trabajáis con agroturismos?",
-         "Sí. Los agroturismos y hoteles de interior son uno de nuestros clientes principales, sobre todo los que abren fuera del verano y necesitan llegar a viajeros de primavera, otoño e invierno."),
+         "Sí. Los agroturismos y hoteles de interior son uno de los tipos de negocio en los que nos especializamos, sobre todo los que abren fuera del verano y necesitan llegar a viajeros de primavera, otoño e invierno."),
         ("¿Qué experiencia tenéis con hoteles?",
          "Mar Fàbregas, fundadora del estudio, ha trabajado en comunicación y marketing turístico para empresas hoteleras de lujo de Mallorca antes de crear Maar."),
         ("¿Trabajáis con grandes cadenas hoteleras?",
