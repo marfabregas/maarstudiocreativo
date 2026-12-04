@@ -273,7 +273,7 @@ def service_blocks(items):
         lis = "".join(f"<li>{e(x)}</li>" for x in it.get("items", []))
         out.append(f'<article class="sblock"><span class="sblock__n">{i:02d}</span><h3><a href="{it["href"]}">{e(it["title"])}</a></h3>'
                    f'<p>{e(it["text"])}</p>{f"<ul>{lis}</ul>" if lis else ""}'
-                   f'<p class="sblock__price">{e(it["price"])}</p><a class="more" href="{it["href"]}">Ver servicio</a></article>')
+                   f'<a class="more" href="{it["href"]}">Ver servicio</a></article>')
     return '<div class="sblocks">' + "".join(out) + "</div>"
 
 
