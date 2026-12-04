@@ -133,11 +133,10 @@ def header(path):
 <button class="menu-toggle" aria-controls="nav" aria-expanded="false" aria-label="Abrir menú"><span></span><span></span><span></span></button>
 <nav id="nav" class="nav" aria-label="Principal"><ul>
 <li>{a("/restaurantes/", "Restaurantes")}</li>
-<li>{a("/hoteles-y-agroturismos/", "Hoteles y agroturismos")}</li>
+<li>{a("/hoteles-y-agroturismos/", "Hoteles")}</li>
 <li class="has-sub"><a href="/#servicios">Servicios</a><ul class="sub">{serv}</ul></li>
 <li>{a("/proyectos/", "Proyectos")}</li>
-<li>{a("/blog/", "Blog")}</li>
-<li><a class="btn" href="/contacto/">Hablemos</a></li>
+<li>{a("/contacto/", "Contacto")}</li>
 </ul></nav></div></header>'''
 
 
@@ -268,6 +267,23 @@ def service_rows(items):
     return '<div class="srows">' + "".join(rows) + "</div>"
 
 
+def service_blocks(items):
+    out = []
+    for i, it in enumerate(items, 1):
+        lis = "".join(f"<li>{e(x)}</li>" for x in it.get("items", []))
+        out.append(f'<article class="sblock"><span class="sblock__n">{i:02d}</span><h3><a href="{it["href"]}">{e(it["title"])}</a></h3>'
+                   f'<p>{e(it["text"])}</p>{f"<ul>{lis}</ul>" if lis else ""}'
+                   f'<p class="sblock__price">{e(it["price"])}</p><a class="more" href="{it["href"]}">Ver servicio</a></article>')
+    return '<div class="sblocks">' + "".join(out) + "</div>"
+
+
+def steps_html():
+    H = C.HOME
+    steps = "".join(f"<li><h3>{e(t)}</h3><p>{e(d)}</p></li>" for t, d in H["steps"])
+    return (f'<section class="section section--cream"><div class="wrap"><div class="head">{label("Cómo trabajamos")}<h2>{e(H["steps_title"])}</h2>'
+            f'<p class="lead">{e(H["steps_lead"])}</p></div><ol class="steps">{steps}</ol></div></section>')
+
+
 def sector_tiles(items):
     out = []
     for it in items:
@@ -277,7 +293,7 @@ def sector_tiles(items):
             n, a = it["image"]
             media = img(n, a, sizes="(min-width: 900px) 50vw, 100vw")
         out.append(f'<a class="tile" href="{it["href"]}"><div class="tile__media">{media}</div>'
-                   f'<h3>{e(it["title"])}</h3><p>{e(it["text"])}</p><span class="more">{e(it["more"])} →</span></a>')
+                   f'<h3>{e(it["title"])}</h3><p>{e(it["text"])}</p><span class="more">{e(it["more"])}</span></a>')
     return '<div class="tiles">' + "".join(out) + "</div>"
 
 
@@ -303,7 +319,7 @@ def cards(items, cls="grid--3"):
     for it in items:
         price = f'<p class="price">{e(it["price"])}</p>' if it.get("price") else ""
         if it.get("href"):
-            out.append(f'<a class="card card--link" href="{it["href"]}"><h3>{e(it["title"])}</h3><p>{e(it["text"])}</p>{price}<span class="more">{e(it.get("more", "Ver más"))} →</span></a>')
+            out.append(f'<a class="card card--link" href="{it["href"]}"><h3>{e(it["title"])}</h3><p>{e(it["text"])}</p>{price}<span class="more">{e(it.get("more", "Ver más"))}</span></a>')
         else:
             out.append(f'<div class="card"><h3>{e(it["title"])}</h3><p>{e(it["text"])}</p>{price}</div>')
     return f'<div class="grid {cls}">' + "".join(out) + "</div>"
@@ -363,36 +379,35 @@ def hero_media():
 
 def build_home():
     H = C.HOME
-    why = "".join(f"<li><strong>{e(t)}</strong> {e(d)}</li>" for t, d in H["why"])
-    steps = "".join(f"<li><h3>{e(t)}</h3><p>{e(d)}</p></li>" for t, d in H["steps"])
+    why = "".join(f"<li><strong>{e(t)}</strong> <span>{e(d)}</span></li>" for t, d in H["why"])
     A = C.ABOUT
+    wn, wa = H["wide_image"]
     body = f'''
 <section class="hero"><div class="hero__media">{hero_media()}</div>
 <div class="wrap hero__content"><span class="eyebrow">{e(H["eyebrow"])}</span><h1>{H["h1_html"]}</h1>
 <p class="lead">{e(H["lead"])}</p>
-<div class="btns"><a class="btn btn--light" href="/contacto/">Agenda una llamada</a><a class="btn btn--ghost" href="/proyectos/">Ver proyectos</a></div></div></section>
+<div class="btns"><a class="btn btn--light" href="/contacto/">Hablemos</a></div></div></section>
 
-<section class="section intro"><div class="wrap"><p class="statement">{H["answer"]}</p></div></section>
-{marquee(H["marquee"])}
-
-<section class="section" id="sectores"><div class="wrap">{label(H["sectors_title"])}{sector_tiles(H["sectors"])}</div></section>
+<section class="section intro"><div class="wrap narrow">{label("Bienvenida")}<p class="statement">{H["answer"]}</p></div></section>
 
 <section class="section section--cream" id="servicios"><div class="wrap"><div class="head">{label("Servicios")}<h2>{e(H["services_title"])}</h2>
-<p class="lead">{e(H["services_lead"])}</p></div>{service_rows(H["services"])}</div></section>
+<p class="lead">{e(H["services_lead"])}</p></div>{service_blocks(H["services"])}</div></section>
 
 <section class="section" id="proyectos"><div class="wrap"><div class="head head--row"><div>{label("Proyectos")}<h2>{e(H["cases_title"])}</h2></div>
-<a class="link" href="/proyectos/">Ver todos los proyectos →</a></div>{project_cards(H["cases"])}</div></section>
+<a class="link" href="/proyectos/">Ver todos los proyectos</a></div>{project_cards(H["cases"])}</div></section>
 
-<section class="section section--cream"><div class="wrap split"><div>{label("Por qué Maar Studio Creativo")}<h2>{e(H["why_title"])}</h2><ul class="dash">{why}</ul></div>
-<div>{img("captain-hook-terraza-mar", "Comensal en la terraza junto al mar de Captain Hook, Mallorca, en una sesión de contenido de Maar Studio")}</div></div></section>
+<section class="section section--cream" id="sobre-maar"><div class="wrap split"><div>{img("mar-fabregas-maar-studio", "Mar Fàbregas, periodista y fundadora de Maar Studio Creativo, en su estudio de Mallorca")}</div>
+<div>{label(H["about_label"])}<h2>{e(H["about_line"])}</h2><h3 class="sub">{e(A["title"])}</h3>{A["html"]}
+<p style="margin-top:1.5rem"><a class="link" href="{SITE["linkedin"]}" rel="noopener">Mar Fàbregas en LinkedIn</a></p></div></div></section>
 
-<section class="section" id="sobre-maar"><div class="wrap split split--rev"><div>{label("Sobre Maar Studio Creativo")}<h2>{e(A["title"])}</h2>{A["html"]}
-<p style="margin-top:1.5rem"><a class="link" href="{SITE["linkedin"]}" rel="noopener">Mar Fàbregas en LinkedIn →</a></p></div>
-<div>{img("mar-fabregas-maar-studio", "Mar Fàbregas, periodista y fundadora de Maar Studio Creativo, en su estudio de Mallorca")}</div></div></section>
+<section class="section"><div class="wrap narrow">{label("Por qué Maar Studio Creativo")}<h2>{e(H["why_title"])}</h2><ul class="why">{why}</ul></div></section>
 
-<section class="section section--cream"><div class="wrap"><div class="head">{label("Cómo trabajamos")}<h2>{e(H["steps_title"])}</h2><p class="lead">{e(H["steps_lead"])}</p></div><ol class="steps">{steps}</ol></div></section>
+<section class="section section--cream" id="sectores"><div class="wrap"><div class="head">{label("Para quién trabajamos")}<h2>{e(H["sectors_title"])}</h2></div>{sector_tiles(H["sectors"])}</div></section>
+
+<div class="wide">{img(wn, wa, sizes="100vw")}</div>
 
 {faq_html(H["faqs"])}
+{marquee(["Maar Studio Creativo", "Restaurantes", "Hoteles", "Agroturismos", "Mallorca"])}
 {cta_html()}'''
     schemas = [org_schema(), person_schema(),
                {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE["url"] + "/#web", "name": SITE["name"],
@@ -410,7 +425,7 @@ def build_landing(p):
         if s.get("list"):
             inner += '<ul class="list">' + "".join(f"<li>{x}</li>" for x in s["list"]) + "</ul>"
         if s.get("cards"):
-            inner += service_rows(s["cards"])
+            inner += service_blocks(s["cards"])
         if PREVIEW and s.get("slot") and not s.get("image"):
             secs.append(f'<section class="{cls}" id="{s.get("id", "")}"><div class="wrap split{" split--rev" if i % 2 else ""}"><div><h2>{e(s["title"])}</h2>{inner}</div><div>{slot(s["slot"], "Pendiente de recibir")}</div></div></section>')
             continue
@@ -425,7 +440,7 @@ def build_landing(p):
     cases = ""
     if p.get("cases"):
         cases = (f'<section class="section" id="proyectos"><div class="wrap"><div class="head head--row"><div>{label("Proyectos")}<h2>{e(p["cases_title"])}</h2></div>'
-                 '<a class="link" href="/proyectos/">Ver todos los proyectos →</a></div>' + project_cards(p["cases"]) + '</div></section>')
+                 '<a class="link" href="/proyectos/">Ver todos los proyectos</a></div>' + project_cards(p["cases"]) + '</div></section>')
     related = ""
     if p.get("related"):
         related = f'<section class="section"><div class="wrap"><h2>{e(p.get("related_title", "También te puede interesar"))}</h2>{cards(p["related"], "grid--3")}</div></section>'
@@ -441,6 +456,7 @@ def build_landing(p):
 {"".join(secs)}
 {prices}
 {cases}
+{steps_html() if not p.get("is_service") else ""}
 {related}
 {faq_html(p["faqs"])}
 {cta_html(p.get("cta_title"), p.get("cta_text"))}'''

@@ -24,7 +24,7 @@ FOOTER_ABOUT = ("Agencia de marketing boutique en Mallorca para restaurantes y h
                 "Contenido, redes sociales, publicidad online y SEO local con una sola estrategia.")
 
 CTA = {
-    "title": "¿Hablamos de tu temporada?",
+    "title": "Trabajemos juntos",
     "text": "Trabajamos con un número limitado de proyectos para dedicar a cada uno el tiempo que merece. Cuéntanos qué necesitas y te decimos con sinceridad si encajamos.",
 }
 
@@ -168,13 +168,17 @@ HOME = {
     "services_lead": "Contenido, redes, publicidad y SEO local con una sola estrategia y un solo interlocutor.",
     "services": [
         {"title": "Gestión de redes sociales", "href": "/redes-sociales-contenido-influencers/#redes", "price": f"Desde {P_REDES} €/mes",
-         "text": "Estrategia, calendario, publicaciones y stories en Instagram y TikTok, con informe mensual."},
+         "text": "Estrategia, calendario, publicaciones y stories en Instagram y TikTok, con informe mensual.",
+         "items": ["Estrategia y calendario por temporada", "Publicaciones, reels y stories", "Comunidad y mensajes", "Informe mensual"]},
         {"title": "Creación de contenido", "href": "/redes-sociales-contenido-influencers/#contenido", "price": f"Desde {P_SESION} €",
-         "text": "Fotógrafos y videógrafos para cada proyecto: platos, habitaciones, equipo y ambiente, listos para redes, web y anuncios."},
+         "text": "Fotógrafos y videógrafos para cada proyecto: platos, habitaciones, equipo y ambiente, listos para redes, web y anuncios.",
+         "items": ["Dirección creativa", "Fotografía y vídeo en tu negocio", "Reels y formato vertical", "Influencers y prensa"]},
         {"title": "Publicidad online", "href": "/publicidad-online/", "price": f"Desde {P_ADS} €/mes",
-         "text": "Campañas en Meta Ads (Instagram y Facebook) y Google Ads orientadas a reservas, llamadas y visitas."},
+         "text": "Campañas en Meta Ads (Instagram y Facebook) y Google Ads orientadas a reservas, llamadas y visitas.",
+         "items": ["Meta Ads: Instagram y Facebook", "Google Ads", "Anuncios con contenido propio", "Medición de reservas"]},
         {"title": "SEO local", "href": "/seo-local/", "price": f"Desde {P_SEO_MES} €/mes",
-         "text": "Ficha de Google, reseñas, web y contenido para aparecer en Google Maps y en las respuestas de la inteligencia artificial."},
+         "text": "Ficha de Google, reseñas, web y contenido para aparecer en Google Maps y en las respuestas de la inteligencia artificial.",
+         "items": ["Ficha de Google al día", "Estrategia de reseñas", "Web y datos estructurados", "Visibilidad en la IA"]},
     ],
     "why_title": "Lo que nos hace diferentes",
     "why": [
@@ -194,6 +198,10 @@ HOME = {
         ("Medir y ajustar", "Informes claros cada mes y ajustes según lo que funciona."),
     ],
     "cases_title": "Proyectos recientes",
+    "about_label": "Quién está detrás",
+    "about_line": "Trabajas conmigo, no con un equipo desconocido.",
+    "wide_image": ("mallorca-restaurant-week-vieira", "Vieira emplatada en un restaurante de Mallorca"),
+    "welcome_title": "Marketing con alma de periodista",
     "cases_lead": "Algunos de los negocios con los que hemos trabajado en Mallorca.",
     "cases": ["mallorca-restaurant-week", "kno-ma", "izakaya", "captain-hook", "burc", "nou"],
     "faqs": [
