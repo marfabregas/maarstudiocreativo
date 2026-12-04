@@ -52,7 +52,6 @@ def org_schema():
         "@type": "ProfessionalService",
         "@id": ORG_ID,
         "name": SITE["name"],
-        "alternateName": "Maar Studio",
         "url": SITE["url"] + "/",
         "logo": SITE["url"] + "/assets/img/logo-maar-studio.png",
         "image": SITE["url"] + "/assets/img/mar-fabregas-maar-studio-1600.webp",
@@ -140,7 +139,7 @@ def footer():
 <p>{e(C.FOOTER_ABOUT)}</p></div>
 <div><h2>Para quién</h2><ul><li><a href="/restaurantes/">Restaurantes</a></li><li><a href="/hoteles-y-agroturismos/">Hoteles y agroturismos</a></li></ul>
 <h2 style="margin-top:1.5rem">Servicios</h2><ul>{serv}</ul></div>
-<div><h2>Estudio</h2><ul><li><a href="/#casos">Casos</a></li><li><a href="/#sobre-maar">Sobre Maar</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contacto/">Contacto</a></li></ul></div>
+<div><h2>Estudio</h2><ul><li><a href="/#casos">Casos</a></li><li><a href="/#sobre-maar">Sobre Maar Studio Creativo</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contacto/">Contacto</a></li></ul></div>
 <div><h2>Contacto</h2><ul>
 <li><a href="{SITE["whatsapp"]}">WhatsApp</a></li>
 <li><a href="tel:{SITE["phone"].replace(" ", "")}">{SITE["phone"]}</a></li>
@@ -218,8 +217,8 @@ def case_html(key, heading="h3"):
     gal = "".join(f"<figure>{img(n, a, sizes='(min-width: 900px) 25vw, 50vw')}</figure>" for n, a in c["photos"])
     return f'''<article class="case" id="{key}"><div class="case__head">
 <div><span class="case__tag">{e(c["tag"])}</span><{heading}>{e(c["name"])}</{heading}><p>{e(c["tagline"])}</p></div>
-<div><p>{c["text"]}</p><p class="note">Servicios: {e(c["services"])}</p></div></div>
-<div class="gallery">{gal}</div></article>'''
+<div><p>{c["text"]}</p>{f'<p class="note">Servicios: {e(c["services"])}</p>' if c["services"] else ""}</div></div>
+{f'<div class="gallery">{gal}</div>' if gal else ""}</article>'''
 
 
 def prices_html(prices, note):
@@ -289,10 +288,10 @@ def build_home():
 <section class="section section--cream" id="servicios"><div class="wrap"><span class="eyebrow">Servicios</span><h2>{e(H["services_title"])}</h2>
 <p class="lead">{e(H["services_lead"])}</p>{services}</div></section>
 
-<section class="section"><div class="wrap split"><div><span class="eyebrow">Por qué Maar</span><h2>{e(H["why_title"])}</h2><ul class="list">{why}</ul></div>
+<section class="section"><div class="wrap split"><div><span class="eyebrow">Por qué Maar Studio Creativo</span><h2>{e(H["why_title"])}</h2><ul class="list">{why}</ul></div>
 <div>{img("captain-hook-terraza-mar", "Comensal en la terraza junto al mar de Captain Hook, Mallorca, en una sesión de contenido de Maar Studio")}</div></div></section>
 
-<section class="section section--cream" id="sobre-maar"><div class="wrap split split--rev"><div><span class="eyebrow">Sobre Maar</span><h2>{e(A["title"])}</h2>{A["html"]}
+<section class="section section--cream" id="sobre-maar"><div class="wrap split split--rev"><div><span class="eyebrow">Sobre Maar Studio Creativo</span><h2>{e(A["title"])}</h2>{A["html"]}
 <p style="margin-top:1.5rem"><a href="{SITE["linkedin"]}" rel="noopener">Mar Fàbregas en LinkedIn</a></p></div>
 <div>{img("mar-fabregas-maar-studio", "Mar Fàbregas, periodista y fundadora de Maar Studio Creativo, en su estudio de Mallorca")}</div></div></section>
 
@@ -371,7 +370,7 @@ def build_contact():
 <li>Teléfono: <a href="tel:{SITE["phone"].replace(" ", "")}">{SITE["phone"]}</a></li>
 <li>Email: <a href="mailto:{SITE["email"]}">{SITE["email"]}</a></li>
 <li>Instagram: <a href="{SITE["instagram"]}" rel="noopener">@maarstudio__</a></li>
-<li>Trabajamos en toda Mallorca, en castellano, catalán e inglés.</li></ul></div>
+<li>Trabajamos en toda Mallorca, en castellano, catalán e inglés, y con traductores para otros idiomas.</li></ul></div>
 </div></section>'''
     write("/contacto/", layout("/contacto/", P["title"], P["description"], body,
                                [org_schema(), crumbs_schema([("Inicio", "/"), ("Contacto", "/contacto/")])]))
@@ -421,7 +420,7 @@ def build_sitemap(pages):
 
 def build_llms():
     lines = [f"# {SITE['name']}", "", f"> {C.HOME['description']}", "", C.LLMS_INTRO, "", "## Páginas principales", ""]
-    lines.append(f"- [Inicio y presentación]({SITE['url']}/): quién es Maar, servicios, casos y forma de trabajar")
+    lines.append(f"- [Inicio y presentación]({SITE['url']}/): quién es Maar Studio Creativo, servicios, casos y forma de trabajar")
     for p in C.LANDINGS:
         lines.append(f"- [{p['h1']}]({SITE['url']}{p['path']}): {p['description']}")
     lines += [f"- [Contacto]({SITE['url']}/contacto/): formulario, cita y WhatsApp", "", "## Datos clave", ""]
