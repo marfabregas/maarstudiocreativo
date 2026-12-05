@@ -385,7 +385,6 @@ def build_home():
     body = f'''
 <section class="hero"><div class="hero__media">{hero_media()}</div>
 <div class="wrap hero__content"><span class="eyebrow">{e(H["eyebrow"])}</span><h1>{H["h1_html"]}</h1>
-<p class="lead">{e(H["lead"])}</p>
 <div class="btns"><a class="btn btn--light" href="/contacto/">Hablemos</a></div></div></section>
 
 <section class="section intro"><div class="wrap narrow">{label("Bienvenida")}<p class="statement">{H["answer"]}</p></div></section>
