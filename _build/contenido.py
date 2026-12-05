@@ -150,7 +150,7 @@ HOME = {
     "h1_html": "Agencia de marketing para restaurantes y hoteles en Mallorca",
     "lead": "Para que seas la primera opción, tanto para el turista que planea su viaje como para quien busca dónde cenar esta noche.",
     "poster": "portada-video",
-    "poster_alt": "Proyectos de Maar Studio Creativo en Mallorca: restaurante Racó y boutique Sa Roqueta",
+    "poster_alt": "Proyectos de Maar Studio Creativo en Mallorca: restaurantes, golf, moda y beach club",
     # Coloca aquí los vídeos de portada cuando los tengas (MP4, sin sonido).
     "video": {"desktop": "/assets/video/portada-1920.mp4", "mobile": "/assets/video/portada-movil-720.mp4"},
     "answer": ("<strong>Maar Studio Creativo</strong> es una agencia de marketing boutique en Mallorca especializada en "
