@@ -366,15 +366,15 @@ def write(path, content):
 # ---------- páginas ----------
 
 def hero_media():
-    v = C.HOME["video"]
-    poster = f'/assets/img/{C.HOME["poster"]}-1600.webp'
-    have = all(os.path.exists(os.path.join(ROOT, p.lstrip("/"))) for p in (v["desktop"], v["mobile"]))
-    if have:
-        return (f'<video autoplay muted loop playsinline preload="metadata" poster="{poster}" aria-hidden="true">'
-                f'<source src="{v["mobile"]}" type="video/mp4" media="(max-width: 767px)">'
-                f'<source src="{v["desktop"]}" type="video/mp4"></video>')
-    tag = ('<div class="slot-tag">▶ Hueco para el vídeo de portada · horizontal 1920×1080 y vertical 720×1280, sin sonido, 8-15 s</div>' if PREVIEW else "")
-    return img(C.HOME["poster"], C.HOME["poster_alt"], sizes="100vw", eager=True) + tag
+    """Escritorio: foto. Móvil: vídeo vertical (se carga solo en móvil, vía site.js)."""
+    v = C.HOME["video"]["mobile"]
+    out = img(C.HOME["poster"], C.HOME["poster_alt"], sizes="100vw", eager=True)
+    if os.path.exists(os.path.join(ROOT, v.lstrip("/"))):
+        out += (f'<video class="hero__video" muted loop playsinline preload="none" '
+                f'poster="/assets/img/portada-movil-poster.webp" data-src="{v}" aria-hidden="true"></video>')
+    if PREVIEW:
+        out += '<div class="slot-tag slot-tag--desk">Hueco para la foto de portada de escritorio · horizontal, mín. 2400 px de ancho</div>'
+    return out
 
 
 def build_home():
