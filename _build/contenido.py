@@ -152,7 +152,7 @@ HOME = {
     "poster": "portada-video",
     "poster_alt": "Proyectos de Maar Studio Creativo en Mallorca: restaurantes, golf, moda y beach club",
     # Coloca aquí los vídeos de portada cuando los tengas (MP4, sin sonido).
-    "video": {"desktop": "/assets/video/portada-1920.mp4", "mobile": "/assets/video/portada-movil-720.mp4"},
+    "video": {"desktop": "/assets/video/portada-2560.mp4", "mobile": "/assets/video/portada-movil-1080.mp4"},
     "answer": ("<strong>Maar Studio Creativo</strong> es una agencia de marketing boutique en Mallorca especializada en "
                "restaurantes, hoteles y agroturismos. Creamos el contenido, gestionamos tus redes sociales y lanzamos campañas en Meta Ads y Google Ads. "
                "Trabajamos con un número limitado de proyectos para dedicar a cada uno el tiempo que merece."),
