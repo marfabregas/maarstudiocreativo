@@ -731,14 +731,52 @@ def build_contact():
     write("/contacto/error/", layout("/contacto/error/", f"{T['ko_title']} · Maar Studio Creativo", T["ko_desc"], ko, [], noindex=True))
 
 
+MONTHS = {"es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+          "ca": ["de gener", "de febrer", "de març", "d'abril", "de maig", "de juny", "de juliol", "d'agost", "de setembre", "d'octubre", "de novembre", "de desembre"],
+          "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]}
+
+
+def nice_date(d):
+    y, m, dd = (int(x) for x in d.split("-"))
+    if LANG == "en":
+        return f"{dd} {MONTHS['en'][m - 1]} {y}"
+    return f"{dd} {MONTHS[LANG][m - 1]} {y}" if LANG == "ca" else f"{dd} de {MONTHS['es'][m - 1]} de {y}"
+
+
 def build_blog():
     B = C.BLOG
     cats = "".join(f"<li><strong>{e(n)}</strong> · {e(d)}</li>" for n, d in B["categories"])
+    posts = ""
+    if B["posts"]:
+        items = "".join(
+            f'<a class="card card--link post-card" href="{p["path"]}"><figure>{img(p["cover"], p["cover_alt"], sizes="(min-width: 900px) 33vw, 100vw")}</figure>'
+            f'<span class="eyebrow">{e(p["category"])} · {nice_date(p["date"])}</span><h3>{e(p["h1"])}</h3><p>{e(p["description"])}</p>'
+            f'<span class="more">{T["blog_read"]}</span></a>' for p in B["posts"])
+        posts = f'<section class="section"><div class="wrap"><h2>{T["blog_latest"]}</h2><div class="grid grid--3">{items}</div></div></section>'
     body = f'''<section class="page-hero"><div class="wrap">{crumbs_html([(T["nav_home"], "/"), ("Blog", "/blog/")])}<span class="eyebrow">Blog</span><h1>{e(B["h1"])}</h1><p class="lead">{e(B["lead"])}</p></div></section>
-<section class="section"><div class="wrap"><h2>{T["blog_find"]}</h2><ul class="list">{cats}</ul>
-<p class="note">{T["blog_soon"]}</p></div></section>{cta_html()}'''
+{posts}<section class="section section--cream"><div class="wrap"><h2>{T["blog_find"]}</h2><ul class="list">{cats}</ul>
+<p class="note">{T["blog_more"] if B["posts"] else T["blog_soon"]}</p></div></section>{cta_html()}'''
     # noindex mientras no haya artículos: una página vacía no aporta y puede restar.
     write("/blog/", layout("/blog/", B["title"], B["description"], body, [crumbs_schema([(T["nav_home"], "/"), ("Blog", "/blog/")])], noindex=not B["posts"]))
+    for p in B["posts"]:
+        build_post(p)
+
+
+def build_post(p):
+    crumbs = [(T["nav_home"], "/"), ("Blog", "/blog/"), (p["h1"], p["path"])]
+    html_body = open(os.path.join(ROOT, "_build/blog", f'{p["file"]}.{LANG}.html'), encoding="utf-8").read()
+    html_body = re.sub(r"\{\{IMG:([a-z0-9-]+)\|([^}]*)\}\}", lambda m: f"<figure>{img(m.group(1), html.unescape(m.group(2)), sizes='(min-width: 900px) 44rem, 100vw')}</figure>", html_body)
+    body = f'''<section class="page-hero page-hero--post"><div class="wrap">{crumbs_html(crumbs)}<span class="eyebrow">{e(p["category"])} · <time datetime="{p["date"]}">{nice_date(p["date"])}</time></span><h1>{e(p["h1"])}</h1>
+<p class="note">Mar Fàbregas · Maar Studio Creativo</p></div></section>
+<article class="section article-sec"><div class="wrap"><figure class="article__cover">{img(p["cover"], p["cover_alt"], sizes="(min-width: 1100px) 1100px, 100vw", eager=True)}</figure>
+<div class="article">{html_body}</div></div></article>
+{cta_html()}'''
+    url = SITE["url"] + i18n.loc(p["path"], LANG)
+    post = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["h1"], "description": p["description"],
+            "datePublished": p["date"], "dateModified": p.get("updated", p["date"]), "inLanguage": i18n.HTML_LANG[LANG],
+            "mainEntityOfPage": url, "image": f'{SITE["url"]}/assets/img/{p["cover"]}-1600.webp',
+            "author": {"@id": PERSON_ID}, "publisher": {"@id": ORG_ID}}
+    write(p["path"], layout(p["path"], p["title"], p["description"], body, [post, crumbs_schema(crumbs), faq_schema(p["faqs"])], og_image=p["cover"]))
 
 
 def build_legal():
@@ -813,7 +851,7 @@ if __name__ == "__main__":
             build_404()
     LANG, C, T = "es", C_ES, i18n.T["es"]
     SITE = C.SITE
-    indexable = ["/"] + [p["path"] for p in C.LANDINGS] + ["/proyectos/"] + [f"/proyectos/{k}/" for k in C.PROJECTS["order"]] + ["/contacto/"] + (["/blog/"] if C.BLOG["posts"] else [])
+    indexable = ["/"] + [p["path"] for p in C.LANDINGS] + ["/proyectos/"] + [f"/proyectos/{k}/" for k in C.PROJECTS["order"]] + ["/contacto/"] + (["/blog/"] + [p["path"] for p in C.BLOG["posts"]] if C.BLOG["posts"] else [])
     if not PREVIEW:
         build_sitemap(indexable)
         build_llms()
