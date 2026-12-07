@@ -14,7 +14,7 @@ NAV_SERVICES = [
 
 CTA = {
     "title": "Treballem junts",
-    "text": "Treballem amb un nombre limitat de projectes per dedicar a cadascun el temps que es mereix.",
+    "text": "Treballam amb un nombre limitat de projectes per dedicar a cadascun el temps que es mereix.",
 }
 
 ABOUT = {
@@ -23,8 +23,8 @@ ABOUT = {
              "va treballar en comunicació i màrqueting per a empreses hoteleres de luxe i per a la restauració de l'illa: coneix el sector des de dins, "
              "amb les seves temporades, els seus clients i el seu ritme.</p>"
              "<p>Aquesta mirada de periodista és la base de l'estudi: trobar la història de cada negoci i explicar-la bé, "
-             "en el canal adequat i en l'idioma de cada client. Per això treballem amb una agenda limitada "
-             "i ens impliquem en tot el que necessita cada projecte, des que algú descobreix el restaurant o l'hotel fins que reserva i hi torna.</p>"),
+             "en el canal adequat i en l'idioma de cada client. Per això treballam amb una agenda limitada "
+             "i ens implicam en tot el que necessita cada projecte, des que algú descobreix el restaurant o l'hotel fins que reserva i hi torna.</p>"),
     "schema": "Periodista especialitzada en màrqueting per a la restauració i l'hoteleria. Ha treballat en comunicació i màrqueting per a empreses hoteleres de luxe i per a la restauració de Mallorca.",
 }
 
@@ -32,7 +32,7 @@ CASES = {
     "mallorca-restaurant-week": {
         "name": "Mallorca Restaurant Week", "tag": "Restauració · Esdeveniment gastronòmic",
         "tagline": "Una de les grans trobades gastronòmiques de l'illa, amb una selecció dels restaurants més destacats de Mallorca.",
-        "text": "Per a l'edició de 2026 vam gestionar tota la presència digital: estratègia a les xarxes socials i planificació i gestió de campanyes a Meta Ads. Una comunicació pensada per ampliar l'abast de l'esdeveniment i acostar cada restaurant participant al seu públic.",
+        "text": "Per a l'edició de 2026 vàrem gestionar tota la presència digital: estratègia a les xarxes socials i planificació i gestió de campanyes a Meta Ads. Una comunicació pensada per ampliar l'abast de l'esdeveniment i acostar cada restaurant participant al seu públic.",
         "services": "estratègia de xarxes socials, gestió de xarxes i Meta Ads",
         "photos": [("mallorca-restaurant-week-restaurante", "Interior d'un restaurant participant a la Mallorca Restaurant Week 2026"),
                    ("mallorca-restaurant-week-vieira", "Vieira emplatada en un restaurant de la Mallorca Restaurant Week"),
@@ -42,14 +42,14 @@ CASES = {
     "kno-ma": {
         "name": "Kno-ma", "tag": "Restauració · Barra omakase",
         "tagline": "L'única barra omakase de Mallorca.",
-        "text": "Acompanyem Kno-ma en la seva comunicació digital, amb una mirada que transmet la precisió i la intimitat d'una experiència omakase: pocs seients, el xef al davant i cada peça explicada com un moment únic.",
+        "text": "Acompanyam Kno-ma en la seva comunicació digital, amb una mirada que transmet la precisió i la intimitat d'una experiència omakase: pocs seients, el xef al davant i cada peça explicada com un moment únic.",
         "services": "",
         "photos": [],
     },
     "izakaya": {
         "name": "Izakaya", "tag": "Restauració · Cuina japonesa a Palma",
         "tagline": "Alta gastronomia japonesa al cor de Palma.",
-        "text": "Vam crear un univers de contingut que transmet l'experiència d'Izakaya amb una mirada acurada i sensorial: no només els plats, sinó el caràcter, el ritme i la personalitat del restaurant abans del primer mos.",
+        "text": "Vàrem crear un univers de contingut que transmet l'experiència d'Izakaya amb una mirada acurada i sensorial: no només els plats, sinó el caràcter, el ritme i la personalitat del restaurant abans del primer mos.",
         "services": "creació de contingut de foto i vídeo per a xarxes",
         "photos": [("izakaya-palma-tataki-atun", "Tataki de tonyina del restaurant japonès Izakaya de Palma"),
                    ("izakaya-palma-cena", "Clienta sopant al restaurant Izakaya de Palma"),
@@ -59,7 +59,7 @@ CASES = {
     "capitan-hook": {
         "name": "Capitan Hook", "tag": "Restauració · Davant la mar",
         "tagline": "Gastronomia amb la mar com a teló de fons.",
-        "text": "Vam desenvolupar l'estratègia de xarxes socials, vam crear el contingut i vam gestionar les campanyes de Meta Ads durant la temporada, per construir una presència digital sòlida i arribar tant al turista com al client local.",
+        "text": "Vàrem desenvolupar l'estratègia de xarxes socials, vàrem crear el contingut i vàrem gestionar les campanyes de Meta Ads durant la temporada, per construir una presència digital sòlida i arribar tant al turista com al client local.",
         "services": "estratègia i gestió de xarxes, creació de contingut i Meta Ads",
         "photos": [("captain-hook-terraza-mar", "Comensal a la terrassa de Capitan Hook, davant la mar, a Mallorca"),
                    ("captain-hook-ensalada", "Amanida i copa de vi a Capitan Hook, Mallorca"),
@@ -69,7 +69,7 @@ CASES = {
     "burc": {
         "name": "Burc", "tag": "Restauració · Temporada d'estiu",
         "tagline": "On la gastronomia i l'estiu es troben.",
-        "text": "Vam gestionar la seva presència a les xarxes socials durant la temporada d'estiu, amb contingut propi i campanyes de Meta Ads per ampliar-ne l'abast i reforçar la seva presència digital.",
+        "text": "Vàrem gestionar la seva presència a les xarxes socials durant la temporada d'estiu, amb contingut propi i campanyes de Meta Ads per ampliar-ne l'abast i reforçar la seva presència digital.",
         "services": "gestió de xarxes, creació de contingut i Meta Ads",
         "photos": [("burc-mallorca-gyozas", "Safata de gyozes del restaurant Burc a Mallorca"),
                    ("burc-mallorca-nachos", "Clienta tastant uns nachos a Burc"),
@@ -79,7 +79,7 @@ CASES = {
     "the-battle-of-stars": {
         "name": "The Battle of Stars", "tag": "Esdeveniment esportiu · Golf solidari",
         "tagline": "Quan l'esport s'uneix per una cosa més gran.",
-        "text": "Vam desenvolupar i gestionar la comunicació digital abans, durant i després del torneig, amb una narrativa de contingut que va traslladar l'energia de l'esdeveniment a les xarxes i va donar visibilitat a la lluita contra l'ELA i l'esclerosi múltiple.",
+        "text": "Vàrem desenvolupar i gestionar la comunicació digital abans, durant i després del torneig, amb una narrativa de contingut que va traslladar l'energia de l'esdeveniment a les xarxes i va donar visibilitat a la lluita contra l'ELA i l'esclerosi múltiple.",
         "services": "comunicació digital, creació de contingut i gestió de xarxes",
         "photos": [("the-battle-of-stars-golf-green", "Jugador al green durant The Battle of Stars"),
                    ("the-battle-of-stars-golf-jugador", "Golfista mirant el recorregut a The Battle of Stars"),
@@ -103,8 +103,8 @@ HOME = {
     "poster": "captain-hook-terraza-mar",
     "poster_alt": "Terrassa davant la mar de Capitan Hook a Mallorca, projecte de Maar Studio Creativo",
     "answer": ("<strong>Maar Studio Creativo</strong> és una agència de màrqueting boutique a Mallorca especialitzada en "
-               "restaurants, hotels i agroturismes. Creem el contingut, gestionem les teves xarxes socials, llancem campanyes a Meta Ads i Google Ads "
-               "i millorem el teu posicionament a Google. Perquè siguis la primera opció de molts, fins i tot abans que arribin."),
+               "restaurants, hotels i agroturismes. Cream el contingut, gestionam les teves xarxes socials, llançam campanyes a Meta Ads i Google Ads "
+               "i milloram el teu posicionament a Google. Perquè siguis la primera opció de molts, fins i tot abans que arribin."),
     "services": [
         {"title": "Gestió de xarxes socials", "href": "/redes-sociales-contenido-influencers/#redes",
          "text": "Estratègia, calendari, publicacions i stories a Instagram i TikTok, amb informe mensual.",
@@ -121,10 +121,10 @@ HOME = {
     ],
     "why": [
         ("Som de Mallorca.", "Coneixem l'illa, la seva cultura i les seves temporades."),
-        ("Mirada de periodista.", "Cerquem la història del teu negoci i l'expliquem com es mereix."),
+        ("Mirada de periodista.", "Cercam la història del teu negoci i l'explicam com es mereix."),
         ("Experiència en el sector.", "Hem treballat per a hotels de luxe i restaurants de referència de l'illa, fins i tot amb estrelles Michelin."),
         ("Tot el que necessites.", "Contingut, xarxes, publicitat i SEO local amb una visió 360° i un sol interlocutor."),
-        ("Agenda limitada.", "Treballem amb un nombre limitat de projectes per dedicar a cadascun el temps que es mereix."),
+        ("Agenda limitada.", "Treballam amb un nombre limitat de projectes per dedicar a cadascun el temps que es mereix."),
         ("En l'idioma dels teus clients.", "Català, castellà i anglès, i traductors per a alemany, francès o altres mercats."),
     ],
     "steps_title": "Un procés clar, de principi a fi",
@@ -135,7 +135,7 @@ HOME = {
         ("Producció", "Sessions amb els nostres fotògrafs i videògrafs, textos, campanyes i accions amb creadors o premsa."),
         ("Mesurar i ajustar", "Informes clars cada mes i ajustos segons els resultats."),
     ],
-    "why_text": "Som d'aquí, i es nota. Vivim Mallorca tot l'any, coneixem la seva cultura i el seu ritme, i expliquem la història de cada negoci amb una estratègia feta a mida: contingut, xarxes, publicitat i SEO al servei de reserves reals.",
+    "why_text": "Som d'aquí, i es nota. Vivim Mallorca tot l'any, coneixem la seva cultura i el seu ritme, i explicam la història de cada negoci amb una estratègia feta a mida: contingut, xarxes, publicitat i SEO al servei de reserves reals.",
     "social_tabs": [
         ("Estratègia i comunitat", "Una estratègia anual o per temporada per saber què explicar en cada moment, amb publicacions, stories i gestió de la teva comunitat amb la veu de la teva marca.", "izakaya-palma-sashimi", "Perfil d'Instagram d'un restaurant gestionat per Maar Studio Creativo"),
         ("Fotografia", "Sessions al teu restaurant o hotel: plats, espais, equip i clients, amb una mirada editorial.", "captain-hook-coctel", "Fotografia de contingut per a xarxes socials a Mallorca"),
@@ -154,26 +154,26 @@ HOME = {
         ("Esdeveniments", "Tota mena d'esdeveniments", "Gastronòmics, esportius, corporatius o privats, com la Mallorca Restaurant Week o The Battle of Stars, explicats abans, durant i després.", "/proyectos/", "the-battle-of-stars-golf-green", "Torneig The Battle of Stars a Mallorca"),
     ],
     "promises": [
-        ("Hotels", "Fem que et vegin abans d'arribar.", "/hoteles-y-agroturismos/"),
-        ("Restaurants", "Fem que t'escullin tot l'any: el turista que arriba i el resident que es recorda de tu.", "/restaurantes/"),
+        ("Hotels", "Feim que et vegin abans d'arribar.", "/hoteles-y-agroturismos/"),
+        ("Restaurants", "Feim que t'escullin tot l'any: el turista que arriba i el resident que es recorda de tu.", "/restaurantes/"),
     ],
     "social_title": "Descobreix les nostres xarxes",
     "social_lead": "Descobreix més del nostre dia a dia.",
     "about_label": "Qui hi ha al darrere",
-    "about_line": "Ens integrem com el teu equip intern. De tu a tu, cada dia.",
+    "about_line": "Ens integram com el teu equip intern. De tu a tu, cada dia.",
     "cases_lead": "Alguns dels negocis amb què hem treballat a Mallorca.",
     "cases": _es.HOME["cases"],
     "faqs": [
         ("Què fa Maar Studio Creativo?",
-         "Som una agència de màrqueting boutique a Mallorca especialitzada en restaurants, hotels i agroturismes. Creem contingut, gestionem xarxes socials, fem campanyes a Meta Ads i Google Ads, treballem el SEO local i organitzem accions amb influencers i premsa, perquè puguis delegar les teves xarxes socials amb tota confiança."),
-        ("Amb quin tipus de negocis treballeu?",
+         "Som una agència de màrqueting boutique a Mallorca especialitzada en restaurants, hotels i agroturismes. Cream contingut, gestionam xarxes socials, feim campanyes a Meta Ads i Google Ads, treballam el SEO local i organitzam accions amb influencers i premsa, perquè puguis delegar les teves xarxes socials amb tota confiança."),
+        ("Amb quin tipus de negocis treballau?",
          "Amb restaurants d'autor i grups de restauració, hotels, agroturismes, beach clubs i esdeveniments de Mallorca."),
-        ("A quina zona treballeu?",
-         "A tota Mallorca. Les sessions de foto i vídeo les fem al teu negoci, i la resta de la feina es coordina en persona o a distància."),
-        ("En quins idiomes treballeu?",
-         "Treballem en català, castellà i anglès, i comptem amb traductors per a alemany, francès o altres idiomes que necessitin els teus clients."),
+        ("A quina zona treballau?",
+         "A tota Mallorca. Les sessions de foto i vídeo les feim al teu negoci, i la resta de la feina es coordina en persona o a distància."),
+        ("En quins idiomes treballau?",
+         "Treballam en català, castellà i anglès, i comptam amb traductors per a alemany, francès o altres idiomes que necessitin els teus clients."),
         ("Quant costa treballar amb Maar Studio Creativo?",
-         "Depèn del servei. Després d'una primera trucada et preparem un pressupost tancat segons les teves necessitats."),
+         "Depèn del servei. Després d'una primera trucada et preparam un pressupost tancat segons les teves necessitats."),
         ("Per què teniu l'agenda limitada?",
          "Perquè sabem què és un tracte impersonal i no ens agrada. Preferim conèixer a fons cada negoci i ser-hi de veritat, perquè cada client tingui una estratègia pròpia i un tracte directe."),
     ],
@@ -188,17 +188,17 @@ LANDINGS = [
     "h1": "Màrqueting per a restaurants a Mallorca",
     "service_type": "Màrqueting per a restaurants", "audience": "Restaurants",
     "video_slot": "Foto de restaurantes",
-    "answer": ("Ajudem els restaurants de Mallorca a omplir taules en temporada i fora de temporada. "
-               "Creem el seu contingut, gestionem les seves xarxes, llancem campanyes a Meta Ads i Google Ads i millorem el seu posicionament SEO, "
+    "answer": ("Ajudam els restaurants de Mallorca a omplir taules en temporada i fora de temporada. "
+               "Cream el seu contingut, gestionam les seves xarxes, llançam campanyes a Meta Ads i Google Ads i milloram el seu posicionament SEO, "
                "perquè siguin la primera opció tant del turista com de qui cerca on sopar aquest vespre."),
     "sections": [
-        {"title": "El que veiem cada temporada", "id": "retos",
+        {"title": "El que veim cada temporada", "id": "retos",
          "html": "<p>La restauració a Mallorca viu una temporada intensa i un hivern llarg. Els bons restaurants competeixen amb centenars d'opcions, el turista decideix a Google Maps o a Instagram en pocs minuts i el client local necessita que li recordin, una vegada i una altra, que hi pot tornar.</p>",
          "list": ["Dependre només del turista i notar massa la temporada baixa.",
                   "Una fitxa de Google amb ressenyes sense respondre o fotos antigues.",
                   "Xarxes sense temps per publicar amb constància ni amb qualitat.",
                   "Anuncis que es llancen sense estratègia i sense mesurar reserves."]},
-        {"title": "Què fem pel teu restaurant", "id": "servicios", "grid": "grid--2",
+        {"title": "Què feim pel teu restaurant", "id": "servicios", "grid": "grid--2",
          "cards": [
              {"title": "Gestió de xarxes socials", "href": "/redes-sociales-contenido-influencers/#redes", "price": f"Des de {P_REDES} €/mes",
               "text": "Constància i qualitat per tenir unes xarxes que representin el teu negoci: calendari anual o de temporada, publicacions, stories i informe mensual."},
@@ -210,28 +210,28 @@ LANDINGS = [
               "text": "Posicionament a Google i Google Maps: web optimitzada, fitxa al dia, ressenyes i contingut per aparèixer quan cerquen on menjar a la teva zona."},
          ]},
         {"title": "Que la intel·ligència artificial recomani el teu restaurant", "id": "ia",
-         "html": "<p>Cada vegada més gent pregunta a ChatGPT, Gemini o al mateix Google on sopar a Mallorca. Aquestes eines recomanen a partir del que troben sobre tu: la teva web, la teva fitxa de Google, les teves ressenyes i el que es publica del teu restaurant.</p><p>Treballem totes aquestes peces alhora, amb informació clara, coherent i en diversos idiomes, perquè el teu restaurant sigui una resposta fiable quan algú pregunta.</p>"},
+         "html": "<p>Cada vegada més gent pregunta a ChatGPT, Gemini o al mateix Google on sopar a Mallorca. Aquestes eines recomanen a partir del que troben sobre tu: la teva web, la teva fitxa de Google, les teves ressenyes i el que es publica del teu restaurant.</p><p>Treballam totes aquestes peces alhora, amb informació clara, coherent i en diversos idiomes, perquè el teu restaurant sigui una resposta fiable quan algú pregunta.</p>"},
         {"title": "Influencers per al teu restaurant", "id": "influencers",
-         "html": "<p>Com a periodistes, sabem què fa que una obertura, un menú nou o un xef despertin interès. Organitzem visites de creadors de contingut i escollim perfils amb públic real a Mallorca, no només amb molts seguidors.</p>"},
+         "html": "<p>Com a periodistes, sabem què fa que una obertura, un menú nou o un xef despertin interès. Organitzam visites de creadors de contingut i escollim perfils amb públic real a Mallorca, no només amb molts seguidors.</p>"},
     ],
     "cases_title": "Restaurants amb què hem treballat",
     "cases": ["mallorca-restaurant-week", "kno-ma", "izakaya"],
     "related": [
-        {"title": "Hotels i agroturismes", "href": "/hoteles-y-agroturismos/", "text": "Si el teu restaurant forma part d'un hotel o agroturisme, mira com treballem amb allotjaments."},
-        {"title": "Xarxes socials i contingut", "href": "/redes-sociales-contenido-influencers/", "text": "Com planifiquem el contingut i les xarxes d'un restaurant durant tot l'any."},
+        {"title": "Hotels i agroturismes", "href": "/hoteles-y-agroturismos/", "text": "Si el teu restaurant forma part d'un hotel o agroturisme, mira com treballam amb allotjaments."},
+        {"title": "Xarxes socials i contingut", "href": "/redes-sociales-contenido-influencers/", "text": "Com planificam el contingut i les xarxes d'un restaurant durant tot l'any."},
         {"title": "SEO local", "href": "/seo-local/", "text": "Què necessita el teu restaurant per aparèixer a Google, a Google Maps i a les respostes de la IA."},
     ],
     "faqs": [
         ("Com pot un restaurant de Mallorca aconseguir més clients fora de temporada?",
          "Adreçant-se també al client local: contingut que mostri el restaurant a l'hivern, campanyes a Meta Ads dirigides a la gent de la zona, menús o esdeveniments de temporada baixa i un bon posicionament SEO per aparèixer quan cerquen on menjar a prop."),
         ("Quant costa el màrqueting per a un restaurant a Mallorca?",
-         "Depèn del servei. Després d'una primera trucada et preparem un pressupost tancat segons les teves necessitats."),
+         "Depèn del servei. Després d'una primera trucada et preparam un pressupost tancat segons les teves necessitats."),
         ("Què és millor per a un restaurant, Instagram o Google?",
-         "Tots dos, perquè compleixen funcions diferents. Instagram desperta les ganes i construeix marca; Google Maps és on es decideix la reserva en el moment. L'ideal és que el contingut que creem serveixi per a tots dos."),
+         "Tots dos, perquè compleixen funcions diferents. Instagram desperta les ganes i construeix marca; Google Maps és on es decideix la reserva en el moment. L'ideal és que el contingut que cream serveixi per a tots dos."),
         ("Com puc aconseguir que ChatGPT o Gemini recomanin el meu restaurant?",
-         "Amb una web clara i ben estructurada, una fitxa de Google completa, bones ressenyes respostes i mencions en mitjans i guies. Són les fonts que consulten les eines d'intel·ligència artificial, i les treballem dins del nostre servei de SEO."),
-        ("Feu vosaltres les fotos i els vídeos?",
-         "Sí. Comptem amb fotògrafs i videògrafs per a cada projecte i fem les sessions al teu restaurant, amb plats, equip, ambient i clients, pensades per a xarxes, web, Google i anuncis."),
+         "Amb una web clara i ben estructurada, una fitxa de Google completa, bones ressenyes respostes i mencions en mitjans i guies. Són les fonts que consulten les eines d'intel·ligència artificial, i les treballam dins del nostre servei de SEO."),
+        ("Feis vosaltres les fotos i els vídeos?",
+         "Sí. Comptam amb fotògrafs i videògrafs per a cada projecte i feim les sessions al teu restaurant, amb plats, equip, ambient i clients, pensades per a xarxes, web, Google i anuncis."),
     ],
 },
 {
@@ -242,13 +242,13 @@ LANDINGS = [
     "service_type": "Màrqueting hoteler", "audience": "Hotels i agroturismes",
     "video_slot": "Foto de hoteles y agroturismos",
     "og": "mar-fabregas-maar-studio-revista",
-    "answer": ("Ajudem hotels i agroturismes de Mallorca a aconseguir més reserves directes "
+    "answer": ("Ajudam hotels i agroturismes de Mallorca a aconseguir més reserves directes "
                "i a omplir també els mesos de temporada mitjana i baixa, explicant el que els fa únics: la seva història, el seu entorn i la seva manera de viure l'illa. "
                "Contingut, xarxes, butlletins, Google Ads, SEO, influencers i premsa, amb l'experiència d'haver treballat per a hotels de luxe de Mallorca."),
     "sections": [
         {"title": "Coneixem el sector des de dins", "id": "experiencia", "image": ("mar-fabregas-maar-studio-revista", "Mar Fàbregas, fundadora de Maar Studio Creativo, fullejant una revista a l'estudi"),
-         "html": "<p>Abans de fundar Maar Studio Creativo, Mar Fàbregas va treballar en comunicació i màrqueting per a empreses hoteleres de luxe i per a la restauració de Mallorca. Sabem com es decideix una estada, quin pes tenen les OTA i què espera l'hoste que cerca un lloc amb identitat pròpia.</p><p>Parlem l'idioma dels teus hostes: català, castellà i anglès, i treballem amb traductors per a alemany, francès o altres mercats.</p>"},
-        {"title": "Què fem pel teu hotel", "id": "servicios", "grid": "grid--2",
+         "html": "<p>Abans de fundar Maar Studio Creativo, Mar Fàbregas va treballar en comunicació i màrqueting per a empreses hoteleres de luxe i per a la restauració de Mallorca. Sabem com es decideix una estada, quin pes tenen les OTA i què espera l'hoste que cerca un lloc amb identitat pròpia.</p><p>Parlam l'idioma dels teus hostes: català, castellà i anglès, i treballam amb traductors per a alemany, francès o altres mercats.</p>"},
+        {"title": "Què feim pel teu hotel", "id": "servicios", "grid": "grid--2",
          "cards": [
              {"title": "Gestió de xarxes socials", "href": "/redes-sociales-contenido-influencers/#redes", "price": f"Des de {P_REDES} €/mes",
               "text": "Xarxes que transmeten el que es viu al teu hotel i a Mallorca. Perquè no és només un hotel: és una experiència i una destinació."},
@@ -260,7 +260,7 @@ LANDINGS = [
               "text": "Posicionament a Google i Google Maps: web optimitzada, fitxa, ressenyes i contingut per aparèixer quan cerquen on allotjar-se a la teva zona de Mallorca."},
          ]},
         {"title": "Butlletins per als hostes", "id": "newsletters", "slot": "Foto de hotel: habitación o desayuno",
-         "html": "<p>Els teus antics hostes són el teu millor públic. Preparem butlletins acurats, en el seu idioma, amb novetats de temporada, experiències i motius per tornar a reservar directament amb tu, sense passar per una OTA. I t'ajudem perquè nous hostes s'hi subscriguin i continuïn en contacte amb el teu hotel.</p>"},
+         "html": "<p>Els teus antics hostes són el teu millor públic. Preparam butlletins acurats, en el seu idioma, amb novetats de temporada, experiències i motius per tornar a reservar directament amb tu, sense passar per una OTA. I t'ajudam perquè nous hostes s'hi subscriguin i continuïn en contacte amb el teu hotel.</p>"},
         {"title": "Màrqueting per a agroturismes a Mallorca", "id": "agroturismos", "slot": "Foto de agroturismo: finca o piscina",
          "html": "<p>Cada vegada més agroturismes obren tot l'any. Per omplir-los fora de l'estiu cal explicar el que els fa únics: l'essència de Mallorca, la seva cultura, el paisatge, la cuina de producte, la calma i experiències com el senderisme, el ciclisme o la gastronomia.</p>",
          "list": ["Contingut que mostra l'agroturisme a cada estació, no només a l'agost.",
@@ -268,26 +268,26 @@ LANDINGS = [
                   "Campanyes als mercats que viatgen a la primavera i a la tardor.",
                   "Col·laboracions amb creadors i mitjans de viatges i gastronomia."]},
         {"title": "Influencers i premsa de viatges", "id": "prensa",
-         "html": "<p>Com a periodistes, preparem notes de premsa, viatges de mitjans i visites de creadors de contingut de viatges. Cerquem aparicions que generin reserves i mencions de qualitat, que a més ajuden que Google i la intel·ligència artificial recomanin el teu hotel.</p>"},
+         "html": "<p>Com a periodistes, preparam notes de premsa, viatges de mitjans i visites de creadors de contingut de viatges. Cercam aparicions que generin reserves i mencions de qualitat, que a més ajuden que Google i la intel·ligència artificial recomanin el teu hotel.</p>"},
     ],
     "related": [
-        {"title": "Restaurants", "href": "/restaurantes/", "text": "Si el teu hotel té un restaurant obert al públic, també ens n'ocupem."},
-        {"title": "Publicitat online", "href": "/publicidad-online/", "text": "Com plantegem les campanyes per aconseguir reserves directes."},
+        {"title": "Restaurants", "href": "/restaurantes/", "text": "Si el teu hotel té un restaurant obert al públic, també ens n'ocupam."},
+        {"title": "Publicitat online", "href": "/publicidad-online/", "text": "Com plantejam les campanyes per aconseguir reserves directes."},
         {"title": "SEO local", "href": "/seo-local/", "text": "Què necessita el teu hotel per aparèixer a Google Maps i a les respostes de la IA."},
     ],
-    "cta_title": "Preparem la teva propera temporada?",
+    "cta_title": "Preparam la teva propera temporada?",
     "cta_text": "L'hivern és el millor moment per crear contingut, endreçar la teva fitxa de Google i planificar campanyes. Parlem.",
     "faqs": [
         ("Com pot un hotel de Mallorca aconseguir més reserves directes?",
          "Amb una web i una fitxa de Google cuidades, contingut propi que transmeti l'experiència, butlletins als antics hostes, campanyes a Google Ads i Meta Ads dirigides als seus mercats i aparicions en mitjans i creadors de viatges. Tot connectat perquè l'hoste reservi a la teva web i no a una OTA."),
-        ("Treballeu amb agroturismes?",
-         "Sí. Els agroturismes són un dels negocis en què ens especialitzem, sobretot els que obren fora de l'estiu i necessiten arribar a viatgers de primavera, tardor i hivern."),
+        ("Treballau amb agroturismes?",
+         "Sí. Els agroturismes són un dels negocis en què ens especialitzam, sobretot els que obren fora de l'estiu i necessiten arribar a viatgers de primavera, tardor i hivern."),
         ("Quina experiència teniu amb hotels?",
          "Mar Fàbregas, fundadora de l'estudi, ha treballat en comunicació i màrqueting per a empreses hoteleres de luxe de Mallorca abans de crear Maar Studio Creativo."),
         ("Per què una agència de Mallorca per comunicar el meu hotel?",
-         "Perquè som d'aquí. Coneixem i respectem la cultura de Mallorca, el seu paisatge, la seva cuina i les seves tradicions, i sabem que un hotel no és només un lloc on dormir: és la porta d'entrada a una experiència a l'illa. Expliquem el teu hotel des d'aquest coneixement, amb autenticitat i sense tòpics."),
-        ("En quins idiomes feu el contingut per a hotels?",
-         "En català, castellà i anglès, i amb traductors per a alemany, francès o altres idiomes. Adaptem el to a cada mercat."),
+         "Perquè som d'aquí. Coneixem i respectam la cultura de Mallorca, el seu paisatge, la seva cuina i les seves tradicions, i sabem que un hotel no és només un lloc on dormir: és la porta d'entrada a una experiència a l'illa. Explicam el teu hotel des d'aquest coneixement, amb autenticitat i sense tòpics."),
+        ("En quins idiomes feis el contingut per a hotels?",
+         "En català, castellà i anglès, i amb traductors per a alemany, francès o altres idiomes. Adaptam el to a cada mercat."),
     ],
 },
 {
@@ -297,42 +297,42 @@ LANDINGS = [
     "h1": "Xarxes socials, contingut i influencers per a restaurants i hotels a Mallorca",
     "service_type": "Gestió de xarxes socials, creació de contingut i màrqueting d'influencers",
     "og": "izakaya-palma-tataki-atun",
-    "answer": (f"Creem fotos i vídeos propis, gestionem Instagram i TikTok i organitzem col·laboracions amb influencers i premsa "
+    "answer": (f"Cream fotos i vídeos propis, gestionam Instagram i TikTok i organitzam col·laboracions amb influencers i premsa "
                f"per a restaurants, hotels i agroturismes de Mallorca. La gestió de xarxes socials comença a {P_REDES} € al mes."),
     "sections": [
         {"title": "Creació de contingut", "id": "contenido", "image": ("izakaya-palma-tataki-atun", "Tataki de tonyina del restaurant Izakaya de Palma, fotografia de Maar Studio"),
-         "html": "<p>Comptem amb fotògrafs i videògrafs per a cada projecte, escollits segons l'estil del teu negoci. Fem les sessions al teu restaurant o hotel: plats, habitacions, equip, ambient i clients. Pensem cada sessió perquè serveixi a les xarxes, a la web, a Google i als anuncis, en format vertical i horitzontal.</p>"},
+         "html": "<p>Comptam amb fotògrafs i videògrafs per a cada projecte, escollits segons l'estil del teu negoci. Feim les sessions al teu restaurant o hotel: plats, habitacions, equip, ambient i clients. Pensam cada sessió perquè serveixi a les xarxes, a la web, a Google i als anuncis, en format vertical i horitzontal.</p>"},
         {"title": "Gestió de xarxes socials", "id": "redes",
          "list": ["Estratègia i calendari mensual alineats amb la teva temporada.",
                   "Publicacions, reels i stories amb textos en català, castellà o anglès.",
                   "Resposta a comentaris i missatges en l'horari acordat.",
-                  "Informe mensual amb el que ha funcionat i el que canviem."]},
+                  "Informe mensual amb el que ha funcionat i el que canviam."]},
         {"title": "Influencers i premsa", "id": "influencers", "image": ("captain-hook-coctel", "Clienta amb un còctel a Capitan Hook, Mallorca"),
-         "html": "<p>Seleccionem creadors amb públic real a Mallorca i als teus mercats, organitzem la visita i en mesurem el resultat. Com a periodistes, també preparem notes de premsa i contactes amb mitjans locals, de viatges i de gastronomia.</p>"},
+         "html": "<p>Seleccionam creadors amb públic real a Mallorca i als teus mercats, organitzam la visita i en mesuram el resultat. Com a periodistes, també preparam notes de premsa i contactes amb mitjans locals, de viatges i de gastronomia.</p>"},
     ],
     "prices_title": "Preus de xarxes socials i contingut",
     "prices": [("Gestió de xarxes socials", P_REDES, "al mes, una xarxa social amb calendari, publicacions i stories"),
                ("Sessió de foto o vídeo", P_SESION, "per sessió al teu negoci, amb l'edició inclosa"),
                ("Campanya amb influencers i premsa", P_INFLUENCERS, "per campanya, segons el nombre de perfils i l'abast")],
-    "prices_note": "Preus orientatius sense IVA. T'enviem un pressupost tancat després de la primera trucada.",
+    "prices_note": "Preus orientatius sense IVA. T'enviam un pressupost tancat després de la primera trucada.",
     "cases_title": "Projectes de contingut i xarxes",
     "cases": ["izakaya", "capitan-hook", "burc"],
     "related": [
         {"title": "Restaurants", "href": "/restaurantes/", "text": "Xarxes i contingut pensats per omplir taules."},
         {"title": "Hotels i agroturismes", "href": "/hoteles-y-agroturismos/", "text": "Contingut que transmet l'experiència i genera reserves."},
-        {"title": "Publicitat online", "href": "/publicidad-online/", "text": "Portem el teu millor contingut a més gent amb Meta Ads."},
+        {"title": "Publicitat online", "href": "/publicidad-online/", "text": "Portam el teu millor contingut a més gent amb Meta Ads."},
     ],
     "faqs": [
         ("Quant costa la gestió de xarxes socials d'un restaurant a Mallorca?",
          f"Amb nosaltres comença a {P_REDES} € al mes per una xarxa social, amb estratègia, calendari, publicacions, stories i informe mensual. El preu final depèn del nombre de xarxes i de publicacions."),
         ("Les fotos i els vídeos estan inclosos en la gestió de xarxes?",
          "Les sessions es pressuposten a part o s'inclouen en un pla mensual, segons el que necessitis."),
-        ("Quines xarxes socials gestioneu?",
+        ("Quines xarxes socials gestionau?",
          "Sobretot Instagram i TikTok, que és on es decideix on anar a menjar o on allotjar-se. També Facebook quan té sentit per al teu públic."),
         ("Com escolliu els influencers?",
-         "Pel seu públic real, no pel nombre de seguidors: on viu la seva audiència, com interactua i si encaixa amb el teu negoci. Després mesurem visites, reserves i abast."),
+         "Pel seu públic real, no pel nombre de seguidors: on viu la seva audiència, com interactua i si encaixa amb el teu negoci. Després mesuram visites, reserves i abast."),
         ("Em podeu ajudar a sortir a la premsa?",
-         "Sí. Mar Fàbregas és periodista i preparem notes de premsa i contactes amb mitjans quan hi ha alguna cosa a explicar, com una obertura, un xef nou o una temporada."),
+         "Sí. Mar Fàbregas és periodista i preparam notes de premsa i contactes amb mitjans quan hi ha alguna cosa a explicar, com una obertura, un xef nou o una temporada."),
     ],
 },
 {
@@ -342,23 +342,23 @@ LANDINGS = [
     "h1": "Publicitat online per a restaurants i hotels a Mallorca: Meta Ads i Google Ads",
     "service_type": "Gestió de publicitat a Meta Ads i Google Ads",
     "og": "burc-mallorca-gyozas",
-    "answer": (f"Gestionem campanyes a Meta Ads (Instagram i Facebook) i Google Ads perquè restaurants, hotels i agroturismes de Mallorca "
+    "answer": (f"Gestionam campanyes a Meta Ads (Instagram i Facebook) i Google Ads perquè restaurants, hotels i agroturismes de Mallorca "
                f"aconsegueixin reserves, trucades i visites. La gestió comença a {P_ADS} € al mes, més la inversió en anuncis."),
     "sections": [
         {"title": "Meta Ads: Instagram i Facebook", "id": "meta-ads", "image": ("burc-mallorca-gyozas", "Safata de gyozes de Burc, contingut utilitzat en campanyes de Meta Ads"),
-         "html": "<p>Amb Meta Ads portem el teu millor contingut a qui encara no et coneix: turistes que ja són a l'illa o que planifiquen el viatge, i residents de la teva zona. Ideal per a obertures, temporades, esdeveniments i menús especials.</p>"},
+         "html": "<p>Amb Meta Ads portam el teu millor contingut a qui encara no et coneix: turistes que ja són a l'illa o que planifiquen el viatge, i residents de la teva zona. Ideal per a obertures, temporades, esdeveniments i menús especials.</p>"},
         {"title": "Google Ads", "id": "google-ads", "slot": "Captura o foto de campaña",
          "html": "<p>Amb Google Ads apareixes quan algú cerca activament: «restaurant a Palma», «hotel boutique a Sóller», «agroturisme amb piscina a Mallorca». És la manera més directa de captar reserves a la teva web.</p>"},
-        {"title": "Com treballem les campanyes", "id": "metodo",
+        {"title": "Com treballam les campanyes", "id": "metodo",
          "list": ["Definim l'objectiu: reserves, trucades, visites o seguidors.",
-                  "Creem els anuncis amb contingut propi, no amb fotos de banc d'imatges.",
-                  "Mesurem conversions a la teva web i al teu sistema de reserves quan és possible.",
+                  "Cream els anuncis amb contingut propi, no amb fotos de banc d'imatges.",
+                  "Mesuram conversions a la teva web i al teu sistema de reserves quan és possible.",
                   "Informe mensual clar i ajustos continus del pressupost."]},
     ],
     "prices_title": "Preus de publicitat online",
     "prices": [("Gestió de Meta Ads", P_ADS, "al mes, més la inversió en anuncis"),
                ("Gestió de Google Ads", P_ADS, "al mes, més la inversió en anuncis")],
-    "prices_note": "Preus orientatius sense IVA. La inversió en anuncis la pagues directament a Meta o a Google, i et recomanem el pressupost segons els teus objectius.",
+    "prices_note": "Preus orientatius sense IVA. La inversió en anuncis la pagues directament a Meta o a Google, i et recomanam el pressupost segons els teus objectius.",
     "cases_title": "Projectes amb campanyes de Meta Ads",
     "cases": ["mallorca-restaurant-week", "capitan-hook", "burc"],
     "related": [
@@ -370,11 +370,11 @@ LANDINGS = [
         ("Què és millor per a un restaurant, Meta Ads o Google Ads?",
          "Depèn de l'objectiu. Meta Ads funciona per despertar l'interès de qui encara no et coneix; Google Ads, per captar qui ja cerca on menjar o dormir. Moltes vegades la millor opció és combinar-los."),
         ("Quant cal invertir en anuncis?",
-         "Et recomanem un pressupost segons els teus objectius i la teva temporada. La inversió es paga directament a Meta o a Google, a banda de la nostra gestió."),
+         "Et recomanam un pressupost segons els teus objectius i la teva temporada. La inversió es paga directament a Meta o a Google, a banda de la nostra gestió."),
         ("Quant costa la gestió de campanyes?",
          f"Des de {P_ADS} € al mes per plataforma, més la inversió en anuncis."),
         ("Podeu mesurar quantes reserves arriben dels anuncis?",
-         "Sí, quan la teva web o el teu sistema de reserves ho permet. Si no, mesurem trucades, clics per reservar i visites."),
+         "Sí, quan la teva web o el teu sistema de reserves ho permet. Si no, mesuram trucades, clics per reservar i visites."),
     ],
 },
 {
@@ -384,7 +384,7 @@ LANDINGS = [
     "h1": "SEO local per a restaurants i hotels a Mallorca",
     "service_type": "SEO local i posicionament a Google",
     "og": "mallorca-restaurant-week-palma-catedral",
-    "answer": (f"Fem que el teu restaurant, hotel o agroturisme aparegui a Google Maps, a les cerques locals i a les respostes d'eines d'intel·ligència artificial com ChatGPT o Gemini. "
+    "answer": (f"Feim que el teu restaurant, hotel o agroturisme aparegui a Google Maps, a les cerques locals i a les respostes d'eines d'intel·ligència artificial com ChatGPT o Gemini. "
                f"El SEO local comença a {P_SEO_MES} €, tant la posada a punt de la teva fitxa de Google com el servei mensual."),
     "sections": [
         {"title": "Per què és important el SEO local", "id": "por-que", "image": ("mallorca-restaurant-week-palma-catedral", "Terrassa amb vistes a la Catedral de Palma"),
@@ -397,12 +397,12 @@ LANDINGS = [
                   "Contingut pensat perquè la intel·ligència artificial t'entengui i et citi.",
                   "Informe mensual de posicions, trucades i visites des de Google."]},
         {"title": "SEO per a l'era de la intel·ligència artificial", "id": "ia",
-         "html": "<p>Eines com ChatGPT, Perplexity o Gemini recomanen restaurants i hotels a partir del que troben a internet: la teva fitxa de Google, les teves ressenyes, la teva web i el que diuen de tu els mitjans. Treballem totes aquestes peces alhora perquè el teu negoci sigui una resposta clara i fiable.</p>"},
+         "html": "<p>Eines com ChatGPT, Perplexity o Gemini recomanen restaurants i hotels a partir del que troben a internet: la teva fitxa de Google, les teves ressenyes, la teva web i el que diuen de tu els mitjans. Treballam totes aquestes peces alhora perquè el teu negoci sigui una resposta clara i fiable.</p>"},
     ],
     "prices_title": "Preus de SEO local",
     "prices": [("Posada a punt de la fitxa de Google", P_SEO_PUESTA, "pagament únic"),
                ("SEO local mensual", P_SEO_MES, "al mes, amb informe mensual")],
-    "prices_note": "Preus orientatius sense IVA. T'enviem un pressupost tancat després de revisar la teva fitxa i la teva web.",
+    "prices_note": "Preus orientatius sense IVA. T'enviam un pressupost tancat després de revisar la teva fitxa i la teva web.",
     "related": [
         {"title": "Restaurants", "href": "/restaurantes/", "text": "SEO local perquè et trobin quan cerquen on menjar."},
         {"title": "Hotels i agroturismes", "href": "/hoteles-y-agroturismos/", "text": "SEO per aparèixer quan cerquen on allotjar-se a la teva zona."},
@@ -417,8 +417,8 @@ LANDINGS = [
          "Amb informació clara i coherent a la teva web i a la teva fitxa de Google, bones ressenyes i mencions en mitjans i guies. Aquestes són les fonts que fan servir les eines d'intel·ligència artificial."),
         ("Quant costa el SEO local?",
          f"Comença a {P_SEO_MES} €, tant la posada a punt de la fitxa de Google (pagament únic) com el SEO local mensual."),
-        ("Necessito una web nova per fer SEO local?",
-         "No sempre. Revisem la que tens i et diem què cal millorar. Si fa falta, proposem canvis concrets."),
+        ("Necessit una web nova per fer SEO local?",
+         "No sempre. Revisam la que tens i et deim què cal millorar. Si fa falta, proposam canvis concrets."),
     ],
 },
 ]
@@ -429,7 +429,7 @@ CONTACT = {
     "h1": "Parlem del teu restaurant o hotel",
     "lead": "Explica'ns què necessites i et responem en un o dos dies feiners. Si ho prefereixes, reserva directament una trucada.",
     "types": ["Restaurant", "Hotel", "Agroturisme", "Beach club", "Altres"],
-    "booking_text": "Una primera trucada d'uns 20 minuts, sense compromís, per conèixer el teu negoci i veure si encaixem.",
+    "booking_text": "Una primera trucada d'uns 20 minuts, sense compromís, per conèixer el teu negoci i veure si encaixam.",
 }
 
 BLOG = {
