@@ -158,7 +158,7 @@ HOME = {
     "steps_images": [("maar-studio-oficina", "Moodboard i planificació de contingut a l'estudi de Maar Studio Creativo"), ("izakaya-palma-pescado-fresco", "Peix fresc sobre fons daurat, sessió de fotografia gastronòmica a Palma"), ("capitan-hook-amigas-brindis", "Amigues brindant a la terrassa de Capitan Hook, contingut per a xarxes socials")],
     "clients": _es.HOME["clients"],
     "panels": [
-        ("Restaurants", "Restauració", "Restaurants d'autor i amb concepte que volen omplir taules en temporada alta i baixa.", "/restaurantes/", "", "Restaurant de Mallorca"),
+        ("Restaurants", "Restauració", "Restaurants d'autor i amb concepte que volen omplir taules en temporada alta i baixa.", "/restaurantes/", "restaurante-mallorca-comedor", "Menjador amb biblioteca i sofàs de vellut del restaurant Botánic, Mallorca"),
         ("Hotels", "Hotels amb identitat", "Hotels que volen més reserves directes i una imatge que transmeti l'essència de Mallorca i l'experiència que ofereixen.", "/hoteles-y-agroturismos/", "", "Hotel a Mallorca"),
         ("Agroturismes", "L'essència de Mallorca", "Agroturismes que volen explicar la cultura de l'illa, el seu paisatge i la seva cuina, de la mà de qui és d'aquí.", "/hoteles-y-agroturismos/", "", "Agroturisme a Mallorca"),
         ("Esdeveniments", "Tota mena d'esdeveniments", "Gastronòmics, esportius, corporatius o privats, com The Battle of Stars, explicats abans, durant i després.", "/proyectos/", "", "Torneig The Battle of Stars a Mallorca"),
@@ -192,7 +192,7 @@ HOME = {
 LANDINGS = [
 {
     "path": "/restaurantes/", "crumb": "Restaurants", "eyebrow": "Restaurants a Mallorca",
-    "hero": "restaurante-mallorca-comedor", "hero_alt": "Menjador amb biblioteca i sofàs de vellut del restaurant Botánic, Mallorca",
+    "hero": "atun-rojo-restaurante-mallorca", "hero_alt": "Llom de tonyina vermella sobre una post, fotografia gastronòmica per a restaurants a Mallorca",
     "title": "Màrqueting per a restaurants a Mallorca | Maar Studio Creativo",
     "description": "Omple taules tot l'any: contingut, xarxes socials, Meta Ads, Google Ads i SEO per a restaurants de Mallorca, de la mà d'una periodista.",
     "h1": "Màrqueting per a restaurants a Mallorca",

@@ -158,7 +158,7 @@ HOME = {
     "steps_images": [("maar-studio-oficina", "Moodboard and content planning at the Maar Studio Creativo studio"), ("izakaya-palma-pescado-fresco", "Fresh fish on a gold background, food photography shoot in Palma"), ("capitan-hook-amigas-brindis", "Friends toasting on the terrace at Capitan Hook, social media content")],
     "clients": _es.HOME["clients"],
     "panels": [
-        ("Restaurants", "Restaurants", "Chef-led and concept restaurants that want to fill tables in high and low season.", "/restaurantes/", "", "Restaurant in Mallorca"),
+        ("Restaurants", "Restaurants", "Chef-led and concept restaurants that want to fill tables in high and low season.", "/restaurantes/", "restaurante-mallorca-comedor", "Dining room with bookshelves and velvet banquettes at Botánic restaurant, Mallorca"),
         ("Hotels", "Hotels with character", "Hotels that want more direct bookings and an image that conveys the essence of Mallorca and the experience they offer.", "/hoteles-y-agroturismos/", "", "Hotel in Mallorca"),
         ("Agroturismos", "The essence of Mallorca", "Rural estates that want to share the island's culture, landscape and cuisine, told by someone from here.", "/hoteles-y-agroturismos/", "", "Agroturismo in Mallorca"),
         ("Events", "All kinds of events", "Food, sports, corporate or private events, such as The Battle of Stars, told before, during and after.", "/proyectos/", "", "The Battle of Stars tournament in Mallorca"),
@@ -192,7 +192,7 @@ HOME = {
 LANDINGS = [
 {
     "path": "/restaurantes/", "crumb": "Restaurants", "eyebrow": "Restaurants in Mallorca",
-    "hero": "restaurante-mallorca-comedor", "hero_alt": "Dining room with bookshelves and velvet banquettes at Botánic restaurant, Mallorca",
+    "hero": "atun-rojo-restaurante-mallorca", "hero_alt": "Bluefin tuna loin on a board, food photography for restaurants in Mallorca",
     "title": "Restaurant marketing in Mallorca | Maar Studio Creativo",
     "description": "Fill tables all year round: content, social media, Meta Ads, Google Ads and SEO for restaurants in Mallorca, led by a journalist.",
     "h1": "Restaurant marketing in Mallorca",

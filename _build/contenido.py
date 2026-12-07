@@ -225,7 +225,7 @@ HOME = {
     "steps_images": [("maar-studio-oficina", "Moodboard y planificación de contenido en el estudio de Maar Studio Creativo"), ("izakaya-palma-pescado-fresco", "Pescado fresco sobre fondo dorado, sesión de fotografía gastronómica en Palma"), ("capitan-hook-amigas-brindis", "Amigas brindando en la terraza de Capitan Hook, contenido para redes sociales")],
     "clients": ["Mallorca Restaurant Week", "Izakaya", "Capitan Hook", "Kno-ma", "Burc", "Yaa Yogurt", "The Battle of Stars"],
     "panels": [
-        ("Restaurantes", "Restauración", "Restaurantes de autor y con concepto que quieren llenar mesas en temporada alta y baja.", "/restaurantes/", "", "Restaurante de Mallorca"),
+        ("Restaurantes", "Restauración", "Restaurantes de autor y con concepto que quieren llenar mesas en temporada alta y baja.", "/restaurantes/", "restaurante-mallorca-comedor", "Comedor con biblioteca y sofás de terciopelo del restaurante Botánic, Mallorca"),
         ("Hoteles", "Hoteles con identidad", "Hoteles que quieren más reservas directas y una imagen que transmita la esencia de Mallorca y la experiencia que ofrecen.", "/hoteles-y-agroturismos/", "", "Hotel en Mallorca"),
         ("Agroturismos", "La esencia de Mallorca", "Agroturismos que quieren contar la cultura de la isla, su paisaje y su cocina, de la mano de quien es de aquí.", "/hoteles-y-agroturismos/", "", "Agroturismo en Mallorca"),
         ("Eventos", "Todo tipo de eventos", "Gastronómicos, deportivos, corporativos o privados, como The Battle of Stars, contados antes, durante y después.", "/proyectos/", "", "Torneo The Battle of Stars en Mallorca"),
@@ -264,7 +264,7 @@ HOME = {
 LANDINGS = [
 {
     "path": "/restaurantes/", "crumb": "Restaurantes", "eyebrow": "Restaurantes en Mallorca",
-    "hero": "restaurante-mallorca-comedor", "hero_alt": "Comedor con biblioteca y sofás de terciopelo del restaurante Botánic, Mallorca",
+    "hero": "atun-rojo-restaurante-mallorca", "hero_alt": "Lomo de atún rojo sobre tabla, fotografía gastronómica para restaurantes en Mallorca",
     "title": "Marketing para restaurantes en Mallorca | Maar Studio Creativo",
     "description": "Llena mesas todo el año: contenido, redes sociales, Meta Ads, Google Ads y SEO para restaurantes de Mallorca, de la mano de una periodista.",
     "h1": "Marketing para restaurantes en Mallorca",
