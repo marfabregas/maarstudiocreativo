@@ -353,7 +353,7 @@ mark.pending{background:#f6e3b4;padding:0 .3rem}
    ========================================================= */
 .display{font-family:var(--serif);font-weight:200;letter-spacing:-.025em;line-height:.98;font-size:clamp(2.6rem,6vw,5.4rem);color:var(--red);margin-bottom:1.5rem}
 .display--xl{font-size:clamp(3rem,8.5vw,8rem)}
-.dark{background:#1b1311;color:#efe6da}
+.dark{background:var(--red);color:#efe6da}
 .dark .display,.dark h2,.dark h3{color:#faf6f0}
 .dark .slot{background:repeating-linear-gradient(45deg,#2a1d1a,#2a1d1a 14px,#33241f 14px,#33241f 28px);border-color:#7a6250;color:#cdb9a6}
 .dark .slot strong{color:#f3e9dc}
@@ -504,7 +504,7 @@ body.menu-open{overflow:hidden}
 .phone__notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:34%;height:24px;border-radius:20px;background:#111;z-index:3}
 .phone__screen{position:absolute;inset:11px;border-radius:34px;overflow:hidden;opacity:0;transform:scale(1.04);transition:opacity .8s,transform 1.2s}
 .phone__screen.is-on{opacity:1;transform:none}
-.phone__screen img,.phone__screen .slot{width:100%;height:100%;object-fit:cover;border:0}
+.phone__screen img,.phone__screen video,.phone__screen .slot{width:100%;height:100%;object-fit:cover;border:0}
 
 /* Servicios: foto fija y tarjetas burdeos que se apilan */
 .svc{position:relative;z-index:1}
@@ -614,7 +614,7 @@ body.menu-open{overflow:hidden}
 
 /* v3.1 · pensado para fotos verticales */
 .top__info{gap:1.5rem}
-.hero3{background:#1b1311}
+.hero3{background:var(--red)}
 .hero3__frame{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);height:min(76vh,860px);aspect-ratio:3/4;overflow:hidden;border-radius:999px 999px 0 0}
 .hero3__frame .hero3__media{position:absolute;inset:0}
 .hero3__media::after{background:linear-gradient(180deg,rgba(20,12,10,0) 55%,rgba(20,12,10,.35) 100%)}
@@ -643,14 +643,14 @@ body.menu-open{overflow:hidden}
 .why2::before{display:none}
 .why2{padding:7rem 0 6rem}
 .svc__bg{position:absolute;inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);height:min(80vh,900px);aspect-ratio:2/3;overflow:hidden}
-.svc__stage{background:#1b1311}
+.svc__stage{background:var(--cocoa)}
 .svc__stage::after{background:rgba(20,12,10,.25)}
 .svc__bg .slot{padding:30% 1.5rem 0!important;align-items:center!important;text-align:center!important}
 @media(max-width:699px){.svc__bg{height:auto;width:78vw}}
 .steps2__imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:4rem}
 @media(min-width:900px){.steps2__imgs{gap:1.5rem}.steps2__imgs .steps2__img:nth-child(2){margin-top:4rem}}
 .steps2__imgs .steps2__img{aspect-ratio:4/5;margin:0}
-.panel{background:#1b1311}
+.panel{background:var(--cocoa)}
 .panel::after{display:none}
 .panel__media{position:absolute;inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);height:72%;aspect-ratio:4/5;overflow:hidden}
 .panel__media::after{content:"";position:absolute;inset:0;background:rgba(20,12,10,.3)}
@@ -706,3 +706,5 @@ body.menu-open{overflow:hidden}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
 .linkbtn:hover{text-decoration:underline}
 @media(max-width:600px){.ck{left:.6rem;right:.6rem;bottom:.6rem;max-width:none}}
+
+.phone__screen img[src*='instagram-maar-studio']{object-position:top}

@@ -494,7 +494,12 @@ def home_social():
         on = " is-on" if i == 1 else ""
         tabs.append(f'<li class="tab{on}" data-tab="{i}"><button type="button" aria-expanded="{"true" if i == 1 else "false"}"><span>{e(t)}</span><span class="tab__n">{i:02d}</span></button>'
                     f'<div class="tab__body"><p>{e(d)}</p></div></li>')
-        media = img(n, a, sizes="320px") if not HUECOS else slot(f"Pantalla {i}", "Captura de tu Instagram · vertical 9:19", ratio="auto")
+        if n.startswith("video:"):
+            v = n[6:]
+            media = (f'<video src="/assets/video/{v}.mp4" poster="/assets/img/{v}-poster.webp" muted loop playsinline autoplay preload="metadata" '
+                     f'aria-label="{html.escape(a)}"></video>')
+        else:
+            media = img(n, a, sizes="320px")
         screens.append(f'<div class="phone__screen{on}" data-screen="{i}">{media}</div>')
     return f'''<section class="section social" id="redes"><div class="wrap social__in">
 <div>{label(T["social_eyebrow"])}<h2 class="display">{e(H["social_title"])}</h2><p class="lead">{e(H["social_lead"])}</p>
