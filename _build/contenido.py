@@ -264,7 +264,7 @@ HOME = {
 LANDINGS = [
 {
     "path": "/restaurantes/", "crumb": "Restaurantes", "eyebrow": "Restaurantes en Mallorca",
-    "hero": "restaurante-mallorca-comedor", "hero_alt": "Comedor con biblioteca y sofás de terciopelo en un restaurante de Mallorca",
+    "hero": "restaurante-mallorca-comedor", "hero_alt": "Comedor con biblioteca y sofás de terciopelo del restaurante Botánic, Mallorca",
     "title": "Marketing para restaurantes en Mallorca | Maar Studio Creativo",
     "description": "Llena mesas todo el año: contenido, redes sociales, Meta Ads, Google Ads y SEO para restaurantes de Mallorca, de la mano de una periodista.",
     "h1": "Marketing para restaurantes en Mallorca",

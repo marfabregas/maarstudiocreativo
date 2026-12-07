@@ -192,7 +192,7 @@ HOME = {
 LANDINGS = [
 {
     "path": "/restaurantes/", "crumb": "Restaurants", "eyebrow": "Restaurants in Mallorca",
-    "hero": "restaurante-mallorca-comedor", "hero_alt": "Dining room with bookshelves and velvet banquettes at a restaurant in Mallorca",
+    "hero": "restaurante-mallorca-comedor", "hero_alt": "Dining room with bookshelves and velvet banquettes at Botánic restaurant, Mallorca",
     "title": "Restaurant marketing in Mallorca | Maar Studio Creativo",
     "description": "Fill tables all year round: content, social media, Meta Ads, Google Ads and SEO for restaurants in Mallorca, led by a journalist.",
     "h1": "Restaurant marketing in Mallorca",
