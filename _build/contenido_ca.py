@@ -47,7 +47,7 @@ CASES = {
         "photos": [],
     },
     "izakaya": {
-        "name": "Izakaya", "tag": "Restauració · Cuina japonesa a Palma",
+        "name": "Izakaya", "tag": "Restauració · Alta cuina japonesa a Palma",
         "tagline": "Alta gastronomia japonesa al cor de Palma.",
         "text": "Vàrem crear un univers de contingut que transmet l'experiència d'Izakaya amb una mirada acurada i sensorial: no només els plats, sinó el caràcter, el ritme i la personalitat del restaurant abans del primer mos.",
         "services": "creació de contingut de foto i vídeo per a xarxes",
@@ -102,16 +102,16 @@ HOME = {
     "h1_html": "Agència de màrqueting per a restaurants i hotels a Mallorca",
     "poster": "captain-hook-terraza-mar",
     "poster_alt": "Terrassa davant la mar de Capitan Hook a Mallorca, projecte de Maar Studio Creativo",
-    "answer": ("<strong>Maar Studio Creativo</strong> és una agència de màrqueting boutique a Mallorca especialitzada en "
-               "restaurants, hotels i agroturismes. Cream el contingut, gestionam les teves xarxes socials, llançam campanyes a Meta Ads i Google Ads "
-               "i milloram el teu posicionament a Google. Perquè siguis la primera opció de molts, fins i tot abans que arribin."),
+    "answer": ("<strong>Maar Studio Creativo</strong> és una agència de màrqueting boutique a Mallorca per a "
+               "restaurants, hotels i agroturismes. Contingut, xarxes socials, Meta Ads, Google Ads i SEO "
+               "perquè t'escullin abans d'arribar."),
     "services": [
         {"title": "Gestió de xarxes socials", "href": "/redes-sociales-contenido-influencers/#redes",
          "text": "Estratègia, calendari, publicacions i stories a Instagram i TikTok, amb informe mensual.",
          "items": ["Estratègia anual o per temporada", "Calendari de publicacions", "Publicacions, reels i stories", "Gestió de la comunitat", "Informe mensual"], "image": ("captain-hook-coctel", "Clienta amb un còctel a Capitan Hook, contingut per a xarxes socials")},
         {"title": "Creació de contingut", "href": "/redes-sociales-contenido-influencers/#contenido",
-         "text": "Fotògrafs i videògrafs per a cada projecte, en hotels i restaurants, a punt per a xarxes, web i anuncis.",
-         "items": ["Direcció creativa", "Fotografia i vídeo al teu negoci", "Reels i format vertical", "Influencers i premsa"], "image": ("izakaya-palma-sashimi", "Sashimi amb flors comestibles a Izakaya Palma, creació de contingut")},
+         "text": "Fotògrafs i videògrafs per a cada projecte. Xarxes, web i anuncis per al teu hotel o restaurant a Mallorca.",
+         "items": ["Direcció creativa", "Fotografia i vídeo per al teu negoci", "Reels i formats en tendència", "Influencers i premsa"], "image": ("izakaya-palma-sashimi", "Sashimi amb flors comestibles a Izakaya Palma, creació de contingut")},
         {"title": "Meta Ads i Google Ads", "href": "/publicidad-online/",
          "text": "Campanyes orientades a reserves, trucades i visites.",
          "items": ["Meta Ads: Instagram i Facebook", "Google Ads", "Anuncis amb contingut propi", "Mesura de reserves"], "image": ("burc-mallorca-gyozas", "Gyozes de Burc, contingut per a campanyes de Meta Ads")},
@@ -125,7 +125,7 @@ HOME = {
         ("Experiència en el sector.", "Hem treballat per a hotels de luxe i restaurants de referència de l'illa, fins i tot amb estrelles Michelin."),
         ("Tot el que necessites.", "Contingut, xarxes, publicitat i SEO local amb una visió 360° i un sol interlocutor."),
         ("Agenda limitada.", "Treballam amb un nombre limitat de projectes per dedicar a cadascun el temps que es mereix."),
-        ("En l'idioma dels teus clients.", "Català, castellà i anglès, i traductors per a alemany, francès o altres mercats."),
+        ("En l'idioma dels teus clients.", "Català, castellà i anglès, i traductors professionals per a alemany, francès o altres mercats."),
     ],
     "steps_title": "Un procés clar, de principi a fi",
     "steps_lead": "Cada projecte comença per entendre el teu negoci, no per publicar.",
@@ -135,11 +135,11 @@ HOME = {
         ("Producció", "Sessions amb els nostres fotògrafs i videògrafs, textos, campanyes i accions amb creadors o premsa."),
         ("Mesurar i ajustar", "Informes clars cada mes i ajustos segons els resultats."),
     ],
-    "why_text": "Som d'aquí, i es nota. Vivim Mallorca tot l'any, coneixem la seva cultura i el seu ritme, i explicam la història de cada negoci amb una estratègia feta a mida: contingut, xarxes, publicitat i SEO al servei de reserves reals.",
+    "why_text": "Som d'aquí, i es nota. Vivim Mallorca tot l'any, coneixem la seva cultura i el seu ritme, i explicam la història de cada negoci amb una estratègia feta a mida.",
     "social_tabs": [
         ("Estratègia i comunitat", "Una estratègia anual o per temporada per saber què explicar en cada moment, amb publicacions, stories i gestió de la teva comunitat amb la veu de la teva marca.", "izakaya-palma-sashimi", "Perfil d'Instagram d'un restaurant gestionat per Maar Studio Creativo"),
         ("Fotografia", "Sessions al teu restaurant o hotel: plats, espais, equip i clients, amb una mirada editorial.", "captain-hook-coctel", "Fotografia de contingut per a xarxes socials a Mallorca"),
-        ("Vídeo i reels", "Reels i format vertical que transmeten el ritme i l'experiència del teu negoci abans de l'arribada.", "burc-mallorca-sesion-contenido", "Gravació de reels per a un restaurant de Mallorca"),
+        ("Vídeo i reels", "Reels i formats en tendència que transmeten el ritme i l'experiència del teu negoci abans de l'arribada.", "burc-mallorca-sesion-contenido", "Gravació de reels per a un restaurant de Mallorca"),
     ],
     "services_heading": ("Una agència", "que forma part del teu equip."),
     "hero_bg_services": ("izakaya-palma-cena", "Clienta sopant en un restaurant de Palma"),
@@ -148,14 +148,14 @@ HOME = {
                      ("captain-hook-terraza-mar", "Contingut per a xarxes d'un restaurant davant la mar")],
     "clients": _es.HOME["clients"],
     "panels": [
-        ("Restaurants", "Restauració", "Restaurants d'autor i amb concepte que volen omplir taules en temporada i fora de temporada.", "/restaurantes/", "", "Restaurant de Mallorca"),
+        ("Restaurants", "Restauració", "Restaurants d'autor i amb concepte que volen omplir taules en temporada alta i baixa.", "/restaurantes/", "", "Restaurant de Mallorca"),
         ("Hotels", "Hotels amb identitat", "Hotels que volen més reserves directes i una imatge que transmeti l'essència de Mallorca i l'experiència que ofereixen.", "/hoteles-y-agroturismos/", "", "Hotel a Mallorca"),
         ("Agroturismes", "L'essència de Mallorca", "Agroturismes que volen explicar la cultura de l'illa, el seu paisatge i la seva cuina, de la mà de qui és d'aquí.", "/hoteles-y-agroturismos/", "", "Agroturisme a Mallorca"),
         ("Esdeveniments", "Tota mena d'esdeveniments", "Gastronòmics, esportius, corporatius o privats, com la Mallorca Restaurant Week o The Battle of Stars, explicats abans, durant i després.", "/proyectos/", "the-battle-of-stars-golf-green", "Torneig The Battle of Stars a Mallorca"),
     ],
     "promises": [
         ("Hotels", "Feim que et vegin abans d'arribar.", "/hoteles-y-agroturismos/"),
-        ("Restaurants", "Feim que t'escullin tot l'any: el turista que arriba i el resident que es recorda de tu.", "/restaurantes/"),
+        ("Restaurants", "Feim que t'escullin tot l'any: que el turista que arriba et descobreixi i el client resident et recordi.", "/restaurantes/"),
     ],
     "social_title": "Descobreix les nostres xarxes",
     "social_lead": "Descobreix més del nostre dia a dia.",
@@ -171,7 +171,7 @@ HOME = {
         ("A quina zona treballau?",
          "A tota Mallorca. Les sessions de foto i vídeo les feim al teu negoci, i la resta de la feina es coordina en persona o a distància."),
         ("En quins idiomes treballau?",
-         "Treballam en català, castellà i anglès, i comptam amb traductors per a alemany, francès o altres idiomes que necessitin els teus clients."),
+         "Treballam en català, castellà i anglès, i comptam amb traductors professionals per a alemany, francès o altres idiomes que necessitin els teus clients."),
         ("Quant costa treballar amb Maar Studio Creativo?",
          "Depèn del servei. Després d'una primera trucada et preparam un pressupost tancat segons les teves necessitats."),
         ("Per què teniu l'agenda limitada?",
@@ -188,7 +188,7 @@ LANDINGS = [
     "h1": "Màrqueting per a restaurants a Mallorca",
     "service_type": "Màrqueting per a restaurants", "audience": "Restaurants",
     "video_slot": "Foto de restaurantes",
-    "answer": ("Ajudam els restaurants de Mallorca a omplir taules en temporada i fora de temporada. "
+    "answer": ("Ajudam els restaurants de Mallorca a omplir taules en temporada alta i baixa. "
                "Cream el seu contingut, gestionam les seves xarxes, llançam campanyes a Meta Ads i Google Ads i milloram el seu posicionament SEO, "
                "perquè siguin la primera opció tant del turista com de qui cerca on sopar aquest vespre."),
     "sections": [
@@ -222,7 +222,7 @@ LANDINGS = [
         {"title": "SEO local", "href": "/seo-local/", "text": "Què necessita el teu restaurant per aparèixer a Google, a Google Maps i a les respostes de la IA."},
     ],
     "faqs": [
-        ("Com pot un restaurant de Mallorca aconseguir més clients fora de temporada?",
+        ("Com pot un restaurant de Mallorca aconseguir més clients en temporada baixa?",
          "Adreçant-se també al client local: contingut que mostri el restaurant a l'hivern, campanyes a Meta Ads dirigides a la gent de la zona, menús o esdeveniments de temporada baixa i un bon posicionament SEO per aparèixer quan cerquen on menjar a prop."),
         ("Quant costa el màrqueting per a un restaurant a Mallorca?",
          "Depèn del servei. Després d'una primera trucada et preparam un pressupost tancat segons les teves necessitats."),
@@ -247,7 +247,7 @@ LANDINGS = [
                "Contingut, xarxes, butlletins, Google Ads, SEO, influencers i premsa, amb l'experiència d'haver treballat per a hotels de luxe de Mallorca."),
     "sections": [
         {"title": "Coneixem el sector des de dins", "id": "experiencia", "image": ("mar-fabregas-maar-studio-revista", "Mar Fàbregas, fundadora de Maar Studio Creativo, fullejant una revista a l'estudi"),
-         "html": "<p>Abans de fundar Maar Studio Creativo, Mar Fàbregas va treballar en comunicació i màrqueting per a empreses hoteleres de luxe i per a la restauració de Mallorca. Sabem com es decideix una estada, quin pes tenen les OTA i què espera l'hoste que cerca un lloc amb identitat pròpia.</p><p>Parlam l'idioma dels teus hostes: català, castellà i anglès, i treballam amb traductors per a alemany, francès o altres mercats.</p>"},
+         "html": "<p>Abans de fundar Maar Studio Creativo, Mar Fàbregas va treballar en comunicació i màrqueting per a empreses hoteleres de luxe i per a la restauració de Mallorca. Sabem com es decideix una estada, quin pes tenen les OTA i què espera l'hoste que cerca un lloc amb identitat pròpia.</p><p>Parlam l'idioma dels teus hostes: català, castellà i anglès, i treballam amb traductors professionals per a alemany, francès o altres mercats.</p>"},
         {"title": "Què feim pel teu hotel", "id": "servicios", "grid": "grid--2",
          "cards": [
              {"title": "Gestió de xarxes socials", "href": "/redes-sociales-contenido-influencers/#redes", "price": f"Des de {P_REDES} €/mes",
@@ -287,7 +287,7 @@ LANDINGS = [
         ("Per què una agència de Mallorca per comunicar el meu hotel?",
          "Perquè som d'aquí. Coneixem i respectam la cultura de Mallorca, el seu paisatge, la seva cuina i les seves tradicions, i sabem que un hotel no és només un lloc on dormir: és la porta d'entrada a una experiència a l'illa. Explicam el teu hotel des d'aquest coneixement, amb autenticitat i sense tòpics."),
         ("En quins idiomes feis el contingut per a hotels?",
-         "En català, castellà i anglès, i amb traductors per a alemany, francès o altres idiomes. Adaptam el to a cada mercat."),
+         "En català, castellà i anglès, i amb traductors professionals per a alemany, francès o altres idiomes. Adaptam el to a cada mercat."),
     ],
 },
 {
@@ -362,7 +362,7 @@ LANDINGS = [
     "cases_title": "Projectes amb campanyes de Meta Ads",
     "cases": ["mallorca-restaurant-week", "capitan-hook", "burc"],
     "related": [
-        {"title": "Restaurants", "href": "/restaurantes/", "text": "Campanyes per omplir taules, també fora de temporada."},
+        {"title": "Restaurants", "href": "/restaurantes/", "text": "Campanyes per omplir taules, també en temporada baixa."},
         {"title": "Hotels i agroturismes", "href": "/hoteles-y-agroturismos/", "text": "Campanyes per aconseguir reserves directes."},
         {"title": "Xarxes socials i contingut", "href": "/redes-sociales-contenido-influencers/", "text": "El contingut que fa que els teus anuncis funcionin."},
     ],

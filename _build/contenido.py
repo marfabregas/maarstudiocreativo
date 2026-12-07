@@ -67,7 +67,7 @@ CASES = {
         "photos": [],
     },
     "izakaya": {
-        "name": "Izakaya", "tag": "Restauración · Cocina japonesa en Palma",
+        "name": "Izakaya", "tag": "Restauración · Alta cocina japonesa en Palma",
         "tagline": "Alta gastronomía japonesa en el corazón de Palma.",
         "text": "Creamos un universo de contenido que transmite la experiencia de Izakaya con una mirada cuidada y sensorial: no solo los platos, sino el carácter, el ritmo y la personalidad del restaurante antes del primer bocado.",
         "services": "creación de contenido de foto y vídeo para redes",
@@ -157,14 +157,14 @@ HOME = {
     "poster_alt": "Terraza frente al mar de Capitan Hook en Mallorca, proyecto de Maar Studio Creativo",
     # Coloca aquí los vídeos de portada cuando los tengas (MP4, sin sonido).
     "video": {"mobile": "/assets/video/portada-movil-1080.mp4"},
-    "answer": ("<strong>Maar Studio Creativo</strong> es una agencia de marketing boutique en Mallorca especializada en "
-               "restaurantes, hoteles y agroturismos. Creamos el contenido, gestionamos tus redes sociales, lanzamos campañas en Meta Ads y Google Ads "
-               "y mejoramos tu posicionamiento en Google. Para que seas la primera opción de muchos, incluso antes de que lleguen."),
+    "answer": ("<strong>Maar Studio Creativo</strong> es una agencia de marketing boutique en Mallorca para "
+               "restaurantes, hoteles y agroturismos. Contenido, redes sociales, Meta Ads, Google Ads y SEO "
+               "para que te elijan antes de llegar."),
     "sectors_title": "Especialistas en hostelería",
     "marquee": ["Restaurantes", "Hoteles", "Agroturismos", "Beach clubs", "Mallorca"],
     "sectors": [
         {"title": "Restaurantes", "href": "/restaurantes/", "more": "Marketing para restaurantes", "image": ("izakaya-palma-cena", "Clienta cenando en el restaurante Izakaya de Palma"),
-         "text": "Restaurantes de autor, con concepto o pequeños grupos que quieren llenar mesas en temporada y fuera de ella, con el turista en temporada alta y con el cliente local todo el año."},
+         "text": "Restaurantes de autor, con concepto o pequeños grupos que quieren llenar mesas en temporada alta y baja: con el turista en verano y con el cliente local todo el año."},
         {"title": "Hoteles y agroturismos", "href": "/hoteles-y-agroturismos/", "more": "Marketing para hoteles y agroturismos", "image": ("mallorca-restaurant-week-palma-catedral", "Terraza con vistas a la Catedral de Palma"), "slot": "Foto de hotel o agroturismo",
          "text": "Hoteles boutique y agroturismos que quieren más reservas directas y una imagen a la altura de la experiencia que ofrecen."},
     ],
@@ -175,8 +175,8 @@ HOME = {
          "text": "Estrategia, calendario, publicaciones y stories en Instagram y TikTok, con informe mensual.",
          "items": ["Estrategia anual o por temporada", "Calendario de publicaciones", "Publicaciones, reels y stories", "Gestión de la comunidad", "Informe mensual"], "image": ("captain-hook-coctel", "Clienta con un cóctel en Capitan Hook, contenido para redes sociales")},
         {"title": "Creación de contenido", "href": "/redes-sociales-contenido-influencers/#contenido", "price": f"Desde {P_SESION} €",
-         "text": "Fotógrafos y videógrafos para cada proyecto, en hoteles y restaurantes, listos para redes, web y anuncios.",
-         "items": ["Dirección creativa", "Fotografía y vídeo en tu negocio", "Reels y formato vertical", "Influencers y prensa"], "image": ("izakaya-palma-sashimi", "Sashimi con flores comestibles en Izakaya Palma, creación de contenido")},
+         "text": "Fotógrafos y videógrafos para cada proyecto. Redes, web y anuncios para tu hotel o restaurante en Mallorca.",
+         "items": ["Dirección creativa", "Fotografía y vídeo para tu negocio", "Reels y formatos en tendencia", "Influencers y prensa"], "image": ("izakaya-palma-sashimi", "Sashimi con flores comestibles en Izakaya Palma, creación de contenido")},
         {"title": "Meta Ads y Google Ads", "href": "/publicidad-online/", "price": f"Desde {P_ADS} €/mes",
          "text": "Campañas orientadas a reservas, llamadas y visitas.",
          "items": ["Meta Ads: Instagram y Facebook", "Google Ads", "Anuncios con contenido propio", "Medición de reservas"], "image": ("burc-mallorca-gyozas", "Gyozas de Burc, contenido para campañas de Meta Ads")},
@@ -191,7 +191,7 @@ HOME = {
         ("Experiencia en el sector.", "Hemos trabajado para hoteles de lujo y restaurantes de referencia de la isla, incluso con estrellas Michelin."),
         ("Todo lo que necesitas.", "Contenido, redes, publicidad y SEO local con una visión 360° y un solo interlocutor."),
         ("Agenda limitada.", "Trabajamos con un número limitado de proyectos para dedicar a cada uno el tiempo que merece."),
-        ("En el idioma de tus clientes.", "Castellano, catalán e inglés, y traductores para alemán, francés u otros mercados."),
+        ("En el idioma de tus clientes.", "Castellano, catalán e inglés, y traductores profesionales para alemán, francés u otros mercados."),
     ],
     "steps_title": "Un proceso claro, de principio a fin",
     "steps_lead": "Cada proyecto empieza por entender tu negocio, no por publicar.",
@@ -201,11 +201,11 @@ HOME = {
         ("Producción", "Sesiones con nuestros fotógrafos y videógrafos, textos, campañas y acciones con creadores o prensa."),
         ("Medir y ajustar", "Informes claros cada mes y ajustes según los resultados."),
     ],
-    "why_text": "Somos de aquí, y eso se nota. Vivimos Mallorca todo el año, conocemos su cultura y su ritmo, y contamos la historia de cada negocio con una estrategia hecha a medida: contenido, redes, publicidad y SEO al servicio de reservas reales.",
+    "why_text": "Somos de aquí, y eso se nota. Vivimos Mallorca todo el año, conocemos su cultura y su ritmo, y contamos la historia de cada negocio con una estrategia hecha a medida.",
     "social_tabs": [
         ("Estrategia y comunidad", "Una estrategia anual o por temporada para saber qué contar en cada momento, con publicaciones, stories y gestión de tu comunidad con la voz de tu marca.", "izakaya-palma-sashimi", "Perfil de Instagram de un restaurante gestionado por Maar Studio Creativo"),
         ("Fotografía", "Sesiones en tu restaurante u hotel: platos, espacios, equipo y clientes, con una mirada editorial.", "captain-hook-coctel", "Fotografía de contenido para redes sociales en Mallorca"),
-        ("Vídeo y reels", "Reels y formato vertical que transmiten el ritmo y la experiencia de tu negocio antes de la llegada.", "burc-mallorca-sesion-contenido", "Grabación de reels para un restaurante de Mallorca"),
+        ("Vídeo y reels", "Reels y formatos en tendencia que transmiten el ritmo y la experiencia de tu negocio antes de la llegada.", "burc-mallorca-sesion-contenido", "Grabación de reels para un restaurante de Mallorca"),
     ],
     "services_heading": ("Una agencia", "que es parte de tu equipo."),
     "hero_bg_why": ("mallorca-restaurant-week-palma-catedral", "Terraza con vistas a la Catedral de Palma"),
@@ -215,7 +215,7 @@ HOME = {
                      ("captain-hook-terraza-mar", "Contenido para redes de un restaurante frente al mar")],
     "clients": ["Mallorca Restaurant Week", "Izakaya", "Capitan Hook", "Kno-ma", "Burc", "The Battle of Stars"],
     "panels": [
-        ("Restaurantes", "Restauración", "Restaurantes de autor y con concepto que quieren llenar mesas en temporada y fuera de ella.", "/restaurantes/", "", "Restaurante de Mallorca"),
+        ("Restaurantes", "Restauración", "Restaurantes de autor y con concepto que quieren llenar mesas en temporada alta y baja.", "/restaurantes/", "", "Restaurante de Mallorca"),
         ("Hoteles", "Hoteles con identidad", "Hoteles que quieren más reservas directas y una imagen que transmita la esencia de Mallorca y la experiencia que ofrecen.", "/hoteles-y-agroturismos/", "", "Hotel en Mallorca"),
         ("Agroturismos", "La esencia de Mallorca", "Agroturismos que quieren contar la cultura de la isla, su paisaje y su cocina, de la mano de quien es de aquí.", "/hoteles-y-agroturismos/", "", "Agroturismo en Mallorca"),
         ("Eventos", "Todo tipo de eventos", "Gastronómicos, deportivos, corporativos o privados, como Mallorca Restaurant Week o The Battle of Stars, contados antes, durante y después.", "/proyectos/", "the-battle-of-stars-golf-green", "Torneo The Battle of Stars en Mallorca"),
@@ -223,7 +223,7 @@ HOME = {
     "welcome": "Un estudio creativo donde la estrategia se encuentra con la hospitalidad de Mallorca.",
     "promises": [
         ("Hoteles", "Hacemos que te vean antes de llegar.", "/hoteles-y-agroturismos/"),
-        ("Restaurantes", "Hacemos que te elijan todo el año: el turista que llega y el residente que se acuerda de ti.", "/restaurantes/"),
+        ("Restaurantes", "Hacemos que te elijan todo el año: que el turista que llega te descubra y el cliente residente te recuerde.", "/restaurantes/"),
     ],
     "social_title": "Descubre nuestras redes",
     "social_lead": "Descubre más de nuestro día a día.",
@@ -242,7 +242,7 @@ HOME = {
         ("¿En qué zona trabajáis?",
          "En toda Mallorca. Las sesiones de foto y vídeo las hacemos en tu negocio, y el resto del trabajo se coordina en persona o en remoto."),
         ("¿En qué idiomas trabajáis?",
-         "Trabajamos en castellano, catalán e inglés, y contamos con traductores para alemán, francés u otros idiomas que necesiten tus clientes."),
+         "Trabajamos en castellano, catalán e inglés, y contamos con traductores profesionales para alemán, francés u otros idiomas que necesiten tus clientes."),
         ("¿Cuánto cuesta trabajar con Maar Studio Creativo?",
          "Depende del servicio. Tras una primera llamada te preparamos un presupuesto cerrado según tus necesidades."),
         ("¿Por qué tenéis la agenda limitada?",
@@ -260,7 +260,7 @@ LANDINGS = [
     "h1": "Marketing para restaurantes en Mallorca",
     "service_type": "Marketing para restaurantes", "audience": "Restaurantes",
     "video_slot": "Foto de restaurantes",
-    "answer": ("Ayudamos a restaurantes de Mallorca a llenar mesas en temporada y fuera de ella. "
+    "answer": ("Ayudamos a restaurantes de Mallorca a llenar mesas en temporada alta y baja. "
                "Creamos su contenido, gestionamos sus redes, lanzamos campañas en Meta Ads y Google Ads y mejoramos su posicionamiento SEO, "
                "para que sean la primera opción tanto del turista como de quien busca dónde cenar esta noche."),
     "sections": [
@@ -294,7 +294,7 @@ LANDINGS = [
         {"title": "SEO local", "href": "/seo-local/", "text": "Qué necesita tu restaurante para aparecer en Google, en Google Maps y en las respuestas de la IA."},
     ],
     "faqs": [
-        ("¿Cómo puede un restaurante de Mallorca conseguir más clientes fuera de temporada?",
+        ("¿Cómo puede un restaurante de Mallorca conseguir más clientes en temporada baja?",
          "Hablando también al cliente local: contenido que muestre el restaurante en invierno, campañas en Meta Ads dirigidas a la gente de la zona, menús o eventos de temporada baja y un buen posicionamiento SEO para aparecer cuando buscan dónde comer cerca."),
         ("¿Cuánto cuesta el marketing para un restaurante en Mallorca?",
          "Depende del servicio. Tras una primera llamada te preparamos un presupuesto cerrado según tus necesidades."),
@@ -319,7 +319,7 @@ LANDINGS = [
                "Contenido, redes, newsletters, Google Ads, SEO, influencers y prensa, con la experiencia de haber trabajado para hoteles de lujo de Mallorca."),
     "sections": [
         {"title": "Conocemos el sector desde dentro", "id": "experiencia", "image": ("mar-fabregas-maar-studio-revista", "Mar Fàbregas, fundadora de Maar Studio Creativo, revisando una revista en el estudio"),
-         "html": "<p>Antes de fundar Maar Studio Creativo, Mar Fàbregas trabajó en comunicación y marketing para empresas hoteleras de lujo y para la restauración de Mallorca. Sabemos cómo se decide una estancia, cuánto pesan las OTA y qué espera el huésped que busca algo con identidad propia.</p><p>Hablamos el idioma de tus huéspedes: castellano, catalán e inglés, y trabajamos con traductores para alemán, francés u otros mercados.</p>"},
+         "html": "<p>Antes de fundar Maar Studio Creativo, Mar Fàbregas trabajó en comunicación y marketing para empresas hoteleras de lujo y para la restauración de Mallorca. Sabemos cómo se decide una estancia, cuánto pesan las OTA y qué espera el huésped que busca algo con identidad propia.</p><p>Hablamos el idioma de tus huéspedes: castellano, catalán e inglés, y trabajamos con traductores profesionales para alemán, francés u otros mercados.</p>"},
         {"title": "Qué hacemos por tu hotel", "id": "servicios", "grid": "grid--2",
          "cards": [
              {"title": "Gestión de redes sociales", "href": "/redes-sociales-contenido-influencers/#redes", "price": f"Desde {P_REDES} €/mes",
@@ -359,7 +359,7 @@ LANDINGS = [
         ("¿Por qué una agencia de Mallorca para comunicar mi hotel?",
          "Porque somos de aquí. Conocemos y respetamos la cultura de Mallorca, su paisaje, su cocina y sus tradiciones, y sabemos que un hotel no es solo un lugar donde dormir: es la puerta de entrada a una experiencia en la isla. Contamos tu hotel desde ese conocimiento, con autenticidad y sin tópicos."),
         ("¿En qué idiomas hacéis el contenido para hoteles?",
-         "En castellano, catalán e inglés, y con traductores para alemán, francés u otros idiomas. Adaptamos el tono a cada mercado."),
+         "En castellano, catalán e inglés, y con traductores profesionales para alemán, francés u otros idiomas. Adaptamos el tono a cada mercado."),
     ],
 },
 {
@@ -434,7 +434,7 @@ LANDINGS = [
     "cases_title": "Proyectos con campañas de Meta Ads",
     "cases": ["mallorca-restaurant-week", "capitan-hook", "burc"],
     "related": [
-        {"title": "Restaurantes", "href": "/restaurantes/", "text": "Campañas para llenar mesas, también fuera de temporada."},
+        {"title": "Restaurantes", "href": "/restaurantes/", "text": "Campañas para llenar mesas, también en temporada baja."},
         {"title": "Hoteles y agroturismos", "href": "/hoteles-y-agroturismos/", "text": "Campañas para conseguir reservas directas."},
         {"title": "Redes sociales y contenido", "href": "/redes-sociales-contenido-influencers/", "text": "El contenido que hace que tus anuncios funcionen."},
     ],
@@ -522,7 +522,7 @@ LLMS_INTRO = ("Maar Studio Creativo es una agencia de marketing boutique con bas
 
 LLMS_FACTS = [
     "Zona de trabajo: toda Mallorca.",
-    "Idiomas: castellano, catalán e inglés, y otros idiomas con traductores.",
+    "Idiomas: castellano, catalán e inglés, y otros idiomas con traductores profesionales.",
     "Fundadora: Mar Fàbregas, periodista, con experiencia en comunicación y marketing para empresas hoteleras de lujo y restaurantes de referencia de Mallorca, con estrella Michelin.",
     f"Precios orientativos: gestión de redes sociales desde {P_REDES} €/mes; creación de contenido desde {P_SESION} €; influencers y prensa desde {P_INFLUENCERS} € por campaña; Meta Ads o Google Ads desde {P_ADS} €/mes de gestión más inversión; SEO local desde {P_SEO_MES} €/mes.",
     "Proyectos destacados: Mallorca Restaurant Week, Kno-ma (la única barra omakase de Mallorca), Izakaya (Palma), Capitan Hook, Burc y The Battle of Stars.",
