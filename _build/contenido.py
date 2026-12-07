@@ -4,9 +4,11 @@
 SITE = {
     "name": "Maar Studio Creativo",
     "url": "https://maarstudiocreativo.com",
+    # Año de fundación para la barra superior («Desde 2025»). PENDIENTE: confirmar con Mar.
+    "founded": "",
     "phone": "+34 608 46 38 78",
     "email": "marfabregas@maarstudiocreativo.com",
-    "whatsapp": "https://wa.me/34608463878?text=Hola%20Maar%2C%20me%20gustar%C3%ADa%20hablar%20de%20mi%20proyecto",
+    "whatsapp": "https://wa.me/34608463878?text=Hola%2C%20me%20gustar%C3%ADa%20hablar%20de%20mi%20proyecto%20con%20Maar%20Studio%20Creativo",
     "instagram": "https://www.instagram.com/maarstudio__/",
     "linkedin": "https://www.linkedin.com/in/marf%C3%A0bregas/",
     # Cuando tengas Cal.com o Calendly, pega aquí el enlace y el botón de la página de contacto lo usará.
@@ -207,11 +209,14 @@ HOME = {
     "services_heading": ("Una sola estrategia.", "Cada detalle cuidado."),
     "hero_bg_why": ("mallorca-restaurant-week-palma-catedral", "Terraza con vistas a la Catedral de Palma"),
     "hero_bg_services": ("izakaya-palma-cena", "Clienta cenando en un restaurante de Palma"),
-    "steps_image": ("maar-studio-oficina", "Estudio de Maar Studio Creativo en Mallorca"),
+    "steps_images": [("maar-studio-oficina", "Estudio de Maar Studio Creativo en Mallorca"),
+                     ("izakaya-palma-tataki-atun", "Sesión de fotografía gastronómica en Palma"),
+                     ("captain-hook-terraza-mar", "Contenido para redes de un restaurante frente al mar")],
+    "clients": ["Mallorca Restaurant Week", "Izakaya", "Captain Hook", "Kno-ma", "Burc", "Nou", "The Battle of Stars", "Sa Roqueta"],
     "panels": [
         ("Restaurantes", "Restauración", "Restaurantes de autor y con concepto que quieren llenar mesas en temporada y fuera de ella.", "/restaurantes/", "mallorca-restaurant-week-restaurante", "Interior de un restaurante de Mallorca"),
-        ("Hoteles", "Hoteles boutique", "Hoteles que quieren más reservas directas y una imagen a la altura de la experiencia que ofrecen.", "/hoteles-y-agroturismos/", None, "Hotel boutique en Mallorca"),
-        ("Agroturismos", "Interior de la isla", "Fincas y agroturismos que cuentan la calma, el paisaje y la cocina de Mallorca.", "/hoteles-y-agroturismos/", None, "Agroturismo en Mallorca"),
+        ("Hoteles", "Hoteles boutique", "Hoteles que quieren más reservas directas y una imagen a la altura de la experiencia que ofrecen.", "/hoteles-y-agroturismos/", "", "Hotel boutique en Mallorca"),
+        ("Agroturismos", "Interior de la isla", "Fincas y agroturismos que cuentan la calma, el paisaje y la cocina de Mallorca.", "/hoteles-y-agroturismos/", "", "Agroturismo en Mallorca"),
         ("Eventos", "Gastronomía y deporte", "Eventos como Mallorca Restaurant Week o The Battle of Stars, contados antes, durante y después.", "/proyectos/", "the-battle-of-stars-golf-green", "Torneo The Battle of Stars en Mallorca"),
     ],
     "welcome": "Un estudio creativo donde la estrategia se encuentra con la hospitalidad de Mallorca.",

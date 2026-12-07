@@ -136,15 +136,18 @@ def header(path):
         return f'<a class="roll" href="{href}"{cur}><span data-t="{e(label)}">{e(label)}</span></a>'
     serv = "".join(f"<li>{a(u, l)}</li>" for u, l in C.NAV_SERVICES)
     logo = "logo-maar.webp" if over else "logo-maar-burdeos.webp"
-    menu_links = [("/restaurantes/", "Restaurantes"), ("/hoteles-y-agroturismos/", "Hoteles y agroturismos"),
+    year = SITE.get("founded", "")
+    since = f"<span>Desde {e(year)}</span>" if year else ("<span>Desde [año]</span>" if PREVIEW else "")
+    menu_links = [("/", "Inicio"), ("/restaurantes/", "Restaurantes"), ("/hoteles-y-agroturismos/", "Hoteles y agroturismos"),
                   ("/#servicios", "Servicios"), ("/proyectos/", "Proyectos"), ("/contacto/", "Contacto")]
     big = "".join(f'<li><a href="{u}"><span class="menu__n">{i:02d}</span>{e(l)}</a></li>' for i, (u, l) in enumerate(menu_links, 1))
     msub = "".join(f'<li><a href="{u}">{e(l)}</a></li>' for u, l in C.NAV_SERVICES)
     return f'''<a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="top{" top--over" if over else ""}"><div class="wrap top__in">
-<a class="top__logo" href="/" aria-label="Maar Studio Creativo, inicio"><img src="/assets/img/{logo}" width="480" height="199" alt="Maar Studio Creativo"></a>
-<div class="top__info"><span>Agencia boutique</span><span>Mallorca</span><time data-clock>--:--:--</time></div>
+{"" if over else f'<a class="top__logo" href="/" aria-label="Maar Studio Creativo, inicio"><img src="/assets/img/{logo}" width="480" height="199" alt="Maar Studio Creativo"></a>'}
+<div class="top__info">{since}<span>Basada en Mallorca</span><time data-clock>--:--:--</time></div>
 <nav class="top__nav" aria-label="Principal"><ul>
+<li>{a("/", "Inicio")}</li>
 <li>{a("/restaurantes/", "Restaurantes")}</li>
 <li>{a("/hoteles-y-agroturismos/", "Hoteles")}</li>
 <li class="has-sub">{a("/#servicios", "Servicios")}<ul class="sub">{serv}</ul></li>
@@ -393,7 +396,7 @@ def write(path, content):
 
 def hero_media():
     if HUECOS:
-        return slot("Foto de portada", "Horizontal, mín. 2400 px · una persona o un plato en el centro, con aire a los lados para «Maar» y «Studio»", ratio="auto")
+        return slot("Foto de portada", "Vertical (4:5 o 2:3), mín. 1600 px de alto · una persona o un plato con fuerza", ratio="auto")
     return img(C.HOME["poster"], C.HOME["poster_alt"], sizes="100vw", eager=True)
 
 
@@ -413,7 +416,7 @@ def home_projects():
     cards = []
     for i, k in enumerate(keys):
         c = C.CASES[k]
-        wide = i % 3 == 2
+        wide = False
         if c["photos"]:
             n, a = c["photos"][0]
             media = img(n, a, sizes="(min-width: 900px) 60vw, 100vw")
@@ -433,8 +436,8 @@ def home_why():
     H = C.HOME
     why = "".join(f"<li><strong>{e(t)}</strong><span>{e(d)}</span></li>" for t, d in H["why"])
     cnt = "".join(f'<div class="counter"><span class="counter__n" data-count="{n}">{n}</span><span class="counter__l">{e(l)}</span></div>' for n, l in H["counters"])
-    return f'''<section class="why2 dark" id="por-que"><div class="why2__bg" data-parallax="0.12">{pic(H["hero_bg_why"], label="Foto de fondo")}</div>
-<div class="wrap why2__in"><h2 class="display display--xl">¿Por qué <span>Maar?</span></h2>
+    return f'''<section class="why2 dark" id="por-que">
+<div class="wrap why2__in"><h2 class="display display--xl">¿Por qué Maar Studio Creativo?</h2>
 <p class="why2__text">{e(H["why_text"])}</p>
 <div class="counters">{cnt}</div>
 <ul class="why2__list">{why}</ul></div></section>'''
@@ -466,7 +469,7 @@ def home_services():
                      f'<p>{e(it["text"])}</p><ul>{lis}</ul><a class="arrow arrow--light" href="{it["href"]}">Ver servicio</a></article>')
     a, b = H["services_heading"]
     return f'''<section class="svc dark" id="servicios">
-<div class="svc__stage"><div class="svc__bg">{pic(H["hero_bg_services"], label="Foto de fondo")}</div>
+<div class="svc__stage"><div class="svc__bg">{pic(H["hero_bg_services"], label="Foto vertical", ratio="auto")}</div>
 <div class="svc__title"><span class="svc__label">Servicios</span><h2 class="display display--xl">{e(a)}<br>{e(b)}</h2></div></div>
 <div class="svc__cards">{"".join(cards)}</div></section>'''
 
@@ -476,7 +479,7 @@ def home_steps():
     items = "".join(f'<details class="acc"><summary><span class="acc__n">{i:02d}</span><span class="acc__t">{e(t)}</span><i aria-hidden="true"></i></summary><p>{e(d)}</p></details>'
                     for i, (t, d) in enumerate(H["steps"], 1))
     return f'''<section class="section steps2" id="como-trabajamos"><div class="wrap">
-<div class="steps2__img" data-scalein>{pic(H["steps_image"], label="Foto editorial", ratio="16/7")}</div>
+<div class="steps2__imgs">{"".join(f'<div class="steps2__img" data-scalein>{pic(x, sizes="(min-width: 900px) 33vw, 50vw", label="Foto vertical", ratio="auto")}</div>' for x in H["steps_images"])}</div>
 <div class="steps2__in"><div>{label("Cómo trabajamos")}<h2 class="display">Cómo trabajamos</h2><p class="lead">{e(H["steps_lead"])}</p></div>
 <div class="accs">{items}</div></div></div></section>'''
 
@@ -485,24 +488,25 @@ def home_panels():
     H = C.HOME
     panels = []
     for i, (t, kicker, d, href, n, a) in enumerate(H["panels"]):
-        media = pic((n, a), label=f"Foto de {t.lower()}", ratio="auto")
-        panels.append(f'<a class="panel" href="{href}"><div class="panel__media">{media}</div>'
+        if n:
+            media = f'<div class="panel__media">{pic((n, a), sizes="(min-width: 900px) 34vw, 80vw", label=f"Foto de {t.lower()}", ratio="auto")}</div>'
+            cls = "panel"
+        else:
+            media = ""
+            cls = "panel panel--type"
+        panels.append(f'<a class="{cls}" href="{href}">{media}'
                       f'<div class="panel__txt"><h3>{e(t)}</h3><span>{e(kicker)}</span><p>{e(d)}</p></div></a>')
     return f'''<section class="hs dark" id="sectores" aria-label="Para quién trabajamos"><div class="hs__sticky">
 <div class="hs__head"><span class="svc__label">Para quién trabajamos</span><h2 class="display">Especialistas en hostelería</h2></div>
 <div class="hs__track">{"".join(panels)}</div></div></section>'''
 
 
-def home_press():
-    if not PREVIEW:
-        return ""
-    slides = "".join(f'<div class="press__slide{" is-on" if i == 1 else ""}"><div class="press__clip">{slot(f"Recorte de prensa {i}", "Captura del artículo", ratio="4/5")}</div>'
-                     f'<blockquote><p>«Frase destacada del artículo {i}»</p><cite>Nombre del medio</cite></blockquote></div>' for i in (1, 2))
-    logos = "".join(f'<span class="logo-slot">Logo medio {i}</span>' for i in range(1, 7))
-    return f'''<section class="press" id="prensa"><div class="wrap"><div class="press__head"><h2 class="display display--xl">Han hablado de nosotros</h2>
-<div class="press__nav"><button type="button" data-press="-1" aria-label="Anterior">←</button><button type="button" data-press="1" aria-label="Siguiente">→</button></div></div>
-<div class="press__slides">{slides}</div></div>
-<div class="ticker" aria-hidden="true"><div class="ticker__in">{logos}{logos}</div></div></section>'''
+def home_clients():
+    H = C.HOME
+    names = "".join(f'<span>{e(n)}</span>' for n in H["clients"])
+    dup = "".join(f'<span aria-hidden="true">{e(n)}</span>' for n in H["clients"])
+    return f'''<section class="clients" aria-label="Clientes de Maar Studio Creativo"><div class="wrap clients__head"><span class="svc__label">Han confiado en nosotros</span></div>
+<div class="ticker"><div class="ticker__in">{names}{dup}</div></div></section>'''
 
 
 def home_team():
@@ -526,11 +530,11 @@ def build_home():
     H = C.HOME
     body = f'''
 <div class="curtain">
-<section class="hero3 dark"><div class="hero3__media" data-heroimg>{hero_media()}</div>
-<div class="hero3__mark" aria-hidden="true"><span class="hero3__l">Maar</span><span class="hero3__r">Studio</span></div>
+<section class="hero3 dark"><div class="hero3__frame"><div class="hero3__media">{hero_media()}</div></div>
+<div class="hero3__mark" aria-hidden="true"><span class="hero3__l">Maar</span><span class="hero3__r">Studio</span><span class="hero3__c">Creativo</span></div>
 <div class="wrap hero3__bottom"><h1>{H["h1_html"]}</h1><div class="hero3__cta"><a class="pill pill--light" href="/contacto/">Hablemos</a><span class="hero3__cue">Desliza</span></div></div></section>
 <section class="welcome"><div class="wrap welcome__in">
-<div class="welcome__title"><span>Bienvenida a</span><strong>Maar</strong></div>
+<div class="welcome__title"><span>Bienvenida a</span><strong>Maar Studio Creativo</strong></div>
 <p class="welcome__text" data-words>{H["answer"]}</p></div></section>
 </div>
 {home_projects()}
@@ -539,7 +543,7 @@ def build_home():
 {home_services()}
 {home_steps()}
 {home_panels()}
-{home_press()}
+{home_clients()}
 {home_team()}
 {home_faq()}
 {cta_html()}'''

@@ -611,3 +611,63 @@ body.menu-open{overflow:hidden}
 .foot a{overflow-wrap:anywhere}
 @media(max-width:699px){.hero3__media .slot{padding:42vh 1.25rem 0;align-items:center;text-align:center}.foot__grid{gap:1.75rem 1rem}}
 .hs.is-js .panel:first-child .panel__txt{opacity:var(--g,1)}
+
+/* v3.1 · pensado para fotos verticales */
+.top__info{gap:1.5rem}
+.hero3{background:#1b1311}
+.hero3__frame{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);height:min(76vh,860px);aspect-ratio:3/4;overflow:hidden;border-radius:999px 999px 0 0}
+.hero3__frame .hero3__media{position:absolute;inset:0}
+.hero3__media::after{background:linear-gradient(180deg,rgba(20,12,10,0) 55%,rgba(20,12,10,.35) 100%)}
+.hero3__media .slot{padding:40% 2rem 0!important;align-items:center!important;text-align:center!important}
+.hero3__mark{position:absolute;inset:0;transform:none;top:0;display:block;padding:0}
+.hero3__mark span{position:absolute;font-size:clamp(3.4rem,10.5vw,11rem)}
+.hero3__l{left:4vw;top:50%;transform:translateY(-50%)}
+.hero3__r{right:4vw;top:50%;transform:translateY(-50%)}
+.hero3__c{left:50%;bottom:12vh;transform:translateX(-50%)}
+.js .hero3__l{animation:inL2 1.8s cubic-bezier(.2,.7,.1,1) both .2s}
+.js .hero3__r{animation:inR2 1.8s cubic-bezier(.2,.7,.1,1) both .2s}
+.js .hero3__c{animation:inC 1.8s cubic-bezier(.2,.7,.1,1) both .45s}
+.js .hero3__frame{animation:frameIn 1.6s cubic-bezier(.7,0,.2,1) both}
+.js .hero3__media{animation:zoomOut 2.6s cubic-bezier(.2,.7,.1,1) both .2s}
+@keyframes inL2{from{opacity:0;transform:translate(-7vw,-50%)}to{opacity:1;transform:translate(0,-50%)}}
+@keyframes inR2{from{opacity:0;transform:translate(7vw,-50%)}to{opacity:1;transform:translate(0,-50%)}}
+@keyframes inC{from{opacity:0;transform:translate(-50%,4vh)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes frameIn{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media(max-width:699px){
+ .hero3__frame{top:47%;height:auto;width:68vw}
+ .hero3__mark span{font-size:19vw}
+ .hero3__l{left:5vw;top:15%;transform:none}.hero3__r{right:5vw;top:50%;transform:none}.hero3__c{left:5vw;bottom:22%;transform:none}
+ .js .hero3__l,.js .hero3__r{animation:fadeUp 1.4s ease both .2s}.js .hero3__c{animation:fadeUp 1.4s ease both .4s}
+ .hero3__mark{flex-direction:row}
+}
+.why2::before{display:none}
+.why2{padding:7rem 0 6rem}
+.svc__bg{position:absolute;inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);height:min(80vh,900px);aspect-ratio:2/3;overflow:hidden}
+.svc__stage{background:#1b1311}
+.svc__stage::after{background:rgba(20,12,10,.25)}
+.svc__bg .slot{padding:30% 1.5rem 0!important;align-items:center!important;text-align:center!important}
+@media(max-width:699px){.svc__bg{height:auto;width:78vw}}
+.steps2__imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:4rem}
+@media(min-width:900px){.steps2__imgs{gap:1.5rem}.steps2__imgs .steps2__img:nth-child(2){margin-top:4rem}}
+.steps2__imgs .steps2__img{aspect-ratio:4/5;margin:0}
+.panel{background:#1b1311}
+.panel::after{display:none}
+.panel__media{position:absolute;inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);height:72%;aspect-ratio:4/5;overflow:hidden}
+.panel__media::after{content:"";position:absolute;inset:0;background:rgba(20,12,10,.3)}
+.panel__media .slot{padding:12% 1rem 0!important;align-items:center!important;text-align:center!important}
+.panel--type{background:var(--red)}
+.panel--type+.panel--type{background:var(--cream)}
+.panel--type+.panel--type h3,.panel--type+.panel--type .panel__txt{color:var(--red)}
+.panel--type+.panel--type .panel__txt span{color:var(--cocoa)}
+@media(max-width:699px){.panel__media{height:auto;width:72vw}}
+.hs:not(.is-js) .panel{min-height:90vh}
+.clients{position:relative;z-index:1;background:var(--offwhite);padding:5rem 0 4rem}
+.clients__head{margin-bottom:1.5rem}
+.clients .svc__label{color:var(--cocoa)}
+.clients .ticker{margin:0;border-color:var(--line)}
+.clients .ticker__in{animation-duration:45s}
+.clients .ticker__in span{flex:0 0 auto;font-family:var(--serif);font-weight:200;font-size:clamp(2rem,4.5vw,3.8rem);color:var(--red);padding:1.4rem 2.2rem;white-space:nowrap;display:flex;align-items:center;gap:4.4rem}
+.clients .ticker__in span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--cocoa);opacity:.5;margin-right:-2.2rem}
+@media(prefers-reduced-motion:reduce){.js .hero3__l,.js .hero3__r,.js .hero3__c,.js .hero3__frame{animation:none}}
+@media(max-width:699px){.hero3__frame{top:42%;width:62vw}.hero3__l{top:13%}.hero3__r{top:43%}.hero3__c{bottom:27%}.hero3 h1{font-size:1.05rem}}
+@media(max-width:999px){.top--over .top__info{display:flex;font-size:.66rem;gap:.75rem;letter-spacing:.02em}}
