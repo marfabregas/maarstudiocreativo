@@ -82,6 +82,10 @@ def localize_html(text, lang):
 # ---------------- Textos de la interfaz ----------------
 T = {
 "es": {
+    "ck_aria": "Preferencias de cookies", "ck_title": "Cookies", "ck_text": "Usamos cookies propias y de terceros para analizar las visitas y medir nuestras campañas, solo si nos das permiso. Puedes aceptarlas, rechazarlas o elegir cuáles.",
+    "ck_policy": "Política de cookies", "ck_accept": "Aceptar", "ck_reject": "Rechazar", "ck_config": "Configurar", "ck_save": "Guardar selección",
+    "ck_nec": "Necesarias", "ck_nec_d": "Guardan tu elección. Siempre activas.", "ck_an": "Análisis", "ck_an_d": "Google Analytics: cómo se usa la web, de forma agregada.",
+    "ck_mk": "Publicidad", "ck_mk_d": "Meta Pixel: medir y mejorar nuestras campañas en Instagram y Facebook.", "ck_open": "Configurar cookies",
     "since": "Desde", "based": "En Mallorca", "skip": "Saltar al contenido", "home_aria": "Maar Studio Creativo, inicio", "nav_aria": "Principal",
     "nav_home": "Inicio", "nav_rest": "Restaurantes", "nav_hotels": "Hoteles", "nav_hotels_long": "Hoteles y agroturismos",
     "nav_services": "Servicios", "nav_projects": "Proyectos", "nav_contact": "Contacto", "menu": "Menú", "close": "Cerrar",
@@ -123,6 +127,10 @@ T = {
     "audience": "Restaurantes, hoteles y agroturismos",
 },
 "ca": {
+    "ck_aria": "Preferències de galetes", "ck_title": "Galetes", "ck_text": "Utilitzam galetes pròpies i de tercers per analitzar les visites i mesurar les nostres campanyes, només si ens dones permís. Pots acceptar-les, rebutjar-les o triar quines.",
+    "ck_policy": "Política de galetes", "ck_accept": "Accepta", "ck_reject": "Rebutja", "ck_config": "Configura", "ck_save": "Desa la selecció",
+    "ck_nec": "Necessàries", "ck_nec_d": "Desen la teva elecció. Sempre actives.", "ck_an": "Anàlisi", "ck_an_d": "Google Analytics: com s'utilitza la web, de manera agregada.",
+    "ck_mk": "Publicitat", "ck_mk_d": "Meta Pixel: mesurar i millorar les nostres campanyes a Instagram i Facebook.", "ck_open": "Configura les galetes",
     "since": "Des de", "based": "A Mallorca", "skip": "Salta al contingut", "home_aria": "Maar Studio Creativo, inici", "nav_aria": "Principal",
     "nav_home": "Inici", "nav_rest": "Restaurants", "nav_hotels": "Hotels", "nav_hotels_long": "Hotels i agroturismes",
     "nav_services": "Serveis", "nav_projects": "Projectes", "nav_contact": "Contacte", "menu": "Menú", "close": "Tanca",
@@ -164,6 +172,10 @@ T = {
     "audience": "Restaurants, hotels i agroturismes",
 },
 "en": {
+    "ck_aria": "Cookie preferences", "ck_title": "Cookies", "ck_text": "We use our own and third-party cookies to analyse visits and measure our campaigns, only with your permission. You can accept them, reject them or choose which ones.",
+    "ck_policy": "Cookie policy", "ck_accept": "Accept", "ck_reject": "Reject", "ck_config": "Settings", "ck_save": "Save my choice",
+    "ck_nec": "Necessary", "ck_nec_d": "They store your choice. Always on.", "ck_an": "Analytics", "ck_an_d": "Google Analytics: how the website is used, in aggregate.",
+    "ck_mk": "Advertising", "ck_mk_d": "Meta Pixel: measuring and improving our campaigns on Instagram and Facebook.", "ck_open": "Cookie settings",
     "since": "Since", "based": "In Mallorca", "skip": "Skip to content", "home_aria": "Maar Studio Creativo, home", "nav_aria": "Main",
     "nav_home": "Home", "nav_rest": "Restaurants", "nav_hotels": "Hotels", "nav_hotels_long": "Hotels and agroturismos",
     "nav_services": "Services", "nav_projects": "Projects", "nav_contact": "Contact", "menu": "Menu", "close": "Close",

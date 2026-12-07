@@ -11,8 +11,10 @@ SITE = {
     "whatsapp": "https://wa.me/34608463878?text=Hola%2C%20me%20gustar%C3%ADa%20hablar%20de%20mi%20proyecto%20con%20Maar%20Studio%20Creativo",
     "instagram": "https://www.instagram.com/maarstudio__/",
     "linkedin": "https://www.linkedin.com/in/marf%C3%A0bregas/",
-    # Cuando tengas Cal.com o Calendly, pega aquí el enlace y el botón de la página de contacto lo usará.
-    "booking_url": "",
+    # Cookies: cuando quieras medir visitas o campañas, pega aquí los identificadores.
+    # Con alguno relleno, la web muestra el banner de consentimiento y solo carga la herramienta si la persona acepta.
+    "ga4_id": "",          # Google Analytics 4, por ejemplo "G-XXXXXXXXXX"
+    "meta_pixel_id": "",   # Meta Pixel, por ejemplo "123456789012345"
     "same_as": ["https://www.instagram.com/maarstudio__/", "https://www.linkedin.com/in/marf%C3%A0bregas/"],
 }
 
@@ -42,8 +44,8 @@ ABOUT = {
     "schema": "Periodista especializada en marketing para restauración y hotelería. Ha trabajado en comunicación y marketing para empresas hoteleras de lujo y para la restauración de Mallorca.",
 }
 
-# Datos legales del titular (aviso legal y privacidad). PENDIENTE: completar con Mar.
-LEGAL = {"titular": "", "nif": "", "domicilio": ""}
+# Datos legales del titular (aviso legal y privacidad).
+LEGAL = {"titular": "Maria del Mar Fàbregas Valls", "nif": "41624839Z", "domicilio": "Carrer d'Eivissa, 45, 07550 Son Servera (Illes Balears)"}
 
 # ---------------- Casos ----------------
 CASES = {
@@ -60,9 +62,8 @@ CASES = {
     "kno-ma": {
         "name": "Kno-ma", "tag": "Restauración · Barra omakase",
         "tagline": "La única barra omakase de Mallorca.",
-        # PENDIENTE: confirmar con Mar qué servicios se hicieron y añadir fotos.
-        "text": "Acompañamos a Kno-ma en su comunicación digital, con una mirada que transmite la precisión y la intimidad de una experiencia omakase: pocos asientos, el chef delante y cada pieza contada como un momento único.",
-        "services": "",
+        "text": "Gestionamos sus redes sociales y creamos su contenido, con una mirada que transmite la precisión y la intimidad de una experiencia omakase: pocos asientos, el chef delante y cada pieza contada como un momento único.",
+        "services": "gestión de redes sociales y creación de contenido",
         "photos": [],
     },
     "izakaya": {
@@ -498,9 +499,9 @@ CONTACT = {
     "title": "Contacto | Maar Studio Creativo, marketing en Mallorca",
     "description": "Cuéntanos tu proyecto o agenda una llamada con Maar Studio Creativo, agencia de marketing boutique para restaurantes y hoteles en Mallorca.",
     "h1": "Hablemos de tu restaurante u hotel",
-    "lead": "Cuéntanos qué necesitas y te respondemos en uno o dos días laborables. Si lo prefieres, agenda directamente una llamada.",
+    "lead": "Cuéntanos qué necesitas y te respondemos en uno o dos días laborables. Si lo prefieres, escríbenos directamente por WhatsApp.",
     "types": ["Restaurante", "Hotel", "Agroturismo", "Beach club", "Otro"],
-    "booking_text": "Una primera llamada de unos 20 minutos, sin compromiso, para conocer tu negocio y ver si encajamos.",
+    "booking_text": "Escríbenos por WhatsApp y buscamos un momento para una primera llamada de unos 20 minutos, sin compromiso, para conocer tu negocio y ver si encajamos.",
 }
 
 BLOG = {

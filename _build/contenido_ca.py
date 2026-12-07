@@ -42,8 +42,8 @@ CASES = {
     "kno-ma": {
         "name": "Kno-ma", "tag": "Restauració · Barra omakase",
         "tagline": "L'única barra omakase de Mallorca.",
-        "text": "Acompanyam Kno-ma en la seva comunicació digital, amb una mirada que transmet la precisió i la intimitat d'una experiència omakase: pocs seients, el xef al davant i cada peça explicada com un moment únic.",
-        "services": "",
+        "text": "Gestionam les seves xarxes socials i cream el seu contingut, amb una mirada que transmet la precisió i la intimitat d'una experiència omakase: pocs seients, el xef al davant i cada peça explicada com un moment únic.",
+        "services": "gestió de xarxes socials i creació de contingut",
         "photos": [],
     },
     "izakaya": {
@@ -427,9 +427,9 @@ CONTACT = {
     "title": "Contacte | Maar Studio Creativo, màrqueting a Mallorca",
     "description": "Explica'ns el teu projecte o reserva una trucada amb Maar Studio Creativo, agència de màrqueting boutique per a restaurants i hotels a Mallorca.",
     "h1": "Parlem del teu restaurant o hotel",
-    "lead": "Explica'ns què necessites i et responem en un o dos dies feiners. Si ho prefereixes, reserva directament una trucada.",
+    "lead": "Explica'ns què necessites i et responem en un o dos dies feiners. Si ho prefereixes, escriu-nos directament per WhatsApp.",
     "types": ["Restaurant", "Hotel", "Agroturisme", "Beach club", "Altres"],
-    "booking_text": "Una primera trucada d'uns 20 minuts, sense compromís, per conèixer el teu negoci i veure si encaixam.",
+    "booking_text": "Escriu-nos per WhatsApp i cercam un moment per a una primera trucada d'uns 20 minuts, sense compromís, per conèixer el teu negoci i veure si encaixam.",
 }
 
 BLOG = {

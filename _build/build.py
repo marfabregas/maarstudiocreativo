@@ -184,6 +184,26 @@ def header(path):
 WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>'
 
 
+def cookies_on():
+    """El banner solo aparece si hay alguna herramienta configurada (y siempre en la vista previa)."""
+    return bool(SITE.get("ga4_id") or SITE.get("meta_pixel_id") or PREVIEW)
+
+
+def cookie_banner():
+    if not cookies_on():
+        return ""
+    def opt(name, title, desc, fixed=False):
+        attrs = ' checked disabled' if fixed else f' name="{name}"'
+        return f'<label class="ck__opt"><input type="checkbox"{attrs}><span><strong>{T[title]}</strong> {T[desc]}</span></label>'
+    return (f'<div class="ck" id="cookies" role="dialog" aria-modal="false" aria-label="{T["ck_aria"]}" hidden '
+            f'data-ga="{e(SITE.get("ga4_id", ""))}" data-pixel="{e(SITE.get("meta_pixel_id", ""))}">'
+            f'<p class="ck__t">{T["ck_title"]}</p><p class="ck__p">{T["ck_text"]} <a href="/politica-cookies.html">{T["ck_policy"]}</a></p>'
+            f'<div class="ck__opts" hidden>{opt("", "ck_nec", "ck_nec_d", True)}{opt("analytics", "ck_an", "ck_an_d")}{opt("marketing", "ck_mk", "ck_mk_d")}</div>'
+            f'<div class="ck__btns"><button type="button" data-ck="reject">{T["ck_reject"]}</button>'
+            f'<button type="button" data-ck="config" data-save="{T["ck_save"]}">{T["ck_config"]}</button>'
+            f'<button type="button" data-ck="accept">{T["ck_accept"]}</button></div></div>')
+
+
 def footer(path="/"):
     serv = "".join(f'<li><a href="{u}">{e(l)}</a></li>' for u, l in C.NAV_SERVICES)
     return f'''<footer class="foot"><div class="wrap">
@@ -193,12 +213,13 @@ def footer(path="/"):
 <div><span class="foot__label">{T["lbl_services"]}</span><ul>{serv}</ul></div>
 <div><span class="foot__label">{T["lbl_social"]}</span><ul><li><a href="{SITE["instagram"]}" rel="noopener">Instagram</a></li><li><a href="{SITE["linkedin"]}" rel="noopener">LinkedIn</a></li></ul></div>
 <div><span class="foot__label">{T["lbl_contact"]}</span><ul><li><a href="{SITE["whatsapp"]}">WhatsApp</a></li><li><a href="tel:{SITE["phone"].replace(" ", "")}">{SITE["phone"]}</a></li><li><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></li><li>{T["where"]}</li></ul></div>
-<div><span class="foot__label">{T["lbl_legal"]}</span><ul><li><a href="/aviso-legal.html">{T["legal"]}</a></li><li><a href="/politica-privacidad.html">{T["privacy"]}</a></li><li><a href="/politica-cookies.html">{T["cookies"]}</a></li></ul></div>
+<div><span class="foot__label">{T["lbl_legal"]}</span><ul><li><a href="/aviso-legal.html">{T["legal"]}</a></li><li><a href="/politica-privacidad.html">{T["privacy"]}</a></li><li><a href="/politica-cookies.html">{T["cookies"]}</a></li>{f'<li><button type="button" class="linkbtn" data-ck-open>{T["ck_open"]}</button></li>' if cookies_on() else ""}</ul></div>
 <div><span class="foot__label">{T["lbl_lang"]}</span><div class="foot__lang">{lang_links(path)}</div></div>
 </div>
 <div class="foot__bottom"><span>© {date.today().year} Maar Studio Creativo · {T["rights"]}</span><a href="#top">{T["top"]}</a></div>
 </div></footer>
-<a class="wa-float" href="{SITE["whatsapp"]}" aria-label="{T["wa_write"]}">{WA_ICON}</a>'''
+<a class="wa-float" href="{SITE["whatsapp"]}" aria-label="{T["wa_write"]}">{WA_ICON}</a>
+{cookie_banner()}'''
 
 
 def layout(path, title, description, body, schemas, noindex=False, og_image="mar-fabregas-maar-studio", body_class=""):
@@ -668,8 +689,7 @@ def build_projects():
 def build_contact():
     P = C.CONTACT
     opts = "".join(f"<option>{e(o)}</option>" for o in P["types"])
-    booking = (f'<a class="btn" href="{SITE["booking_url"]}" rel="noopener">{T["c_book_btn"]}</a>' if SITE.get("booking_url")
-               else f'<a class="btn" href="{SITE["whatsapp"]}">{T["c_book_wa"]}</a>')
+    booking = f'<a class="btn" href="{SITE["whatsapp"]}">{T["c_book_wa"]}</a>'
     body = f'''<section class="page-hero"><div class="wrap">{crumbs_html([(T["nav_home"], "/"), (T["nav_contact"], "/contacto/")])}<span class="eyebrow">{T["nav_contact"]}</span><h1>{e(P["h1"])}</h1><p class="lead">{e(P["lead"])}</p></div></section>
 <section class="section"><div class="wrap split" style="align-items:start">
 <div><h2>{T["c_tell"]}</h2>
@@ -721,6 +741,9 @@ def build_legal():
         src = open(os.path.join(ROOT, folder, fname), encoding="utf-8").read()
         src = (src.replace("{TITULAR}", fill(C_ES.LEGAL["titular"], T["p_holder"]))
                   .replace("{NIF}", fill(C_ES.LEGAL["nif"], T["p_nif"])).replace("{DOMICILIO}", fill(C_ES.LEGAL["domicilio"], T["p_addr"])))
+        on = [n for n, k in (("Google Analytics", "ga4_id"), ("Meta Pixel", "meta_pixel_id")) if SITE.get(k)]
+        src = re.sub(r"<!-- SI_ACTIVAS -->(.*?)<!-- /SI_ACTIVAS -->", lambda m: m.group(1) if on else "", src, flags=re.S)
+        src = re.sub(r"<!-- SI_INACTIVAS -->(.*?)<!-- /SI_INACTIVAS -->", lambda m: "" if on else m.group(1), src, flags=re.S)
         title, updated = re.match(r"<!-- (.*?) \| (.*?) -->", src).groups()
         inner = src.split("-->", 1)[1]
         body = (f'<section class="page-hero"><div class="wrap">{crumbs_html([(T["nav_home"], "/"), (title, "/" + fname)])}'

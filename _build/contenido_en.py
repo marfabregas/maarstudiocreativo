@@ -42,8 +42,8 @@ CASES = {
     "kno-ma": {
         "name": "Kno-ma", "tag": "Restaurants · Omakase counter",
         "tagline": "The only omakase counter in Mallorca.",
-        "text": "We support Kno-ma's digital communication with a style that conveys the precision and intimacy of an omakase experience: just a few seats, the chef right in front of you and every piece presented as a unique moment.",
-        "services": "",
+        "text": "We manage Kno-ma's social media and create its content, with a style that conveys the precision and intimacy of an omakase experience: just a few seats, the chef right in front of you and every piece presented as a unique moment.",
+        "services": "social media management and content creation",
         "photos": [],
     },
     "izakaya": {
@@ -427,9 +427,9 @@ CONTACT = {
     "title": "Contact | Maar Studio Creativo, marketing in Mallorca",
     "description": "Tell us about your project or book a call with Maar Studio Creativo, a boutique marketing agency for restaurants and hotels in Mallorca.",
     "h1": "Let's talk about your restaurant or hotel",
-    "lead": "Tell us what you need and we will reply within one or two working days. If you prefer, book a call straight away.",
+    "lead": "Tell us what you need and we will reply within one or two working days. If you prefer, message us directly on WhatsApp.",
     "types": ["Restaurant", "Hotel", "Agroturismo", "Beach club", "Other"],
-    "booking_text": "A first call of about 20 minutes, with no commitment, to get to know your business and see whether we are a good fit.",
+    "booking_text": "Message us on WhatsApp and we will find a time for a first call of about 20 minutes, with no commitment, to get to know your business and see whether we are a good fit.",
 }
 
 BLOG = {
