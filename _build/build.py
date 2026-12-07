@@ -4,7 +4,7 @@
 Uso (desde la raíz del repositorio):  python3 _build/build.py
 Edita los textos en _build/contenido.py y vuelve a ejecutar el script.
 """
-import json, os, sys, html
+import json, os, re, sys, html
 from datetime import date
 from PIL import Image
 
@@ -130,23 +130,37 @@ def service_schema(p):
 # ---------- piezas de HTML ----------
 
 def header(path):
+    over = path == "/"
     def a(href, label):
         cur = ' aria-current="page"' if href == path else ""
-        return f'<a href="{href}"{cur}>{e(label)}</a>'
+        return f'<a class="roll" href="{href}"{cur}><span data-t="{e(label)}">{e(label)}</span></a>'
     serv = "".join(f"<li>{a(u, l)}</li>" for u, l in C.NAV_SERVICES)
+    logo = "logo-maar.webp" if over else "logo-maar-burdeos.webp"
+    menu_links = [("/restaurantes/", "Restaurantes"), ("/hoteles-y-agroturismos/", "Hoteles y agroturismos"),
+                  ("/#servicios", "Servicios"), ("/proyectos/", "Proyectos"), ("/contacto/", "Contacto")]
+    big = "".join(f'<li><a href="{u}"><span class="menu__n">{i:02d}</span>{e(l)}</a></li>' for i, (u, l) in enumerate(menu_links, 1))
+    msub = "".join(f'<li><a href="{u}">{e(l)}</a></li>' for u, l in C.NAV_SERVICES)
     return f'''<a class="skip" href="#contenido">Saltar al contenido</a>
-<div class="topbar"><div class="wrap topbar__in"><span>Agencia boutique</span><span>Hecho en Mallorca</span>
-<span class="topbar__clock">Mallorca <time data-clock>--:--</time></span></div></div>
-<header class="header"><div class="wrap header__in">
-<a class="header__logo" href="/" aria-label="Maar Studio Creativo, inicio"><img src="/assets/img/logo-maar-burdeos.webp" width="480" height="199" alt="Maar Studio Creativo"></a>
-<button class="menu-toggle" aria-controls="nav" aria-expanded="false" aria-label="Abrir menú"><span></span><span></span><span></span></button>
-<nav id="nav" class="nav" aria-label="Principal"><ul>
+<header class="top{" top--over" if over else ""}"><div class="wrap top__in">
+<a class="top__logo" href="/" aria-label="Maar Studio Creativo, inicio"><img src="/assets/img/{logo}" width="480" height="199" alt="Maar Studio Creativo"></a>
+<div class="top__info"><span>Agencia boutique</span><span>Mallorca</span><time data-clock>--:--:--</time></div>
+<nav class="top__nav" aria-label="Principal"><ul>
 <li>{a("/restaurantes/", "Restaurantes")}</li>
 <li>{a("/hoteles-y-agroturismos/", "Hoteles")}</li>
-<li class="has-sub"><a href="/#servicios">Servicios</a><ul class="sub">{serv}</ul></li>
+<li class="has-sub">{a("/#servicios", "Servicios")}<ul class="sub">{serv}</ul></li>
 <li>{a("/proyectos/", "Proyectos")}</li>
 <li>{a("/contacto/", "Contacto")}</li>
-</ul></nav></div></header>'''
+</ul></nav>
+<button class="top__menu" type="button" data-menu-open aria-controls="menu" aria-expanded="false">Menú</button>
+</div></header>
+<button class="fab" type="button" data-menu-open aria-controls="menu" aria-expanded="false"><span>Menú</span><i aria-hidden="true"></i></button>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+<div class="wrap menu__in">
+<div class="menu__top"><span>Maar Studio Creativo</span><button type="button" class="menu__close" data-menu-close>Cerrar</button></div>
+<ul class="menu__big">{big}</ul>
+<div class="menu__foot"><div><span class="menu__label">(servicios)</span><ul>{msub}</ul></div>
+<div><span class="menu__label">(contacto)</span><ul><li><a href="{SITE["whatsapp"]}">WhatsApp</a></li><li><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></li><li><a href="{SITE["instagram"]}" rel="noopener">Instagram</a></li></ul></div></div>
+</div></div>'''
 
 
 WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>'
@@ -154,28 +168,21 @@ WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3
 
 def footer():
     serv = "".join(f'<li><a href="{u}">{e(l)}</a></li>' for u, l in C.NAV_SERVICES)
-    return f'''<footer class="footer"><div class="wrap">
-<div class="footer__grid">
-<div><img class="footer__logo" src="/assets/img/logo-maar-studio.webp" width="480" height="101" alt="Maar Studio Creativo" loading="lazy">
-<p>{e(C.FOOTER_ABOUT)}</p></div>
-<div><h2>Para quién</h2><ul><li><a href="/restaurantes/">Restaurantes</a></li><li><a href="/hoteles-y-agroturismos/">Hoteles y agroturismos</a></li></ul>
-<h2 style="margin-top:1.5rem">Servicios</h2><ul>{serv}</ul></div>
-<div><h2>Estudio</h2><ul><li><a href="/proyectos/">Proyectos</a></li><li><a href="/#sobre-maar">Sobre Maar Studio Creativo</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contacto/">Contacto</a></li></ul></div>
-<div><h2>Contacto</h2><ul>
-<li><a href="{SITE["whatsapp"]}">WhatsApp</a></li>
-<li><a href="tel:{SITE["phone"].replace(" ", "")}">{SITE["phone"]}</a></li>
-<li><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></li>
-<li><a href="{SITE["instagram"]}" rel="noopener">Instagram</a> · <a href="{SITE["linkedin"]}" rel="noopener">LinkedIn</a></li>
-<li>Mallorca, Illes Balears</li></ul></div>
+    return f'''<footer class="foot"><div class="wrap">
+<p class="foot__mark" aria-hidden="true">Maar Studio Creativo</p>
+<div class="foot__grid">
+<div><span class="foot__label">(páginas)</span><ul><li><a href="/">Inicio</a></li><li><a href="/restaurantes/">Restaurantes</a></li><li><a href="/hoteles-y-agroturismos/">Hoteles y agroturismos</a></li><li><a href="/proyectos/">Proyectos</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contacto/">Contacto</a></li></ul></div>
+<div><span class="foot__label">(servicios)</span><ul>{serv}</ul></div>
+<div><span class="foot__label">(redes)</span><ul><li><a href="{SITE["instagram"]}" rel="noopener">Instagram</a></li><li><a href="{SITE["linkedin"]}" rel="noopener">LinkedIn</a></li></ul></div>
+<div><span class="foot__label">(contacto)</span><ul><li><a href="{SITE["whatsapp"]}">WhatsApp</a></li><li><a href="tel:{SITE["phone"].replace(" ", "")}">{SITE["phone"]}</a></li><li><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></li><li>Mallorca, Illes Balears</li></ul></div>
+<div><span class="foot__label">(legal)</span><ul><li><a href="/aviso-legal.html">Aviso legal</a></li><li><a href="/politica-privacidad.html">Privacidad</a></li><li><a href="/politica-cookies.html">Cookies</a></li></ul></div>
 </div>
-<p class="footer__mark" aria-hidden="true">Maar Studio Creativo</p>
-<div class="footer__bottom"><span>© {date.today().year} Maar Studio Creativo</span><a href="#top" class="footer__top">Volver arriba</a>
-<span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/politica-privacidad.html">Privacidad</a> · <a href="/politica-cookies.html">Cookies</a></span></div>
+<div class="foot__bottom"><span>© {date.today().year} Maar Studio Creativo · Todos los derechos reservados</span><a href="#top">↑ Volver arriba</a></div>
 </div></footer>
 <a class="wa-float" href="{SITE["whatsapp"]}" aria-label="Escríbenos por WhatsApp">{WA_ICON}</a>'''
 
 
-def layout(path, title, description, body, schemas, noindex=False, og_image="mar-fabregas-maar-studio"):
+def layout(path, title, description, body, schemas, noindex=False, og_image="mar-fabregas-maar-studio", body_class=""):
     url = SITE["url"] + path
     robots = '<meta name="robots" content="noindex, follow">' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large">'
     # hreflang: de momento solo castellano. Cuando existan /en/ y /ca/ se añaden aquí.
@@ -207,7 +214,7 @@ def layout(path, title, description, body, schemas, noindex=False, og_image="mar
 <link rel="stylesheet" href="/assets/css/site.css">
 {"".join(ld(s) for s in schemas)}
 </head>
-<body id="top">
+<body id="top"{f' class="{body_class}"' if body_class else ""}>
 {header(path)}
 <main id="contenido">
 {body}
@@ -362,9 +369,9 @@ def relativize(html_text, path):
         return pre + u + frag
     html_text = re.sub(r'(href|src|poster|action)="(/[^"]*)"', lambda m: f'{m.group(1)}="{fix(m.group(2))}"', html_text)
     html_text = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + re.sub(r'(?<![\w.])/(assets/\S+)', lambda n: pre + n.group(1), m.group(1)) + '"', html_text)
-    banner = ('<div style="background:#4B0100;color:#FAF8F5;text-align:center;font-size:.85rem;padding:.5rem 1rem">'
-              'Vista previa sin publicar · los recuadros rayados son huecos para fotos: elegiremos las mejores</div>')
-    html_text = html_text.replace("<body id=\"top\">", "<body id=\"top\">" + banner, 1)
+    banner = ('<div onclick="this.remove()" title="Tocar para ocultar" style="cursor:pointer;position:fixed;left:50%;transform:translateX(-50%);bottom:.75rem;z-index:3000;text-align:center;font-size:.68rem!important;background:#FAF8F5;color:#4B0100;border:1px solid #4B0100;font-size:.75rem;padding:.45rem .8rem;max-width:20rem;line-height:1.4">'
+              'Vista previa · los recuadros rayados son huecos para fotos (toca para ocultar este aviso)</div>')
+    html_text = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + banner, html_text, count=1)
     html_text = html_text.replace('<form class="form"', '<form class="form" onsubmit="event.preventDefault();this.querySelector(\'button\').textContent=\'En la vista previa el formulario no se envía\'"')
     return html_text
 
@@ -386,84 +393,161 @@ def write(path, content):
 
 def hero_media():
     if HUECOS:
-        return slot("Foto de portada", "Horizontal, mín. 2400 px de ancho · la mejor foto de tus proyectos", ratio="auto")
+        return slot("Foto de portada", "Horizontal, mín. 2400 px · una persona o un plato en el centro, con aire a los lados para «Maar» y «Studio»", ratio="auto")
     return img(C.HOME["poster"], C.HOME["poster_alt"], sizes="100vw", eager=True)
 
 
-def counters():
+def pic(pair, sizes="100vw", label=None, ratio="4/5"):
+    """Foto de contenido.py o, si falta, hueco en la vista previa."""
+    name, alt = pair
+    if name and not HUECOS:
+        return img(name, alt, sizes=sizes)
+    if name and HUECOS:
+        return img(name, alt, sizes=sizes)
+    return slot(label or "Foto pendiente", alt, ratio=ratio)
+
+
+def home_projects():
     H = C.HOME
-    return '<div class="counters">' + "".join(
-        f'<div class="counter"><span class="counter__n" data-count="{n}">{n}</span><span class="counter__l">{e(l)}</span></div>'
-        for n, l in H["counters"]) + "</div>"
+    keys = H["cases"]
+    cards = []
+    for i, k in enumerate(keys):
+        c = C.CASES[k]
+        wide = i % 3 == 2
+        if c["photos"]:
+            n, a = c["photos"][0]
+            media = img(n, a, sizes="(min-width: 900px) 60vw, 100vw")
+        else:
+            media = slot(f"Portada de {c['name']}", "Pendiente de recibir", ratio="4/5")
+        cards.append(f'<a class="pcard{" pcard--wide" if wide else ""}" href="/proyectos/{k}/"><div class="pcard__media" data-scalein>{media}</div>'
+                     f'<div class="pcard__meta"><h3>{e(c["name"])}</h3><span>({i+1:02d})</span></div><p class="pcard__tag">{e(c["tag"])}</p></a>')
+    return f'''<section class="works" id="proyectos"><div class="wrap works__in">
+<div class="works__side"><div class="works__sticky"><h2 class="display">Proyectos</h2>
+<a class="pill" href="/proyectos/">Ver todos</a>
+<p>{e(H["cases_lead"])}</p></div></div>
+<div class="works__cards">{"".join(cards)}</div></div>
+<div class="wrap works__more"><a class="pill" href="/proyectos/">Ver todos los proyectos</a></div></section>'''
 
 
-def social_strip():
+def home_why():
     H = C.HOME
-    if not PREVIEW:
-        return ""
-    tiles = "".join(f'<div class="reel">{slot(f"Reel o post {i}", "Vertical 9:16 · de tu Instagram", ratio="9/16")}</div>' for i in range(1, 5))
-    return (f'<section class="section" id="redes"><div class="wrap"><div class="head head--row"><div>{label("Redes")}'
-            f'<h2>{e(H["social_title"])}</h2><p class="lead">{e(H["social_lead"])}</p></div>'
-            f'<a class="link" href="{SITE["instagram"]}" rel="noopener">Ver Instagram</a></div><div class="reels">{tiles}</div></div></section>')
+    why = "".join(f"<li><strong>{e(t)}</strong><span>{e(d)}</span></li>" for t, d in H["why"])
+    cnt = "".join(f'<div class="counter"><span class="counter__n" data-count="{n}">{n}</span><span class="counter__l">{e(l)}</span></div>' for n, l in H["counters"])
+    return f'''<section class="why2 dark" id="por-que"><div class="why2__bg" data-parallax="0.12">{pic(H["hero_bg_why"], label="Foto de fondo")}</div>
+<div class="wrap why2__in"><h2 class="display display--xl">¿Por qué <span>Maar?</span></h2>
+<p class="why2__text">{e(H["why_text"])}</p>
+<div class="counters">{cnt}</div>
+<ul class="why2__list">{why}</ul></div></section>'''
 
 
-def press_block():
-    if not PREVIEW:
-        return ""
-    return (f'<section class="section section--cream" id="prensa"><div class="wrap narrow">{label("Han hablado de nosotros")}'
-            f'{slot("Menciones en prensa", "Medio, frase destacada y enlace a la noticia. Si no hay todavía, esta sección no aparece.", ratio="16/5")}</div></section>')
+def home_social():
+    H = C.HOME
+    tabs, screens = [], []
+    for i, (t, d, n, a) in enumerate(H["social_tabs"], 1):
+        on = " is-on" if i == 1 else ""
+        tabs.append(f'<li class="tab{on}" data-tab="{i}"><button type="button" aria-expanded="{"true" if i == 1 else "false"}"><span>{e(t)}</span><span class="tab__n">{i:02d}</span></button>'
+                    f'<div class="tab__body"><p>{e(d)}</p></div></li>')
+        media = img(n, a, sizes="320px") if not HUECOS else slot(f"Pantalla {i}", "Captura de tu Instagram · vertical 9:19", ratio="auto")
+        screens.append(f'<div class="phone__screen{on}" data-screen="{i}">{media}</div>')
+    return f'''<section class="section social" id="redes"><div class="wrap social__in">
+<div>{label("Redes")}<h2 class="display">Descubre nuestras redes</h2><p class="lead">{e(H["social_lead"])}</p>
+<a class="arrow" href="{SITE["instagram"]}" rel="noopener">Ver Instagram</a>
+<ul class="tabs" data-tabs>{"".join(tabs)}</ul></div>
+<div class="phone" aria-hidden="true"><div class="phone__frame"><div class="phone__notch"></div>{"".join(screens)}</div></div>
+</div></section>'''
+
+
+def home_services():
+    H = C.HOME
+    cards = []
+    for i, it in enumerate(H["services"], 1):
+        lis = "".join(f"<li>{e(x)}</li>" for x in it.get("items", []))
+        cards.append(f'<article class="scard" style="--i:{i}"><div class="scard__head"><span>{i:02d}</span><h3><a href="{it["href"]}">{e(it["title"])}</a></h3></div>'
+                     f'<p>{e(it["text"])}</p><ul>{lis}</ul><a class="arrow arrow--light" href="{it["href"]}">Ver servicio</a></article>')
+    a, b = H["services_heading"]
+    return f'''<section class="svc dark" id="servicios">
+<div class="svc__stage"><div class="svc__bg">{pic(H["hero_bg_services"], label="Foto de fondo")}</div>
+<div class="svc__title"><span class="svc__label">Servicios</span><h2 class="display display--xl">{e(a)}<br>{e(b)}</h2></div></div>
+<div class="svc__cards">{"".join(cards)}</div></section>'''
 
 
 def home_steps():
     H = C.HOME
-    steps = "".join(f'<li><span class="step__n">{i:02d}</span><div><h3>{e(t)}</h3><p>{e(d)}</p></div></li>' for i, (t, d) in enumerate(H["steps"], 1))
-    media = img("maar-studio-oficina", "Estudio de Maar Studio Creativo en Mallorca")
-    return (f'<section class="section" id="como-trabajamos"><div class="wrap split split--steps"><div class="sticky-media">{media}</div>'
-            f'<div>{label("Cómo trabajamos")}<h2>{e(H["steps_title"])}</h2><p class="lead">{e(H["steps_lead"])}</p><ol class="hsteps">{steps}</ol></div></div></section>')
+    items = "".join(f'<details class="acc"><summary><span class="acc__n">{i:02d}</span><span class="acc__t">{e(t)}</span><i aria-hidden="true"></i></summary><p>{e(d)}</p></details>'
+                    for i, (t, d) in enumerate(H["steps"], 1))
+    return f'''<section class="section steps2" id="como-trabajamos"><div class="wrap">
+<div class="steps2__img" data-scalein>{pic(H["steps_image"], label="Foto editorial", ratio="16/7")}</div>
+<div class="steps2__in"><div>{label("Cómo trabajamos")}<h2 class="display">Cómo trabajamos</h2><p class="lead">{e(H["steps_lead"])}</p></div>
+<div class="accs">{items}</div></div></div></section>'''
+
+
+def home_panels():
+    H = C.HOME
+    panels = []
+    for i, (t, kicker, d, href, n, a) in enumerate(H["panels"]):
+        media = pic((n, a), label=f"Foto de {t.lower()}", ratio="auto")
+        panels.append(f'<a class="panel" href="{href}"><div class="panel__media">{media}</div>'
+                      f'<div class="panel__txt"><h3>{e(t)}</h3><span>{e(kicker)}</span><p>{e(d)}</p></div></a>')
+    return f'''<section class="hs dark" id="sectores" aria-label="Para quién trabajamos"><div class="hs__sticky">
+<div class="hs__head"><span class="svc__label">Para quién trabajamos</span><h2 class="display">Especialistas en hostelería</h2></div>
+<div class="hs__track">{"".join(panels)}</div></div></section>'''
+
+
+def home_press():
+    if not PREVIEW:
+        return ""
+    slides = "".join(f'<div class="press__slide{" is-on" if i == 1 else ""}"><div class="press__clip">{slot(f"Recorte de prensa {i}", "Captura del artículo", ratio="4/5")}</div>'
+                     f'<blockquote><p>«Frase destacada del artículo {i}»</p><cite>Nombre del medio</cite></blockquote></div>' for i in (1, 2))
+    logos = "".join(f'<span class="logo-slot">Logo medio {i}</span>' for i in range(1, 7))
+    return f'''<section class="press" id="prensa"><div class="wrap"><div class="press__head"><h2 class="display display--xl">Han hablado de nosotros</h2>
+<div class="press__nav"><button type="button" data-press="-1" aria-label="Anterior">←</button><button type="button" data-press="1" aria-label="Siguiente">→</button></div></div>
+<div class="press__slides">{slides}</div></div>
+<div class="ticker" aria-hidden="true"><div class="ticker__in">{logos}{logos}</div></div></section>'''
+
+
+def home_team():
+    H, A = C.HOME, C.ABOUT
+    return f'''<section class="section team" id="sobre-maar"><div class="wrap">
+<div class="team__head">{label(H["about_label"])}<h2 class="display">{e(H["about_line"])}</h2></div>
+<div class="team__grid"><div class="team__photo" data-scalein>{pic(("mar-fabregas-maar-studio", "Mar Fàbregas, periodista y fundadora de Maar Studio Creativo"), sizes="(min-width: 900px) 55vw, 100vw")}</div>
+<div class="team__card"><div class="team__name"><strong>Mar Fàbregas</strong><span>Periodista y fundadora</span></div>
+<h3 class="sub">{e(A["title"])}</h3>{A["html"]}<a class="arrow" href="{SITE["linkedin"]}" rel="noopener">Mar Fàbregas en LinkedIn</a></div></div></div></section>'''
+
+
+def home_faq():
+    H = C.HOME
+    items = "".join(f'<details class="acc"><summary><span class="acc__n">{i:02d}</span><span class="acc__t">{e(q)}</span><i aria-hidden="true"></i></summary><p>{e(a)}</p></details>'
+                    for i, (q, a) in enumerate(H["faqs"], 1))
+    return f'''<section class="section" id="preguntas"><div class="wrap steps2__in"><div>{label("Preguntas frecuentes")}<h2 class="display">Preguntas frecuentes</h2></div>
+<div class="accs">{items}</div></div></section>'''
 
 
 def build_home():
     H = C.HOME
-    why = "".join(f"<li><strong>{e(t)}</strong> <span>{e(d)}</span></li>" for t, d in H["why"])
-    A = C.ABOUT
     body = f'''
-<section class="hero"><div class="hero__media">{hero_media()}</div>
-<div class="wrap hero__content"><span class="eyebrow">{e(H["eyebrow"])}</span><h1>{H["h1_html"]}</h1>
-<div class="btns"><a class="btn btn--light" href="/contacto/">Hablemos</a></div></div>
-<aside class="hero__card"><div class="hero__card-media">{img("mar-fabregas-maar-studio-revista", "Mar Fàbregas, fundadora de Maar Studio Creativo")}</div>
-<p><span>Bienvenida a Maar</span>{e(H["welcome"])}</p></aside></section>
-
-<section class="section intro"><div class="wrap narrow">{label("Bienvenida")}<p class="statement">{H["answer"]}</p></div></section>
-
-<section class="section" id="proyectos"><div class="wrap"><div class="head head--row"><div>{label("Proyectos")}<h2>{e(H["cases_title"])}</h2></div>
-<a class="link" href="/proyectos/">Ver todos los proyectos</a></div>{project_cards(H["cases"])}</div></section>
-
-<section class="section section--cream" id="por-que"><div class="wrap">{label("Por qué Maar Studio Creativo")}<h2 class="big">{e(H["why_title"])}</h2>
-{counters()}<ul class="why why--grid">{why}</ul></div></section>
-
-{social_strip()}
-
-<section class="section section--cream" id="servicios"><div class="wrap"><div class="head">{label("Servicios")}<h2>{e(H["services_title"])}</h2>
-<p class="lead">{e(H["services_lead"])}</p></div>{service_blocks(H["services"])}</div></section>
-
+<div class="curtain">
+<section class="hero3 dark"><div class="hero3__media" data-heroimg>{hero_media()}</div>
+<div class="hero3__mark" aria-hidden="true"><span class="hero3__l">Maar</span><span class="hero3__r">Studio</span></div>
+<div class="wrap hero3__bottom"><h1>{H["h1_html"]}</h1><div class="hero3__cta"><a class="pill pill--light" href="/contacto/">Hablemos</a><span class="hero3__cue">Desliza</span></div></div></section>
+<section class="welcome"><div class="wrap welcome__in">
+<div class="welcome__title"><span>Bienvenida a</span><strong>Maar</strong></div>
+<p class="welcome__text" data-words>{H["answer"]}</p></div></section>
+</div>
+{home_projects()}
+{home_why()}
+{home_social()}
+{home_services()}
 {home_steps()}
-
-<section class="section section--cream" id="sobre-maar"><div class="wrap split"><div>{img("mar-fabregas-maar-studio", "Mar Fàbregas, periodista y fundadora de Maar Studio Creativo, en su estudio de Mallorca")}</div>
-<div>{label(H["about_label"])}<h2>{e(H["about_line"])}</h2><h3 class="sub">{e(A["title"])}</h3>{A["html"]}
-<p style="margin-top:1.5rem"><a class="link" href="{SITE["linkedin"]}" rel="noopener">Mar Fàbregas en LinkedIn</a></p></div></div></section>
-
-{press_block()}
-
-<section class="section" id="sectores"><div class="wrap"><div class="head">{label("Para quién trabajamos")}<h2>{e(H["sectors_title"])}</h2></div>{sector_tiles(H["sectors"])}</div></section>
-
-{faq_html(H["faqs"])}
-{marquee(["Maar Studio Creativo", "Restaurantes", "Hoteles", "Agroturismos", "Mallorca"])}
+{home_panels()}
+{home_press()}
+{home_team()}
+{home_faq()}
 {cta_html()}'''
     schemas = [org_schema(), person_schema(),
                {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE["url"] + "/#web", "name": SITE["name"],
                 "url": SITE["url"] + "/", "inLanguage": "es", "publisher": {"@id": ORG_ID}},
                faq_schema(H["faqs"])]
-    write("/", layout("/", H["title"], H["description"], body, schemas))
+    write("/", layout("/", H["title"], H["description"], body, schemas, body_class="home"))
 
 
 def build_landing(p):

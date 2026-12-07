@@ -15,9 +15,10 @@ SITE = {
 }
 
 NAV_SERVICES = [
-    ("/redes-sociales-contenido-influencers/", "Redes sociales, contenido e influencers"),
-    ("/publicidad-online/", "Publicidad online: Meta Ads y Google Ads"),
-    ("/seo-local/", "SEO local"),
+    ("/redes-sociales-contenido-influencers/#redes", "Gestión de redes sociales"),
+    ("/redes-sociales-contenido-influencers/#contenido", "Creación de contenido"),
+    ("/publicidad-online/", "Meta Ads y Google Ads"),
+    ("/seo-local/", "SEO"),
 ]
 
 FOOTER_ABOUT = ("Agencia de marketing boutique en Mallorca para restaurantes y hoteles con personalidad. "
@@ -173,10 +174,10 @@ HOME = {
         {"title": "Creación de contenido", "href": "/redes-sociales-contenido-influencers/#contenido", "price": f"Desde {P_SESION} €",
          "text": "Fotógrafos y videógrafos para cada proyecto: platos, habitaciones, equipo y ambiente, listos para redes, web y anuncios.",
          "items": ["Dirección creativa", "Fotografía y vídeo en tu negocio", "Reels y formato vertical", "Influencers y prensa"], "image": ("izakaya-palma-sashimi", "Sashimi con flores comestibles en Izakaya Palma, creación de contenido")},
-        {"title": "Publicidad online", "href": "/publicidad-online/", "price": f"Desde {P_ADS} €/mes",
+        {"title": "Meta Ads y Google Ads", "href": "/publicidad-online/", "price": f"Desde {P_ADS} €/mes",
          "text": "Campañas en Meta Ads (Instagram y Facebook) y Google Ads orientadas a reservas, llamadas y visitas.",
          "items": ["Meta Ads: Instagram y Facebook", "Google Ads", "Anuncios con contenido propio", "Medición de reservas"], "image": ("nou-hamburgueseria-hamburguesa", "Hamburguesa de Nou, contenido para campañas de Meta Ads")},
-        {"title": "SEO local", "href": "/seo-local/", "price": f"Desde {P_SEO_MES} €/mes",
+        {"title": "SEO", "href": "/seo-local/", "price": f"Desde {P_SEO_MES} €/mes",
          "text": "Ficha de Google, reseñas, web y contenido para aparecer en Google Maps y en las respuestas de la inteligencia artificial.",
          "items": ["Ficha de Google al día", "Estrategia de reseñas", "Web y datos estructurados", "Visibilidad en la IA"], "image": ("mallorca-restaurant-week-palma-catedral", "Terraza con vistas a la Catedral de Palma, SEO local en Mallorca")},
     ],
@@ -196,6 +197,22 @@ HOME = {
         ("Estrategia", "Definimos mensajes, canales, calendario y presupuesto, con objetivos medibles."),
         ("Producción", "Sesiones con nuestros fotógrafos y videógrafos, textos, campañas y acciones con creadores o prensa."),
         ("Medir y ajustar", "Informes claros cada mes y ajustes según lo que funciona."),
+    ],
+    "why_text": "No trabajamos con plantillas. Escuchamos, buscamos la historia de cada negocio y la contamos con una estrategia hecha a medida: contenido, redes, publicidad y SEO al servicio de reservas reales.",
+    "social_tabs": [
+        ("Estrategia y comunidad", "Calendario por temporada, publicaciones, stories y respuesta a tu comunidad, con la voz de tu marca.", "izakaya-palma-sashimi", "Perfil de Instagram de un restaurante gestionado por Maar Studio Creativo"),
+        ("Fotografía", "Sesiones en tu restaurante u hotel: platos, espacios, equipo y clientes, con una mirada editorial.", "captain-hook-coctel", "Fotografía de contenido para redes sociales en Mallorca"),
+        ("Vídeo y reels", "Reels y formato vertical que transmiten el ritmo y la experiencia de tu negocio antes de la reserva.", "burc-mallorca-sesion-contenido", "Grabación de reels para un restaurante de Mallorca"),
+    ],
+    "services_heading": ("Una sola estrategia.", "Cada detalle cuidado."),
+    "hero_bg_why": ("mallorca-restaurant-week-palma-catedral", "Terraza con vistas a la Catedral de Palma"),
+    "hero_bg_services": ("izakaya-palma-cena", "Clienta cenando en un restaurante de Palma"),
+    "steps_image": ("maar-studio-oficina", "Estudio de Maar Studio Creativo en Mallorca"),
+    "panels": [
+        ("Restaurantes", "Restauración", "Restaurantes de autor y con concepto que quieren llenar mesas en temporada y fuera de ella.", "/restaurantes/", "mallorca-restaurant-week-restaurante", "Interior de un restaurante de Mallorca"),
+        ("Hoteles", "Hoteles boutique", "Hoteles que quieren más reservas directas y una imagen a la altura de la experiencia que ofrecen.", "/hoteles-y-agroturismos/", None, "Hotel boutique en Mallorca"),
+        ("Agroturismos", "Interior de la isla", "Fincas y agroturismos que cuentan la calma, el paisaje y la cocina de Mallorca.", "/hoteles-y-agroturismos/", None, "Agroturismo en Mallorca"),
+        ("Eventos", "Gastronomía y deporte", "Eventos como Mallorca Restaurant Week o The Battle of Stars, contados antes, durante y después.", "/proyectos/", "the-battle-of-stars-golf-green", "Torneo The Battle of Stars en Mallorca"),
     ],
     "welcome": "Un estudio creativo donde la estrategia se encuentra con la hospitalidad de Mallorca.",
     "counters": [(8, "proyectos en Mallorca"), (4, "servicios, una sola estrategia"), (3, "idiomas: castellano, catalán e inglés")],
