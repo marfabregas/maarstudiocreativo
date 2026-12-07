@@ -3,6 +3,10 @@ User-agent: *
 Allow: /
 Disallow: /contacto/gracias/
 Disallow: /contacto/error/
+Disallow: /ca/contacte/gracies/
+Disallow: /ca/contacte/error/
+Disallow: /en/contact/thank-you/
+Disallow: /en/contact/error/
 
 # Buscadores con inteligencia artificial: acceso permitido para que puedan citar la web
 User-agent: GPTBot

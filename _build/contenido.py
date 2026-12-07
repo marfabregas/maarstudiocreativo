@@ -215,7 +215,7 @@ HOME = {
     "clients": ["Mallorca Restaurant Week", "Izakaya", "Capitan Hook", "Kno-ma", "Burc", "The Battle of Stars"],
     "panels": [
         ("Restaurantes", "Restauración", "Restaurantes de autor y con concepto que quieren llenar mesas en temporada y fuera de ella.", "/restaurantes/", "", "Restaurante de Mallorca"),
-        ("Hoteles", "Hoteles boutique", "Hoteles que quieren más reservas directas y una imagen que transmita la esencia de Mallorca y la experiencia que ofrecen.", "/hoteles-y-agroturismos/", "", "Hotel boutique en Mallorca"),
+        ("Hoteles", "Hoteles con identidad", "Hoteles que quieren más reservas directas y una imagen que transmita la esencia de Mallorca y la experiencia que ofrecen.", "/hoteles-y-agroturismos/", "", "Hotel en Mallorca"),
         ("Agroturismos", "La esencia de Mallorca", "Agroturismos que quieren contar la cultura de la isla, su paisaje y su cocina, de la mano de quien es de aquí.", "/hoteles-y-agroturismos/", "", "Agroturismo en Mallorca"),
         ("Eventos", "Todo tipo de eventos", "Gastronómicos, deportivos, corporativos o privados, como Mallorca Restaurant Week o The Battle of Stars, contados antes, durante y después.", "/proyectos/", "the-battle-of-stars-golf-green", "Torneo The Battle of Stars en Mallorca"),
     ],
@@ -328,7 +328,7 @@ LANDINGS = [
              {"title": "Publicidad online", "href": "/publicidad-online/", "price": f"Desde {P_ADS} €/mes",
               "text": "Campañas en Google Ads y Meta Ads para captar reservas directas en los mercados y meses que más lo necesitas."},
              {"title": "SEO local", "href": "/seo-local/", "price": f"Desde {P_SEO_MES} €/mes",
-              "text": "Ficha de Google, reseñas y contenido para aparecer cuando buscan dónde alojarse en tu zona de Mallorca."},
+              "text": "Posicionamiento en Google y Google Maps: web optimizada, ficha, reseñas y contenido para aparecer cuando buscan dónde alojarse en tu zona de Mallorca."},
          ]},
         {"title": "Newsletters para huéspedes", "id": "newsletters", "slot": "Foto de hotel: habitación o desayuno",
          "html": "<p>Tus antiguos huéspedes son tu mejor público. Preparamos newsletters cuidadas, en su idioma, con novedades de temporada, experiencias y motivos para volver a reservar directamente contigo, sin pasar por una OTA. Y te ayudamos a que nuevos huéspedes se suscriban para seguir en contacto con tu hotel.</p>"},
