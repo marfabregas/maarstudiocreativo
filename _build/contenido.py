@@ -222,7 +222,7 @@ HOME = {
     "welcome": "Un estudio creativo donde la estrategia se encuentra con la hospitalidad de Mallorca.",
     "promises": [
         ("Hoteles", "Hacemos que te vean antes de que lleguen.", "/hoteles-y-agroturismos/"),
-        ("Restaurantes", "Hacemos que te elijan antes del primer bocado.", "/restaurantes/"),
+        ("Restaurantes", "Hacemos que te elijan todo el año: el turista que llega y el vecino que vuelve.", "/restaurantes/"),
     ],
     "social_title": "Descubre nuestras redes",
     "social_lead": "Así contamos los restaurantes y hoteles con los que trabajamos, día a día.",
