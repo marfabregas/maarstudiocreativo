@@ -740,7 +740,7 @@ def nice_date(d):
     y, m, dd = (int(x) for x in d.split("-"))
     if LANG == "en":
         return f"{dd} {MONTHS['en'][m - 1]} {y}"
-    return f"{dd} {MONTHS[LANG][m - 1]} {y}" if LANG == "ca" else f"{dd} de {MONTHS['es'][m - 1]} de {y}"
+    return f"{dd} {MONTHS[LANG][m - 1]} de {y}" if LANG == "ca" else f"{dd} de {MONTHS['es'][m - 1]} de {y}"
 
 
 def build_blog():
