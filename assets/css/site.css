@@ -708,3 +708,9 @@ body.menu-open{overflow:hidden}
 @media(max-width:600px){.ck{left:.6rem;right:.6rem;bottom:.6rem;max-width:none}}
 
 .phone__screen img[src*='instagram-maar-studio']{object-position:top}
+
+/* v3.5 sectores: fondo claro para que el primer panel se vea al crecer */
+.hs.dark{background:var(--offwhite);color:var(--charcoal)}
+.hs.dark .display,.hs.dark h2{color:var(--red)}
+.hs .hs__head .svc__label{color:var(--cocoa)}
+@media(max-width:699px){.hs:not(.is-js) .panel{min-height:62vh}}

@@ -23,7 +23,7 @@ var words=[];d.querySelectorAll('[data-words]').forEach(function(el){
 /* Efectos ligados al scroll */
 var par=[].slice.call(d.querySelectorAll('[data-parallax]')),sc=[].slice.call(d.querySelectorAll('[data-scalein]'));
 var hs=d.querySelector('.hs'),track=hs&&hs.querySelector('.hs__track'),head=hs&&hs.querySelector('.hs__head'),n=track?track.children.length:0;
-if(hs&&!RM){hs.classList.add('is-js');hs.style.setProperty('--n',n)}
+if(hs&&!RM&&innerWidth>=700){hs.classList.add('is-js');hs.style.setProperty('--n',n)}
 var fab=d.querySelector('.fab'),home=d.body.classList.contains('home');
 function clamp(v){return v<0?0:v>1?1:v}
 function frame(){
@@ -33,7 +33,7 @@ function frame(){
     words.forEach(function(o){var r=o.el.getBoundingClientRect(),p=clamp((vh*.85-r.top)/(r.height+vh*.25)),k=Math.round(p*o.w.length);for(var i=0;i<o.w.length;i++)o.w[i].classList.toggle('on',i<k)});
     par.forEach(function(el){var r=el.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;var p=(r.top+r.height/2-vh/2)/vh;el.style.transform='translate3d(0,'+(p*parseFloat(el.dataset.parallax)*-100)+'%,0)'});
     sc.forEach(function(el){var r=el.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;var p=clamp((vh-r.top)/(vh*.9));var im=el.firstElementChild;if(im)im.style.transform='scale('+(1.14-.14*p)+')'});
-    if(hs&&track){var r=hs.getBoundingClientRect(),total=hs.offsetHeight-vh,p=clamp(-r.top/total),a=.22;
+    if(hs&&track&&hs.classList.contains('is-js')){var r=hs.getBoundingClientRect(),total=hs.offsetHeight-vh,p=clamp(-r.top/total),a=.22;
       var g=clamp(p/a),s=.34+.66*(1-Math.pow(1-g,3));var x=p<a?0:(p-a)/(1-a)*(n-1)*innerWidth;
       track.style.transform='translate3d('+(-x)+'px,0,0) scale('+s+')';track.style.clipPath=p<a?'inset(0 '+((n-1)/n*100)+'% 0 0)':'none';track.style.transformOrigin=(innerWidth/2+x)/ (n*innerWidth)*100+'% 50%';
       if(head)head.style.opacity=String(1-clamp(g*1.6));hs.style.setProperty('--g',Math.pow(g,4).toFixed(3));}
@@ -45,7 +45,7 @@ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);fra
 
 /* Pestañas de redes con avance automático */
 d.querySelectorAll('[data-tabs]').forEach(function(ul){var tabs=[].slice.call(ul.querySelectorAll('.tab')),scr=d.querySelectorAll('.phone__screen'),i=0,timer;
-  function go(k){i=k;tabs.forEach(function(t,j){t.classList.toggle('is-on',j===k);t.querySelector('button').setAttribute('aria-expanded',j===k)});scr.forEach(function(s,j){s.classList.toggle('is-on',j===k)})}
+  function go(k){i=k;tabs.forEach(function(t,j){t.classList.toggle('is-on',j===k);t.querySelector('button').setAttribute('aria-expanded',j===k)});scr.forEach(function(s,j){s.classList.toggle('is-on',j===k);var v=s.querySelector('video');if(v){if(j===k){v.play().catch(function(){})}else{v.pause()}}})}
   function auto(){clearInterval(timer);if(!RM)timer=setInterval(function(){go((i+1)%tabs.length)},5000)}
   tabs.forEach(function(t,j){t.querySelector('button').addEventListener('click',function(){go(j);auto()})});
   ul.addEventListener('mouseenter',function(){clearInterval(timer)});ul.addEventListener('mouseleave',auto);auto();});

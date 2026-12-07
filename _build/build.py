@@ -441,7 +441,7 @@ def write(path, content):
 def hero_media():
     if HUECOS:
         return slot("Foto de portada", "Vertical (4:5 o 2:3), mín. 1600 px de alto · una persona o un plato con fuerza", ratio="auto")
-    return img(C.HOME["poster"], C.HOME["poster_alt"], sizes="100vw", eager=True)
+    return img(C.HOME["poster"], C.HOME["poster_alt"], sizes="(min-width: 900px) 40vw, 70vw", eager=True)
 
 
 def pic(pair, sizes="100vw", label=None, ratio="4/5"):
@@ -463,7 +463,7 @@ def home_projects():
         wide = False
         if c["photos"]:
             n, a = c["photos"][0]
-            media = img(n, a, sizes="(min-width: 900px) 60vw, 100vw")
+            media = img(n, a, sizes="(min-width: 900px) 30vw, 90vw")
         else:
             media = slot(f"Portada de {c['name']}", "Pendiente de recibir", ratio="4/5")
         cards.append(f'<a class="pcard{" pcard--wide" if wide else ""}" href="/proyectos/{k}/"><div class="pcard__media" data-scalein>{media}</div>'
@@ -496,7 +496,7 @@ def home_social():
                     f'<div class="tab__body"><p>{e(d)}</p></div></li>')
         if n.startswith("video:"):
             v = n[6:]
-            media = (f'<video src="/assets/video/{v}.mp4" poster="/assets/img/{v}-poster.webp" muted loop playsinline autoplay preload="metadata" '
+            media = (f'<video src="/assets/video/{v}.mp4" poster="/assets/img/{v}-poster.webp" muted loop playsinline preload="none" '
                      f'aria-label="{html.escape(a)}"></video>')
         else:
             media = img(n, a, sizes="320px")
