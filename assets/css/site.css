@@ -656,9 +656,9 @@ body.menu-open{overflow:hidden}
 .panel__media::after{content:"";position:absolute;inset:0;background:rgba(20,12,10,.3)}
 .panel__media .slot{padding:12% 1rem 0!important;align-items:center!important;text-align:center!important}
 .panel--type{background:var(--red)}
-.panel--type+.panel--type{background:var(--cream)}
-.panel--type+.panel--type h3,.panel--type+.panel--type .panel__txt{color:var(--red)}
-.panel--type+.panel--type .panel__txt span{color:var(--cocoa)}
+.panel--alt{background:var(--cream)}
+.panel--alt h3,.panel--alt .panel__txt{color:var(--red)}
+.panel--alt .panel__txt span{color:var(--cocoa)}
 @media(max-width:699px){.panel__media{height:auto;width:72vw}}
 .hs:not(.is-js) .panel{min-height:90vh}
 .clients{position:relative;z-index:1;background:var(--offwhite);padding:5rem 0 4rem}

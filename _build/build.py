@@ -145,7 +145,7 @@ def header(path):
     return f'''<a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="top{" top--over" if over else ""}"><div class="wrap top__in">
 {"" if over else f'<a class="top__logo" href="/" aria-label="Maar Studio Creativo, inicio"><img src="/assets/img/{logo}" width="480" height="199" alt="Maar Studio Creativo"></a>'}
-<div class="top__info">{since}<span>Basada en Mallorca</span><time data-clock>--:--:--</time></div>
+<div class="top__info">{since}<span>En Mallorca</span><time data-clock>--:--:--</time></div>
 <nav class="top__nav" aria-label="Principal"><ul>
 <li>{a("/", "Inicio")}</li>
 <li>{a("/restaurantes/", "Restaurantes")}</li>
@@ -493,7 +493,8 @@ def home_panels():
             cls = "panel"
         else:
             media = ""
-            cls = "panel panel--type"
+            ntype = sum(1 for x in H["panels"][:i] if not x[4])
+            cls = "panel panel--type" + (" panel--alt" if ntype % 2 else "")
         panels.append(f'<a class="{cls}" href="{href}">{media}'
                       f'<div class="panel__txt"><h3>{e(t)}</h3><span>{e(kicker)}</span><p>{e(d)}</p></div></a>')
     return f'''<section class="hs dark" id="sectores" aria-label="Para quién trabajamos"><div class="hs__sticky">
