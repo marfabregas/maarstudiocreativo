@@ -27,6 +27,10 @@ TODAY = date.today().isoformat()
 _dims = {}
 
 
+import hashlib as _hl
+ASSET_V = {k: _hl.md5(open(os.path.join(ROOT, p), "rb").read()).hexdigest()[:8] for k, p in (("css", "assets/css/site.css"), ("js", "assets/js/site.js"))}
+
+
 def dims(name, w):
     key = (name, w)
     if key not in _dims:
@@ -253,7 +257,7 @@ def layout(path, title, description, body, schemas, noindex=False, og_image="mar
 <meta name="theme-color" content="#13273D">
 <link rel="preload" href="/assets/fonts/noto-serif-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/be-vietnam-pro-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/site.css?v={ASSET_V["css"]}">
 {"".join(ld(s) for s in schemas)}
 </head>
 <body id="top"{f' class="{body_class}"' if body_class else ""}>
@@ -262,7 +266,7 @@ def layout(path, title, description, body, schemas, noindex=False, og_image="mar
 {body}
 </main>
 {footer(path)}
-<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/site.js?v={ASSET_V["js"]}" defer></script>
 </body>
 </html>
 '''
