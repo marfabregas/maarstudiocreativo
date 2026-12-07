@@ -415,7 +415,7 @@ def relativize(html_text, path):
     html_text = re.sub(r'(href|src|poster|action)="(/[^"]*)"', lambda m: f'{m.group(1)}="{fix(m.group(2))}"', html_text)
     html_text = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + re.sub(r'(?<![\w.])/(assets/\S+)', lambda n: pre + n.group(1), m.group(1)) + '"', html_text)
     banner = ('<div onclick="this.remove()" title="Tocar para ocultar" style="cursor:pointer;position:fixed;left:50%;transform:translateX(-50%);bottom:.75rem;z-index:3000;text-align:center;font-size:.68rem!important;background:#FAF8F5;color:#4B0100;border:1px solid #4B0100;font-size:.75rem;padding:.45rem .8rem;max-width:20rem;line-height:1.4">'
-              'Vista previa · los recuadros rayados son huecos para fotos (toca para ocultar este aviso)</div>')
+              'Vista previa (toca para ocultar este aviso)</div>')
     html_text = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + banner, html_text, count=1)
     html_text = html_text.replace('<form class="form"', '<form class="form" onsubmit="event.preventDefault();this.querySelector(\'button\').textContent=\'En la vista previa el formulario no se envía\'"')
     return html_text
@@ -666,8 +666,6 @@ def build_projects():
         gal = "".join(f"<figure>{img(n, a, sizes='(min-width: 900px) 50vw, 100vw')}</figure>" for n, a in c["photos"])
         if PREVIEW and not c["photos"]:
             gal = "".join(slot(f"Foto {j} de {c['name']}", "Pendiente de recibir", ratio="4/5") for j in range(1, 5))
-        if PREVIEW:
-            gal += slot(f"Reel de {c['name']}", "Vídeo vertical 9:16, se reproduce al pulsar", "video", "9/16")
         others = [order[(i + j) % len(order)] for j in (1, 2, 3)]
         services = f'<p class="project-meta"><span>{T["what_we_did"]}</span>{e(c["services"][:1].upper() + c["services"][1:])}.</p>' if c["services"] else ""
         body = f'''<section class="page-hero"><div class="wrap">{crumbs_html(cr)}<span class="eyebrow">{e(c["tag"])}</span><h1>{e(c["name"])}</h1><p class="lead">{e(c["tagline"])}</p></div></section>
