@@ -584,7 +584,7 @@ def build_landing(p):
     if p.get("related"):
         related = f'<section class="section"><div class="wrap"><h2>{e(p.get("related_title", "También te puede interesar"))}</h2>{cards(p["related"], "grid--3")}</div></section>'
     if PREVIEW and p.get("video_slot"):
-        hero_m = slot(p["video_slot"], "Vídeo vertical 4:5 o 9:16, sin sonido, en bucle", "video", "4/5")
+        hero_m = slot(p["video_slot"], "Foto vertical 4:5", ratio="4/5")
     else:
         hn = p.get("hero", p.get("og", "mar-fabregas-maar-studio"))
         hero_m = img(hn, p.get("hero_alt", p["h1"]), sizes="(min-width: 900px) 45vw, 100vw", eager=True)
