@@ -23,7 +23,7 @@ var words=[];d.querySelectorAll('[data-words]').forEach(function(el){
 /* Efectos ligados al scroll */
 var par=[].slice.call(d.querySelectorAll('[data-parallax]')),sc=[].slice.call(d.querySelectorAll('[data-scalein]'));
 var hs=d.querySelector('.hs'),track=hs&&hs.querySelector('.hs__track'),head=hs&&hs.querySelector('.hs__head'),n=track?track.children.length:0;
-if(hs&&!RM&&innerWidth>=700){hs.classList.add('is-js');hs.style.setProperty('--n',n)}
+
 var fab=d.querySelector('.fab'),home=d.body.classList.contains('home');
 function clamp(v){return v<0?0:v>1?1:v}
 function frame(){
@@ -76,3 +76,13 @@ b.addEventListener('click',function(e){var t=e.target.closest('[data-ck]');if(!t
  else save(b.querySelector('[name="analytics"]').checked,b.querySelector('[name="marketing"]').checked)});
 document.querySelectorAll('[data-ck-open]').forEach(function(x){x.addEventListener('click',function(){open();opts.hidden=false;cfg.textContent=cfg.getAttribute('data-save')})});
 var c=read();if(c)load(c);else b.hidden=false})();
+
+/* Carrusel de sectores: flechas y deslizamiento lateral */
+(function(){var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('.car').forEach(function(c){var t=c.querySelector('.car__track'),pv=c.querySelector('.car__btn--prev'),nx=c.querySelector('.car__btn--next'),ci=c.querySelector('.car__i'),n=t.children.length;
+  function idx(){return Math.round(t.scrollLeft/t.clientWidth)}
+  function upd(){var k=idx();if(ci)ci.textContent=k+1;c.classList.toggle('is-light',!!t.children[k]&&t.children[k].classList.contains('panel--alt'));pv.disabled=k<=0;nx.disabled=k>=n-1}
+  function go(k){t.scrollTo({left:Math.max(0,Math.min(n-1,k))*t.clientWidth,behavior:RM?'auto':'smooth'})}
+  pv.addEventListener('click',function(){go(idx()-1)});nx.addEventListener('click',function(){go(idx()+1)});
+  t.addEventListener('keydown',function(ev){if(ev.key==='ArrowRight'){ev.preventDefault();go(idx()+1)}if(ev.key==='ArrowLeft'){ev.preventDefault();go(idx()-1)}});
+  var tm;t.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(upd,60)},{passive:true});upd();
+});})();

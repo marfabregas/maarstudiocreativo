@@ -714,3 +714,19 @@ body.menu-open{overflow:hidden}
 .hs.dark .display,.hs.dark h2{color:var(--red)}
 .hs .hs__head .svc__label{color:var(--cocoa)}
 @media(max-width:699px){.hs:not(.is-js) .panel{min-height:62vh}}
+
+/* v3.6 sectores en carrusel lateral con flechas */
+.hs .hs__head{padding:5rem 1.25rem 2.5rem}
+.car{position:relative}
+.car__track{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:0}
+.car__track::-webkit-scrollbar{display:none}
+.car__track .panel{flex:0 0 100%;scroll-snap-align:start;min-height:0!important;height:min(78vh,760px)}
+.car__btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;background:none;border:0;padding:1rem .6rem;color:#faf6f0;cursor:pointer;opacity:.75;transition:opacity .3s,transform .3s}
+.car__btn:hover{opacity:1}
+.car__btn--prev{left:clamp(.5rem,3vw,2.5rem)}.car__btn--next{right:clamp(.5rem,3vw,2.5rem)}
+.car__btn--prev:hover{transform:translate(-4px,-50%)}.car__btn--next:hover{transform:translate(4px,-50%)}
+.car__btn:disabled{opacity:0;pointer-events:none}
+.car__count{position:absolute;left:0;right:0;bottom:1.4rem;text-align:center;font-size:.75rem;letter-spacing:.08em;color:#e4d6c5;z-index:3;pointer-events:none}
+.car.is-light .car__btn,.car.is-light .car__count{color:var(--red)}
+@media(max-width:699px){.car__track .panel{height:72vh}.car__btn svg{width:32px}}
+@media(max-width:699px){.car__btn{top:auto;bottom:.4rem;transform:none!important}.car__btn--prev{left:22%}.car__btn--next{right:22%}}

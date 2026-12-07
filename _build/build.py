@@ -548,7 +548,9 @@ def home_panels():
                       f'<div class="panel__txt"><h3>{e(t)}</h3><span>{e(kicker)}</span><p>{e(d)}</p></div></a>')
     return f'''<section class="hs dark" id="sectores" aria-label="{T["for_whom"]}"><div class="hs__sticky">
 <div class="hs__head"><span class="svc__label">{T["for_whom"]}</span><h2 class="display">{T["specialists"]}</h2></div>
-<div class="hs__track">{"".join(panels)}</div></div></section>'''
+<div class="car"><div class="hs__track car__track" tabindex="0">{"".join(panels)}</div>
+<button type="button" class="car__btn car__btn--prev" aria-label="{T["prev"]}"><svg viewBox="0 0 44 12" width="44" height="12" aria-hidden="true"><path d="M43 6H1M6 1 1 6l5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button><button type="button" class="car__btn car__btn--next" aria-label="{T["next"]}"><svg viewBox="0 0 44 12" width="44" height="12" aria-hidden="true"><path d="M1 6h42M38 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
+<div class="car__count" aria-hidden="true"><span class="car__i">1</span> / {len(panels)}</div></div></div></section>'''
 
 
 def home_clients():
