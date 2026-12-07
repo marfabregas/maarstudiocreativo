@@ -220,7 +220,10 @@ HOME = {
         ("Eventos", "Gastronomía y deporte", "Eventos como Mallorca Restaurant Week o The Battle of Stars, contados antes, durante y después.", "/proyectos/", "the-battle-of-stars-golf-green", "Torneo The Battle of Stars en Mallorca"),
     ],
     "welcome": "Un estudio creativo donde la estrategia se encuentra con la hospitalidad de Mallorca.",
-    "counters": [(8, "proyectos en Mallorca"), (4, "servicios, una sola estrategia"), (3, "idiomas: castellano, catalán e inglés")],
+    "promises": [
+        ("Hoteles", "Hacemos que te vean antes de que lleguen.", "/hoteles-y-agroturismos/"),
+        ("Restaurantes", "Hacemos que te elijan antes del primer bocado.", "/restaurantes/"),
+    ],
     "social_title": "Descubre nuestras redes",
     "social_lead": "Así contamos los restaurantes y hoteles con los que trabajamos, día a día.",
     "cases_title": "Proyectos recientes",

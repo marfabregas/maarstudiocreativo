@@ -435,11 +435,11 @@ def home_projects():
 def home_why():
     H = C.HOME
     why = "".join(f"<li><strong>{e(t)}</strong><span>{e(d)}</span></li>" for t, d in H["why"])
-    cnt = "".join(f'<div class="counter"><span class="counter__n" data-count="{n}">{n}</span><span class="counter__l">{e(l)}</span></div>' for n, l in H["counters"])
+    cnt = "".join(f'<li class="promise"><a href="{h}"><span class="promise__k">({e(k)})</span><span class="promise__t">{e(t)}</span><span class="promise__a" aria-hidden="true">→</span></a></li>' for k, t, h in H["promises"])
     return f'''<section class="why2 dark" id="por-que">
 <div class="wrap why2__in"><h2 class="display display--xl">¿Por qué Maar Studio Creativo?</h2>
 <p class="why2__text">{e(H["why_text"])}</p>
-<div class="counters">{cnt}</div>
+<ul class="promises">{cnt}</ul>
 <ul class="why2__list">{why}</ul></div></section>'''
 
 

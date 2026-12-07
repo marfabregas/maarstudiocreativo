@@ -671,3 +671,13 @@ body.menu-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.js .hero3__l,.js .hero3__r,.js .hero3__c,.js .hero3__frame{animation:none}}
 @media(max-width:699px){.hero3__frame{top:42%;width:62vw}.hero3__l{top:13%}.hero3__r{top:43%}.hero3__c{bottom:27%}.hero3 h1{font-size:1.05rem}}
 @media(max-width:999px){.top--over .top__info{display:flex;font-size:.66rem;gap:.75rem;letter-spacing:.02em}}
+/* v3.2 frases en lugar de cifras */
+.promises{list-style:none;margin:0 0 1rem;padding:0;border-top:1px solid rgba(250,246,240,.25)}
+.promise{border-bottom:1px solid rgba(250,246,240,.25)}
+.promise a{display:grid;grid-template-columns:1fr auto;gap:.6rem 2rem;align-items:end;padding:2.4rem 0;color:#faf6f0;text-decoration:none}
+.promise__k{grid-column:1/-1;font-size:.85rem;color:#e4d6c5;letter-spacing:.02em}
+.promise__t{font-family:var(--serif);font-weight:200;font-size:clamp(2rem,5.4vw,4.6rem);line-height:1.04;letter-spacing:-.02em;max-width:21ch;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.promise__a{font-size:1.6rem;font-weight:200;opacity:.6;transition:transform .5s,opacity .5s}
+.promise a:hover .promise__t{transform:translateX(.6rem)}
+.promise a:hover .promise__a{transform:translateX(.4rem);opacity:1}
+@media(max-width:700px){.promise a{padding:1.8rem 0}.promise__a{display:none}}
