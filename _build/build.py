@@ -268,12 +268,20 @@ def service_rows(items):
 
 
 def service_blocks(items):
-    out = []
+    """Servicios con imagen fija (sticky) que cambia al hacer scroll en escritorio; en móvil, cada servicio lleva su foto."""
+    out, pics = [], []
     for i, it in enumerate(items, 1):
         lis = "".join(f"<li>{e(x)}</li>" for x in it.get("items", []))
-        out.append(f'<article class="sblock"><span class="sblock__n">{i:02d}</span><h3><a href="{it["href"]}">{e(it["title"])}</a></h3>'
+        im = it.get("image")
+        inline = f'<figure class="sblock__img">{img(im[0], im[1], sizes="100vw")}</figure>' if im else ""
+        if im:
+            pics.append(f'<figure class="sstage__pic{" is-on" if i == 1 else ""}" data-i="{i}">{img(im[0], im[1], sizes="40vw")}</figure>')
+        out.append(f'<article class="sblock{" is-on" if i == 1 else ""}" data-i="{i}">{inline}<span class="sblock__n">{i:02d}</span><h3><a href="{it["href"]}">{e(it["title"])}</a></h3>'
                    f'<p>{e(it["text"])}</p>{f"<ul>{lis}</ul>" if lis else ""}'
                    f'<a class="more" href="{it["href"]}">Ver servicio</a></article>')
+    if pics:
+        return (f'<div class="sscroll"><div class="sstage" aria-hidden="true">{"".join(pics)}</div>'
+                f'<div class="slist">{"".join(out)}</div></div>')
     return '<div class="sblocks">' + "".join(out) + "</div>"
 
 
@@ -366,14 +374,9 @@ def write(path, content):
 # ---------- páginas ----------
 
 def hero_media():
-    """Escritorio: foto. Móvil: vídeo vertical (se carga solo en móvil, vía site.js)."""
-    v = C.HOME["video"]["mobile"]
     out = img(C.HOME["poster"], C.HOME["poster_alt"], sizes="100vw", eager=True)
-    if os.path.exists(os.path.join(ROOT, v.lstrip("/"))):
-        out += (f'<video class="hero__video" muted loop playsinline preload="none" '
-                f'poster="/assets/img/portada-movil-poster.webp" data-src="{v}" aria-hidden="true"></video>')
     if PREVIEW:
-        out += '<div class="slot-tag slot-tag--desk">Hueco para la foto de portada de escritorio · horizontal, mín. 2400 px de ancho</div>'
+        out += '<div class="slot-tag">Foto de portada provisional · pendiente de la definitiva (horizontal para escritorio)</div>'
     return out
 
 

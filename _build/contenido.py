@@ -149,8 +149,8 @@ HOME = {
     "h1": "Agencia de marketing para restaurantes y hoteles en Mallorca",
     "h1_html": "Agencia de marketing para restaurantes y hoteles en Mallorca",
     "lead": "Para que seas la primera opción, tanto para el turista que planea su viaje como para quien busca dónde cenar esta noche.",
-    "poster": "portada-video",
-    "poster_alt": "Proyectos de Maar Studio Creativo en Mallorca: restaurantes, golf, moda y beach club",
+    "poster": "captain-hook-terraza-mar",
+    "poster_alt": "Terraza frente al mar de Captain Hook en Mallorca, proyecto de Maar Studio Creativo",
     # Coloca aquí los vídeos de portada cuando los tengas (MP4, sin sonido).
     "video": {"mobile": "/assets/video/portada-movil-1080.mp4"},
     "answer": ("<strong>Maar Studio Creativo</strong> es una agencia de marketing boutique en Mallorca especializada en "
@@ -169,16 +169,16 @@ HOME = {
     "services": [
         {"title": "Gestión de redes sociales", "href": "/redes-sociales-contenido-influencers/#redes", "price": f"Desde {P_REDES} €/mes",
          "text": "Estrategia, calendario, publicaciones y stories en Instagram y TikTok, con informe mensual.",
-         "items": ["Estrategia y calendario por temporada", "Publicaciones, reels y stories", "Comunidad y mensajes", "Informe mensual"]},
+         "items": ["Estrategia y calendario por temporada", "Publicaciones, reels y stories", "Comunidad y mensajes", "Informe mensual"], "image": ("captain-hook-coctel", "Clienta con un cóctel en Captain Hook, contenido para redes sociales")},
         {"title": "Creación de contenido", "href": "/redes-sociales-contenido-influencers/#contenido", "price": f"Desde {P_SESION} €",
          "text": "Fotógrafos y videógrafos para cada proyecto: platos, habitaciones, equipo y ambiente, listos para redes, web y anuncios.",
-         "items": ["Dirección creativa", "Fotografía y vídeo en tu negocio", "Reels y formato vertical", "Influencers y prensa"]},
+         "items": ["Dirección creativa", "Fotografía y vídeo en tu negocio", "Reels y formato vertical", "Influencers y prensa"], "image": ("izakaya-palma-sashimi", "Sashimi con flores comestibles en Izakaya Palma, creación de contenido")},
         {"title": "Publicidad online", "href": "/publicidad-online/", "price": f"Desde {P_ADS} €/mes",
          "text": "Campañas en Meta Ads (Instagram y Facebook) y Google Ads orientadas a reservas, llamadas y visitas.",
-         "items": ["Meta Ads: Instagram y Facebook", "Google Ads", "Anuncios con contenido propio", "Medición de reservas"]},
+         "items": ["Meta Ads: Instagram y Facebook", "Google Ads", "Anuncios con contenido propio", "Medición de reservas"], "image": ("nou-hamburgueseria-hamburguesa", "Hamburguesa de Nou, contenido para campañas de Meta Ads")},
         {"title": "SEO local", "href": "/seo-local/", "price": f"Desde {P_SEO_MES} €/mes",
          "text": "Ficha de Google, reseñas, web y contenido para aparecer en Google Maps y en las respuestas de la inteligencia artificial.",
-         "items": ["Ficha de Google al día", "Estrategia de reseñas", "Web y datos estructurados", "Visibilidad en la IA"]},
+         "items": ["Ficha de Google al día", "Estrategia de reseñas", "Web y datos estructurados", "Visibilidad en la IA"], "image": ("mallorca-restaurant-week-palma-catedral", "Terraza con vistas a la Catedral de Palma, SEO local en Mallorca")},
     ],
     "why_title": "Lo que nos hace diferentes",
     "why": [
