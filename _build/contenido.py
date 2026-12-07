@@ -13,7 +13,7 @@ SITE = {
     "linkedin": "https://www.linkedin.com/in/marf%C3%A0bregas/",
     # Cookies: cuando quieras medir visitas o campañas, pega aquí los identificadores.
     # Con alguno relleno, la web muestra el banner de consentimiento y solo carga la herramienta si la persona acepta.
-    "ga4_id": "",          # Google Analytics 4, por ejemplo "G-XXXXXXXXXX"
+    "ga4_id": "G-K8MMYQFXBG",          # Google Analytics 4, por ejemplo "G-XXXXXXXXXX"
     "meta_pixel_id": "",   # Meta Pixel, por ejemplo "123456789012345"
     "same_as": ["https://www.instagram.com/maarstudio__/", "https://www.linkedin.com/in/marf%C3%A0bregas/"],
 }

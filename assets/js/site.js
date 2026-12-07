@@ -86,3 +86,8 @@ var c=read();if(c)load(c);else b.hidden=false})();
   t.addEventListener('keydown',function(ev){if(ev.key==='ArrowRight'){ev.preventDefault();go(idx()+1)}if(ev.key==='ArrowLeft'){ev.preventDefault();go(idx()-1)}});
   var tm;t.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(upd,60)},{passive:true});upd();
 });})();
+/* Analytics: clics en WhatsApp (solo si la persona aceptó la analítica) */
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href*="wa.me"]');if(!a||!window.gtag)return;
+  var sec=a.closest('section,footer,header');
+  window.gtag('event','whatsapp_click',{page_path:location.pathname,page_language:document.documentElement.lang,link_location:a.classList.contains('wa-float')||a.classList.contains('fab')?'boton_flotante':(sec&&sec.id)||(sec&&sec.tagName.toLowerCase())||'otro',transport_type:'beacon'});
+},true);
