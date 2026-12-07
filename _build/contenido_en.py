@@ -164,7 +164,7 @@ HOME = {
         ("Restaurants", "Restaurants", "Chef-led and concept restaurants that want to fill tables in high and low season.", "/restaurantes/", "", "Restaurant in Mallorca"),
         ("Hotels", "Hotels with character", "Hotels that want more direct bookings and an image that conveys the essence of Mallorca and the experience they offer.", "/hoteles-y-agroturismos/", "", "Hotel in Mallorca"),
         ("Agroturismos", "The essence of Mallorca", "Rural estates that want to share the island's culture, landscape and cuisine, told by someone from here.", "/hoteles-y-agroturismos/", "", "Agroturismo in Mallorca"),
-        ("Events", "All kinds of events", "Food, sports, corporate or private events, such as The Battle of Stars, told before, during and after.", "/proyectos/", "the-battle-of-stars-campo-son-servera", "The Battle of Stars tournament in Mallorca"),
+        ("Events", "All kinds of events", "Food, sports, corporate or private events, such as The Battle of Stars, told before, during and after.", "/proyectos/", "", "The Battle of Stars tournament in Mallorca"),
     ],
     "promises": [
         ("Hotels", "We make sure guests see you before they arrive.", "/hoteles-y-agroturismos/"),
