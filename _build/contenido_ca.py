@@ -451,3 +451,40 @@ BLOG = {
                    ("Publicitat", "Meta Ads i Google Ads")],
     "posts": [{'path': '/blog/hoteles-mallorca-temporada-baja/', 'file': 'hoteles-mallorca-temporada-baja', 'date': '2026-12-07', 'category': 'Hotels i agroturismes', 'title': 'Hotels a Mallorca en temporada baixa: com omplir habitacions | Maar Studio', 'description': "Guia d'una agència de màrqueting especialitzada en hotels a Mallorca: com omplir el teu hotel o agroturisme en temporada baixa i aconseguir més reserves directes.", 'h1': 'Com omplir el teu hotel o agroturisme a Mallorca en temporada baixa (i aconseguir més reserves directes)', 'cover': 'calo-des-moro-mallorca', 'cover_alt': 'El Caló des Moro, una cala entre penya-segats a Santanyí, Mallorca', 'faqs': [("Com augmentar l'ocupació d'un hotel en temporada baixa?", "Donant al viatger un motiu concret per venir fora de l'estiu, creant paquets amb experiències en lloc d'abaixar preus i comunicant-ho amb dos o tres mesos d'antelació a xarxes, newsletter i anuncis."), ('Com aconseguir més reserves directes sense dependre de Booking?', 'Amb un web ràpid i un motor de reserves senzill, un avantatge clar per reservar directament, una fitxa de Google cuidada i una newsletter a antics hostes, que sol ser el canal directe més rendible.'), ('Per què contractar una agència especialitzada en hotels a Mallorca?', "Perquè sap com es decideix una estada a l'illa, quins mercats viatgen a cada temporada i quins motius funcionen a l'hivern, i connecta contingut, xarxes, SEO i publicitat per aconseguir reserves directes.")]}],
 }
+
+
+# ---------------- Pàgines de projecte: repte i estratègia ----------------
+CASE_STORY = {
+    "mallorca-restaurant-week": {
+        "challenge": "Mallorca Restaurant Week reuneix en una mateixa edició alguns dels restaurants més destacats de l'illa. El repte del 2026 era doble: donar a conèixer l'esdeveniment en conjunt i, alhora, que cada restaurant participant tingués el seu propi protagonisme davant el seu públic.",
+        "approach": "Vam plantejar una estratègia de xarxes socials que presentàs l'esdeveniment com un tot i donàs espai a cada restaurant, amb la seva cuina i la seva sala. La vam reforçar amb campanyes de Meta Ads planificades per dur aquesta comunicació més enllà dels qui ja seguien l'esdeveniment.",
+        "did": ["Estratègia de xarxes socials per a l'edició del 2026", "Gestió de les xarxes de l'esdeveniment", "Planificació i gestió de campanyes a Meta Ads"],
+    },
+    "kno-ma": {
+        "challenge": "Una barra omakase és una experiència difícil d'explicar en una pantalla: pocs seients, el xef al davant i un menú que es descobreix peça a peça. Kno-ma és l'única de Mallorca, i el repte era transmetre aquesta precisió i aquesta intimitat a qui encara no la coneix.",
+        "approach": "Vam construir el contingut al voltant del detall: el producte, el xef treballant a la barra i cada peça explicada com un moment únic. Una mirada sòbria i acurada, coherent amb l'experiència que s'hi viu.",
+        "did": ["Gestió de xarxes socials", "Creació de contingut"],
+    },
+    "izakaya": {
+        "challenge": "Que qui encara no ha estat a Izakaya entengui, abans de reservar, què hi viurà: no només què s'hi menja, sinó l'ambient, el ritme i el caràcter d'un restaurant d'alta cuina japonesa a Palma.",
+        "approach": "Vam crear un univers de contingut amb una mirada acurada i sensorial: plats com el tataki de tonyina o el sashimi, els còctels de la barra, el menjador i les persones que hi sopen. Un llenguatge visual que explica la personalitat del restaurant abans del primer mos.",
+        "did": ["Creació de contingut de foto i vídeo per a xarxes socials"],
+    },
+    "capitan-hook": {
+        "challenge": "Un restaurant davant la mar amb dos públics molt diferents: el turista que és de vacances i el client local. Calia construir una presència digital sòlida i arribar a tots dos durant la temporada.",
+        "approach": "Vam desenvolupar una estratègia de xarxes amb contingut propi centrat en allò que fa únic Capitan Hook: la terrassa vora la mar, els plats i l'ambient amb amics. Les campanyes de Meta Ads van dur aquest contingut a més gent al llarg de la temporada.",
+        "did": ["Estratègia de xarxes socials", "Gestió de xarxes", "Creació de contingut", "Campanyes de Meta Ads durant la temporada"],
+    },
+    "burc": {
+        "challenge": "Una feina concentrada en la temporada d'estiu, quan la competència per l'atenció és més gran. El repte era guanyar visibilitat des del principi i mantenir una presència constant durant aquests mesos.",
+        "approach": "Vam crear contingut propi amb allò que millor defineix Burc: plats per compartir com les aletes de pollastre, els nachos o les gyozas, els seus entrepans i els seus còctels. Amb campanyes de Meta Ads vam dur aquest contingut a més gent i vam reforçar la seva presència digital.",
+        "did": ["Gestió de xarxes socials durant la temporada d'estiu", "Creació de contingut", "Campanyes de Meta Ads"],
+    },
+    "the-battle-of-stars": {
+        "challenge": "Un torneig de golf solidari amb cares molt conegudes de l'esport, com Rafa Nadal o Luis Milla, i una causa al darrere: la lluita contra l'ELA i l'esclerosi múltiple. El repte era que el que passava al camp arribàs molt més lluny i que la causa guanyàs visibilitat.",
+        "approach": "Vam plantejar la comunicació en tres moments: abans del torneig, durant i després. Vam crear una narrativa de contingut que va capturar l'energia de l'esdeveniment i dels seus protagonistes, i la vam traslladar a les xarxes per donar més visibilitat a la causa.",
+        "did": ["Comunicació digital abans, durant i després del torneig", "Creació de contingut", "Gestió de xarxes socials"],
+    },
+}
+for _k, _v in CASE_STORY.items():
+    CASES[_k].update(_v)

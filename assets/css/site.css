@@ -747,3 +747,6 @@ body.menu-open{overflow:hidden}
 .article .toc{font-size:1rem;line-height:1.8;background:var(--cream);padding:1.25rem 1.5rem;margin-bottom:2.5rem}
 .article .toc strong{font-weight:400;display:block}
 .page-hero--post h1{font-size:clamp(2.1rem,5vw,3.6rem);max-width:22ch}
+.project-story h2{font-size:.88rem;font-family:inherit;font-weight:400;color:var(--cocoa);margin:2.5rem 0 .6rem;letter-spacing:.02em}
+.project-story h2:first-child{margin-top:0}
+.project-meta .list{margin-top:.2rem}

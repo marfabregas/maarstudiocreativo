@@ -451,3 +451,40 @@ BLOG = {
                    ("Advertising", "Meta Ads and Google Ads")],
     "posts": [{'path': '/blog/hoteles-mallorca-temporada-baja/', 'file': 'hoteles-mallorca-temporada-baja', 'date': '2026-12-07', 'category': 'Hotels and agroturismos', 'title': 'Hotels in Mallorca in low season: how to fill your rooms | Maar Studio', 'description': 'A guide from a marketing agency specialised in hotels in Mallorca: how to fill your hotel or agroturismo in the low season and get more direct bookings.', 'h1': 'How to fill your hotel or agroturismo in Mallorca in the low season (and get more direct bookings)', 'cover': 'calo-des-moro-mallorca', 'cover_alt': 'Caló des Moro, a cove between cliffs in Santanyí, Mallorca', 'faqs': [('How can a hotel increase occupancy in the low season?', 'By giving travellers a concrete reason to come outside summer, creating packages with experiences instead of cutting prices, and promoting them two or three months ahead on social media, in newsletters and in ads.'), ('How can I get more direct bookings without relying on Booking?', 'With a fast website and a simple booking engine, a clear reason to book direct, a well-kept Google Business Profile and a newsletter to past guests, which is usually the most profitable direct channel.'), ('Why hire a marketing agency specialised in hotels in Mallorca?', 'Because it knows how stays on the island are decided, which markets travel in each season and which reasons work in winter, and it connects content, social media, SEO and advertising to win direct bookings.')]}],
 }
+
+
+# ---------------- Project pages: challenge and approach ----------------
+CASE_STORY = {
+    "mallorca-restaurant-week": {
+        "challenge": "Mallorca Restaurant Week brings together some of the island's most notable restaurants in a single edition. The challenge for 2026 was twofold: to promote the event as a whole and, at the same time, give each participating restaurant its own moment in front of its audience.",
+        "approach": "We planned a social media strategy that presented the event as a whole while giving space to each restaurant, its cooking and its dining room. We backed it with Meta Ads campaigns planned to take the message beyond the people who already followed the event.",
+        "did": ["Social media strategy for the 2026 edition", "Management of the event's social media", "Meta Ads campaign planning and management"],
+    },
+    "kno-ma": {
+        "challenge": "An omakase counter is a hard experience to convey on a screen: a handful of seats, the chef right in front of you and a menu revealed piece by piece. Kno-ma is the only one in Mallorca, and the challenge was to get that precision and intimacy across to people who have not been yet.",
+        "approach": "We built the content around detail: the produce, the chef at work behind the counter and every piece shown as a moment of its own. A restrained, careful style that matches the experience inside.",
+        "did": ["Social media management", "Content creation"],
+    },
+    "izakaya": {
+        "challenge": "To help people who have never been to Izakaya understand, before they book, what they are going to experience: not just the food, but the atmosphere, the pace and the character of a fine Japanese restaurant in Palma.",
+        "approach": "We created a body of content with a careful, sensory eye: dishes such as the tuna tataki and the sashimi, the cocktails at the bar, the dining room and the people eating in it. A visual language that tells the restaurant's personality before the first bite.",
+        "did": ["Photo and video content for social media"],
+    },
+    "capitan-hook": {
+        "challenge": "A seafront restaurant with two very different audiences: holidaymakers and local diners. It needed a solid online presence that reached both throughout the season.",
+        "approach": "We developed a social media strategy with original content built around what makes Capitan Hook unique: the terrace by the sea, the food and the feel of a meal with friends. Meta Ads campaigns took that content to more people across the season.",
+        "did": ["Social media strategy", "Social media management", "Content creation", "Meta Ads campaigns during the season"],
+    },
+    "burc": {
+        "challenge": "Work focused on the summer season, when competition for attention is at its highest. The challenge was to gain visibility from the start and keep a steady presence throughout those months.",
+        "approach": "We created original content around what best defines Burc: sharing plates such as wings, nachos and gyozas, its sandwiches and its cocktails. Meta Ads campaigns took that content to more people and strengthened its online presence.",
+        "did": ["Social media management during the summer season", "Content creation", "Meta Ads campaigns"],
+    },
+    "the-battle-of-stars": {
+        "challenge": "A charity golf tournament with well-known faces from sport, such as Rafa Nadal and Luis Milla, and a cause behind it: the fight against ALS and multiple sclerosis. The challenge was to take what happened on the course much further and give the cause more visibility.",
+        "approach": "We planned the communication in three stages: before, during and after the tournament. We created a content narrative that captured the energy of the event and its players, and brought it to social media to give the cause more visibility.",
+        "did": ["Digital communication before, during and after the tournament", "Content creation", "Social media management"],
+    },
+}
+for _k, _v in CASE_STORY.items():
+    CASES[_k].update(_v)

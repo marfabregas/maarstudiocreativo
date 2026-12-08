@@ -694,15 +694,22 @@ def build_projects():
             gal = "".join(slot(f"Foto {j} de {c['name']}", "Pendiente de recibir", ratio="4/5") for j in range(1, 5))
         others = [order[(i + j) % len(order)] for j in (1, 2, 3)]
         services = f'<p class="project-meta"><span>{T["what_we_did"]}</span>{e(c["services"][:1].upper() + c["services"][1:])}.</p>' if c["services"] else ""
+        if c.get("challenge"):
+            did = "".join(f"<li>{e(x)}</li>" for x in c["did"])
+            story = (f'<div class="prose project-story"><h2>{T["challenge"]}</h2><p>{e(c["challenge"])}</p>'
+                     f'<h2>{T["approach"]}</h2><p>{e(c["approach"])}</p></div>'
+                     f'<div class="project-meta"><span>{T["what_we_did"]}</span><ul class="list">{did}</ul></div>')
+        else:
+            story = f'<div class="prose"><p>{c["text"]}</p></div>{services}'
         body = f'''<section class="page-hero"><div class="wrap">{crumbs_html(cr)}<span class="eyebrow">{e(c["tag"])}</span><h1>{e(c["name"])}</h1><p class="lead">{e(c["tagline"])}</p></div></section>
-<section class="section"><div class="wrap project-body"><div class="prose"><p>{c["text"]}</p></div>{services}</div>
+<section class="section"><div class="wrap project-body">{story}</div>
 {f'<div class="wrap"><div class="project-gallery">{gal}</div></div>' if gal else ""}</section>
 <section class="section section--cream"><div class="wrap"><h2>{T["case_services"]}</h2>{cards(case_links(k), "grid--3")}</div></section>
 <section class="section"><div class="wrap"><h2>{T["other_projects"]}</h2>{project_cards(others)}</div></section>
 {cta_html()}'''
         desc = f"{c['name']}: {c['tagline']} {T['case_desc']}"
         work = {"@context": "https://schema.org", "@type": "CreativeWork", "name": f"{c['name']} · Maar Studio Creativo",
-                "url": SITE["url"] + path, "description": c["tagline"], "creator": {"@id": ORG_ID},
+                "url": SITE["url"] + path, "description": c.get("challenge", c["tagline"]), "creator": {"@id": ORG_ID},
                 "about": {"@type": "Organization", "name": c["name"]}, "locationCreated": {"@type": "Place", "name": "Mallorca"}}
         if c["photos"]:
             work["image"] = [f"{SITE['url']}/assets/img/{n}-1600.webp" for n, _ in c["photos"]]

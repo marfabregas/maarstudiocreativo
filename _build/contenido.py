@@ -539,3 +539,41 @@ LLMS_FACTS = [
     "Proyectos destacados: Mallorca Restaurant Week, Kno-ma (la única barra omakase de Mallorca), Izakaya (Palma), Capitan Hook, Yaa Yogurt, Burc y The Battle of Stars.",
     "Contacto: marfabregas@maarstudiocreativo.com · +34 608 46 38 78 · https://maarstudiocreativo.com/contacto/",
 ]
+
+
+# ---------------- Páginas de proyecto: reto y estrategia ----------------
+# Solo hechos confirmados. Sin cifras ni resultados.
+CASE_STORY = {
+    "mallorca-restaurant-week": {
+        "challenge": "Mallorca Restaurant Week reúne en una misma edición a algunos de los restaurantes más destacados de la isla. El reto de 2026 era doble: dar a conocer el evento en su conjunto y, a la vez, que cada restaurante participante tuviera su propio protagonismo ante su público.",
+        "approach": "Planteamos una estrategia de redes sociales que presentara el evento como un todo y diera espacio a cada restaurante, con su cocina y su sala. La apoyamos con campañas de Meta Ads planificadas para llevar esa comunicación más allá de quienes ya seguían el evento.",
+        "did": ["Estrategia de redes sociales para la edición de 2026", "Gestión de las redes del evento", "Planificación y gestión de campañas en Meta Ads"],
+    },
+    "kno-ma": {
+        "challenge": "Una barra omakase es una experiencia difícil de explicar en una pantalla: pocos asientos, el chef delante y un menú que se descubre pieza a pieza. Kno-ma es la única de Mallorca, y el reto era transmitir esa precisión y esa intimidad a quien todavía no la conoce.",
+        "approach": "Construimos el contenido alrededor del detalle: el producto, el chef trabajando en la barra y cada pieza contada como un momento único. Una mirada sobria y cuidada, coherente con la experiencia que se vive dentro.",
+        "did": ["Gestión de redes sociales", "Creación de contenido"],
+    },
+    "izakaya": {
+        "challenge": "Que quien todavía no ha estado en Izakaya entienda, antes de reservar, qué va a vivir: no solo qué se come, sino el ambiente, el ritmo y el carácter de un restaurante de alta cocina japonesa en Palma.",
+        "approach": "Creamos un universo de contenido con una mirada cuidada y sensorial: platos como el tataki de atún o el sashimi, los cócteles de la barra, el comedor y las personas que cenan en él. Un lenguaje visual que cuenta la personalidad del restaurante antes del primer bocado.",
+        "did": ["Creación de contenido de foto y vídeo para redes sociales"],
+    },
+    "capitan-hook": {
+        "challenge": "Un restaurante frente al mar con dos públicos muy distintos: el turista que está de vacaciones y el cliente local. Había que construir una presencia digital sólida y llegar a los dos durante la temporada.",
+        "approach": "Desarrollamos una estrategia de redes con contenido propio centrado en lo que hace único a Capitan Hook: la terraza junto al mar, los platos y el ambiente con amigos. Las campañas de Meta Ads llevaron ese contenido a más gente a lo largo de la temporada.",
+        "did": ["Estrategia de redes sociales", "Gestión de redes", "Creación de contenido", "Campañas de Meta Ads durante la temporada"],
+    },
+    "burc": {
+        "challenge": "Un trabajo concentrado en la temporada de verano, cuando la competencia por la atención es mayor. El reto era ganar visibilidad desde el principio y mantener una presencia constante durante esos meses.",
+        "approach": "Creamos contenido propio con lo que mejor define a Burc: platos para compartir como las alitas, los nachos o las gyozas, sus bocadillos y sus cócteles. Con campañas de Meta Ads llevamos ese contenido a más gente y reforzamos su presencia digital.",
+        "did": ["Gestión de redes sociales durante la temporada de verano", "Creación de contenido", "Campañas de Meta Ads"],
+    },
+    "the-battle-of-stars": {
+        "challenge": "Un torneo de golf solidario con caras muy conocidas del deporte, como Rafa Nadal o Luis Milla, y una causa detrás: la lucha contra la ELA y la esclerosis múltiple. El reto era que lo que pasaba en el campo llegara mucho más lejos y que la causa ganara visibilidad.",
+        "approach": "Planteamos la comunicación en tres momentos: antes del torneo, durante y después. Creamos una narrativa de contenido que capturó la energía del evento y de sus protagonistas, y la trasladamos a redes para dar más visibilidad a la causa.",
+        "did": ["Comunicación digital antes, durante y después del torneo", "Creación de contenido", "Gestión de redes sociales"],
+    },
+}
+for _k, _v in CASE_STORY.items():
+    CASES[_k].update(_v)
