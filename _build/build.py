@@ -25,6 +25,7 @@ T = i18n.T["es"]
 SITE = C.SITE
 TODAY = date.today().isoformat()
 _dims = {}
+CHANGED = set()  # rutas cuyo HTML ha cambiado en esta generación (para el lastmod del sitemap)
 
 
 import hashlib as _hl
@@ -73,6 +74,10 @@ def ld(obj):
 
 
 ORG_ID = SITE["url"] + "/#organizacion"
+# Zona de trabajo: toda Mallorca, con Palma como ciudad principal
+AREA_SERVED = [{"@type": "AdministrativeArea", "name": "Mallorca", "sameAs": "https://en.wikipedia.org/wiki/Mallorca"},
+               {"@type": "City", "name": "Palma", "sameAs": "https://en.wikipedia.org/wiki/Palma_de_Mallorca"},
+               {"@type": "AdministrativeArea", "name": "Illes Balears"}]
 PERSON_ID = SITE["url"] + "/#mar-fabregas"
 
 
@@ -88,8 +93,14 @@ def org_schema():
         "description": C.HOME["description"],
         "telephone": SITE["phone"],
         "email": SITE["email"],
-        "address": {"@type": "PostalAddress", "addressRegion": "Illes Balears", "addressLocality": "Mallorca", "addressCountry": "ES"},
-        "areaServed": {"@type": "Place", "name": "Mallorca"},
+        "address": {"@type": "PostalAddress", **({"addressLocality": SITE["locality"], "postalCode": SITE["postal_code"]} if SITE.get("locality") else {"addressLocality": "Mallorca"}),
+                    "addressRegion": "Illes Balears", "addressCountry": "ES"},
+        **({"geo": {"@type": "GeoCoordinates", "latitude": SITE["geo"][0], "longitude": SITE["geo"][1]}} if SITE.get("geo") else {}),
+        "areaServed": AREA_SERVED,
+        "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": SITE["phone"], "email": SITE["email"],
+                         "areaServed": "ES", "availableLanguage": ["Spanish", "Catalan", "English"]},
+        "hasOfferCatalog": {"@type": "OfferCatalog", "name": T["catalog"], "itemListElement": [
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": p["h1"], "url": SITE["url"] + p["path"]}} for p in C.LANDINGS]},
         "knowsLanguage": ["es", "ca", "en"],
         "priceRange": "€€",
         "founder": {"@id": PERSON_ID},
@@ -127,7 +138,7 @@ def faq_schema(faqs):
 def service_schema(p):
     s = {"@context": "https://schema.org", "@type": "Service", "name": p["h1"], "serviceType": p["service_type"],
          "description": p["description"], "url": SITE["url"] + p["path"], "provider": {"@id": ORG_ID},
-         "areaServed": {"@type": "Place", "name": "Mallorca"},
+         "areaServed": AREA_SERVED,
          "audience": {"@type": "BusinessAudience", "audienceType": p.get("audience", T["audience"])}}
     if p.get("prices"):
         s["offers"] = [{"@type": "Offer", "name": n, "priceCurrency": "EUR",
@@ -435,6 +446,10 @@ def write(path, content):
     if path == "/":
         out = os.path.join(OUT, "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
+    if not PREVIEW:
+        old = open(out, encoding="utf-8").read() if os.path.exists(out) else None
+        if old != content:
+            CHANGED.add(path)
     with open(out, "w", encoding="utf-8") as f:
         f.write(content)
     print("  ", os.path.relpath(out, ROOT))
@@ -654,7 +669,7 @@ def build_landing(p):
 {related}
 {faq_html(p["faqs"])}
 {cta_html(p.get("cta_title"), p.get("cta_text"))}'''
-    schemas = [service_schema(p), crumbs_schema(crumbs), faq_schema(p["faqs"])]
+    schemas = [org_schema(), service_schema(p), crumbs_schema(crumbs), faq_schema(p["faqs"])]
     write(p["path"], layout(p["path"], p["title"], p["description"], body, schemas, og_image=p.get("og", "mar-fabregas-maar-studio")))
 
 
@@ -808,7 +823,16 @@ def build_404():
 def build_sitemap(pages):
     alts = lambda p: "".join(f'<xhtml:link rel="alternate" hreflang="{i18n.HTML_LANG[l]}" href="{SITE["url"]}{i18n.loc(p, l)}"/>' for l in i18n.LANGS) + \
         f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE["url"]}{p}"/>'
-    urls = "".join(f"<url><loc>{SITE['url']}{i18n.loc(p, l)}</loc><lastmod>{TODAY}</lastmod>{alts(p)}</url>" for p in pages for l in i18n.LANGS)
+    # lastmod solo cambia cuando cambia la página; si no, se conserva la fecha anterior del sitemap
+    prev = {}
+    sm = os.path.join(ROOT, "sitemap.xml")
+    if os.path.exists(sm):
+        prev = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", open(sm, encoding="utf-8").read()))
+
+    def lastmod(path):
+        u = SITE["url"] + path
+        return TODAY if path in CHANGED or u not in prev else prev[u]
+    urls = "".join(f"<url><loc>{SITE['url']}{i18n.loc(p, l)}</loc><lastmod>{lastmod(i18n.loc(p, l))}</lastmod>{alts(p)}</url>" for p in pages for l in i18n.LANGS)
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
            'xmlns:xhtml="http://www.w3.org/1999/xhtml">' + urls + "</urlset>\n")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:

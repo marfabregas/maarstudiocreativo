@@ -15,3 +15,6 @@ Para regenerar después de un cambio (necesita Python 3 y Pillow):
 
 Esto reescribe los `index.html` de cada página, `sitemap.xml` y `llms.txt`.
 `_build/` e `_interno/` no se sirven en la web (bloqueados en `.htaccess`).
+
+`sitemap.xml` solo cambia la fecha (`lastmod`) de las páginas cuyo HTML ha cambiado en esa generación.
+Las redirecciones 301 de direcciones antiguas están en `.htaccess`.

@@ -15,6 +15,8 @@ SITE = {
     # Con alguno relleno, la web muestra el banner de consentimiento y solo carga la herramienta si la persona acepta.
     "ga4_id": "G-K8MMYQFXBG",          # Google Analytics 4, por ejemplo "G-XXXXXXXXXX"
     "meta_pixel_id": "",   # Meta Pixel, por ejemplo "123456789012345"
+    # Ubicación para Google (schema): localidad y código postal, sin calle. Zona de trabajo: toda Mallorca.
+    "locality": "Son Servera", "postal_code": "07550", "geo": (39.6206, 3.3606),
     "same_as": ["https://www.instagram.com/maarstudio__/", "https://www.linkedin.com/in/marf%C3%A0bregas/"],
 }
 

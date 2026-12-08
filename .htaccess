@@ -14,7 +14,18 @@ RewriteRule ^(_build|_interno|\.git|\.vscode)(/|$) - [F,L]
 RewriteRule ^(roadmap\.md|README\.md|\.vercelignore)$ - [F,L]
 
 # URLs antiguas
-RewriteRule ^index\.html$ / [R=301,L]
+# /index.html y /carpeta/index.html -> /carpeta/ (solo si se pide así; no afecta a la página de índice interna)
+RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*/)?)index\.html[?\s] [NC]
+RewriteRule ^ /%1 [R=301,L]
+# Proyectos con otro nombre o que ya no están en la web
+RewriteRule ^proyectos/captain-hook/?$ /proyectos/capitan-hook/ [R=301,L]
+RewriteRule ^proyectos/(nou|sa-roqueta)/?$ /proyectos/ [R=301,L]
+# Archivos de la web anterior
+RewriteRule ^translations\.js$ / [R=301,L]
+# Páginas legales escritas sin .html
+RewriteRule ^(aviso-legal|politica-privacidad|politica-cookies)/?$ /$1.html [R=301,L]
+RewriteRule ^ca/(avis-legal|politica-privacitat|politica-cookies)/?$ /ca/$1.html [R=301,L]
+RewriteRule ^en/(legal-notice|privacy-policy|cookie-policy)/?$ /en/$1.html [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>
