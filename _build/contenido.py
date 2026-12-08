@@ -269,11 +269,11 @@ LANDINGS = [
     "path": "/restaurantes/", "crumb": "Restaurantes", "eyebrow": "Agencia de marketing para restaurantes",
     "hero": "atun-rojo-restaurante-mallorca", "hero_alt": "Lomo de atún rojo sobre tabla, fotografía gastronómica para restaurantes en Mallorca",
     "title": "Agencia de marketing para restaurantes en Mallorca | Maar Studio Creativo",
-    "description": "Agencia de marketing para restaurantes en Mallorca: contenido, redes sociales, Meta Ads, Google Ads y SEO local para llenar mesas todo el año.",
+    "description": "Agencia de marketing para restaurantes en Mallorca: marketing gastronómico, fotografía y vídeo de tus platos, redes sociales, Meta Ads, Google Ads y SEO local.",
     "h1": "Marketing para restaurantes en Mallorca",
     "service_type": "Marketing para restaurantes", "audience": "Restaurantes",
-    "answer": ("Somos una agencia de marketing para restaurantes y hoteles en Mallorca. Ayudamos a restaurantes a llenar mesas en temporada alta y baja: "
-               "creamos su contenido, gestionamos sus redes, lanzamos campañas en Meta Ads y Google Ads y cuidamos su posicionamiento en Google, "
+    "answer": ("Somos una agencia de marketing para restaurantes y hoteles en Mallorca. Ayudamos a restaurantes a llenar mesas en temporada alta y baja con marketing gastronómico: "
+               "hacemos la fotografía y el vídeo de sus platos, gestionamos sus redes, lanzamos campañas en Meta Ads y Google Ads y cuidamos su posicionamiento en Google, "
                "para que sean la primera opción tanto del turista como de quien busca dónde cenar esta noche."),
     "sections": [
         {"title": "Lo que vemos cada temporada", "id": "retos",
@@ -383,7 +383,7 @@ LANDINGS = [
 {
     "path": "/redes-sociales-contenido-influencers/", "crumb": "Redes sociales, contenido e influencers", "eyebrow": "Servicio", "is_service": True,
     "title": "Redes sociales y contenido para restaurantes y hoteles | Maar Studio Creativo",
-    "description": f"Gestión de redes desde {P_REDES} €/mes, sesiones de foto y vídeo e influencers y prensa para restaurantes y hoteles en Mallorca.",
+    "description": f"Gestión de redes desde {P_REDES} €/mes, fotografía y vídeo gastronómico, influencers y prensa para restaurantes y hoteles en Mallorca.",
     "h1": "Redes sociales, contenido e influencers para restaurantes y hoteles en Mallorca",
     "service_type": "Gestión de redes sociales, creación de contenido y marketing de influencers",
     "og": "capitan-hook-clienta", "hero": "capitan-hook-clienta", "hero_alt": "Clienta sirviéndose en una mesa de Capitan Hook, contenido para redes sociales en Mallorca",
@@ -391,7 +391,7 @@ LANDINGS = [
                f"para restaurantes, hoteles y agroturismos de Mallorca. La gestión de redes sociales empieza en {P_REDES} € al mes."),
     "sections": [
         {"title": "Creación de contenido", "id": "contenido", "image": ("izakaya-palma-sashimi", "Sashimi con flores comestibles en Izakaya Palma, fotografía de Maar Studio Creativo"),
-         "html": "<p>Contamos con fotógrafos y videógrafos para cada proyecto, elegidos según el estilo de tu negocio. Hacemos las sesiones en tu restaurante u hotel: platos, habitaciones, equipo, ambiente y clientes. Pensamos cada sesión para que sirva en redes, en la web, en Google y en los anuncios, en formato vertical y horizontal.</p>"},
+         "html": "<p>Contamos con fotógrafos y videógrafos para cada proyecto, elegidos según el estilo de tu negocio. Para restaurantes, hacemos fotografía gastronómica: el plato, la cocina y la sala, con una luz y unos encuadres pensados para abrir el apetito. Hacemos las sesiones en tu restaurante u hotel: platos, habitaciones, equipo, ambiente y clientes. Pensamos cada sesión para que sirva en redes, en la web, en Google y en los anuncios, en formato vertical y horizontal.</p>"},
         {"title": "Gestión de redes sociales", "id": "redes",
          "list": ["Estrategia y calendario mensual alineados con tu temporada.",
                   "Publicaciones, reels y stories con textos en castellano, catalán o inglés.",

@@ -195,11 +195,11 @@ LANDINGS = [
     "path": "/restaurantes/", "crumb": "Restaurants", "eyebrow": "Agència de màrqueting per a restaurants",
     "hero": "atun-rojo-restaurante-mallorca", "hero_alt": "Llom de tonyina vermella sobre una post, fotografia gastronòmica per a restaurants a Mallorca",
     "title": "Agència de màrqueting per a restaurants a Mallorca | Maar Studio Creativo",
-    "description": "Agència de màrqueting per a restaurants a Mallorca: contingut, xarxes socials, Meta Ads, Google Ads i SEO local per omplir taules tot l'any.",
+    "description": "Agència de màrqueting per a restaurants a Mallorca: màrqueting gastronòmic, fotografia i vídeo dels teus plats, xarxes socials, Meta Ads, Google Ads i SEO local.",
     "h1": "Màrqueting per a restaurants a Mallorca",
     "service_type": "Màrqueting per a restaurants", "audience": "Restaurants",
-    "answer": ("Som una agència de màrqueting per a restaurants i hotels a Mallorca. Ajudam els restaurants a omplir taules en temporada alta i baixa: "
-               "cream el seu contingut, gestionam les seves xarxes, llançam campanyes a Meta Ads i Google Ads i cuidam el seu posicionament a Google, "
+    "answer": ("Som una agència de màrqueting per a restaurants i hotels a Mallorca. Ajudam els restaurants a omplir taules en temporada alta i baixa amb màrqueting gastronòmic: "
+               "feim la fotografia i el vídeo dels seus plats, gestionam les seves xarxes, llançam campanyes a Meta Ads i Google Ads i cuidam el seu posicionament a Google, "
                "perquè siguin la primera opció tant del turista com de qui cerca on sopar aquest vespre."),
     "sections": [
         {"title": "El que veim cada temporada", "id": "retos",
@@ -309,7 +309,7 @@ LANDINGS = [
 {
     "path": "/redes-sociales-contenido-influencers/", "crumb": "Xarxes socials, contingut i influencers", "eyebrow": "Servei", "is_service": True,
     "title": "Xarxes socials i contingut per a restaurants i hotels | Maar Studio Creativo",
-    "description": f"Gestió de xarxes des de {P_REDES} €/mes, sessions de foto i vídeo i influencers i premsa per a restaurants i hotels a Mallorca.",
+    "description": f"Gestió de xarxes des de {P_REDES} €/mes, fotografia i vídeo gastronòmic, influencers i premsa per a restaurants i hotels a Mallorca.",
     "h1": "Xarxes socials, contingut i influencers per a restaurants i hotels a Mallorca",
     "service_type": "Gestió de xarxes socials, creació de contingut i màrqueting d'influencers",
     "og": "capitan-hook-clienta", "hero": "capitan-hook-clienta", "hero_alt": "Clienta servint-se en una taula de Capitan Hook, contingut per a xarxes socials a Mallorca",
@@ -317,7 +317,7 @@ LANDINGS = [
                f"per a restaurants, hotels i agroturismes de Mallorca. La gestió de xarxes socials comença a {P_REDES} € al mes."),
     "sections": [
         {"title": "Creació de contingut", "id": "contenido", "image": ("izakaya-palma-sashimi", "Sashimi amb flors comestibles a Izakaya Palma, fotografia de Maar Studio Creativo"),
-         "html": "<p>Comptam amb fotògrafs i videògrafs per a cada projecte, escollits segons l'estil del teu negoci. Feim les sessions al teu restaurant o hotel: plats, habitacions, equip, ambient i clients. Pensam cada sessió perquè serveixi a les xarxes, a la web, a Google i als anuncis, en format vertical i horitzontal.</p>"},
+         "html": "<p>Comptam amb fotògrafs i videògrafs per a cada projecte, escollits segons l'estil del teu negoci. Per als restaurants, feim fotografia gastronòmica: el plat, la cuina i la sala, amb una llum i uns enquadraments pensats per obrir la gana. Feim les sessions al teu restaurant o hotel: plats, habitacions, equip, ambient i clients. Pensam cada sessió perquè serveixi a les xarxes, a la web, a Google i als anuncis, en format vertical i horitzontal.</p>"},
         {"title": "Gestió de xarxes socials", "id": "redes",
          "list": ["Estratègia i calendari mensual alineats amb la teva temporada.",
                   "Publicacions, reels i stories amb textos en català, castellà o anglès.",

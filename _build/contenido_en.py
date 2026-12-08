@@ -195,11 +195,11 @@ LANDINGS = [
     "path": "/restaurantes/", "crumb": "Restaurants", "eyebrow": "Marketing agency for restaurants",
     "hero": "atun-rojo-restaurante-mallorca", "hero_alt": "Bluefin tuna loin on a board, food photography for restaurants in Mallorca",
     "title": "Marketing agency for restaurants in Mallorca | Maar Studio Creativo",
-    "description": "Marketing agency for restaurants in Mallorca: content, social media, Meta Ads, Google Ads and local SEO to fill tables all year round.",
+    "description": "Marketing agency for restaurants in Mallorca: food marketing, photography and video of your dishes, social media, Meta Ads, Google Ads and local SEO.",
     "h1": "Restaurant marketing in Mallorca",
     "service_type": "Restaurant marketing", "audience": "Restaurants",
-    "answer": ("We are a marketing agency for restaurants and hotels in Mallorca. We help restaurants fill tables in high and low season: "
-               "we create their content, manage their social media, run Meta Ads and Google Ads campaigns and look after how they show up on Google, "
+    "answer": ("We are a marketing agency for restaurants and hotels in Mallorca. We help restaurants fill tables in high and low season with food marketing: "
+               "we photograph and film their dishes, manage their social media, run Meta Ads and Google Ads campaigns and look after how they show up on Google, "
                "so they become the first choice both for visitors and for anyone looking for somewhere to eat tonight."),
     "sections": [
         {"title": "What we see every season", "id": "retos",
@@ -309,7 +309,7 @@ LANDINGS = [
 {
     "path": "/redes-sociales-contenido-influencers/", "crumb": "Social media, content and influencers", "eyebrow": "Service", "is_service": True,
     "title": "Social media and content for restaurants and hotels | Maar Studio Creativo",
-    "description": f"Social media management from €{P_REDES}/month, photo and video shoots, and influencer and press work for restaurants and hotels in Mallorca.",
+    "description": f"Social media management from €{P_REDES}/month, food photography and video, and influencer and press work for restaurants and hotels in Mallorca.",
     "h1": "Social media, content and influencers for restaurants and hotels in Mallorca",
     "service_type": "Social media management, content creation and influencer marketing",
     "og": "capitan-hook-clienta", "hero": "capitan-hook-clienta", "hero_alt": "Guest helping herself at a table at Capitan Hook, social media content in Mallorca",
@@ -317,7 +317,7 @@ LANDINGS = [
                f"for restaurants, hotels and agroturismos in Mallorca. Social media management starts at €{P_REDES} a month."),
     "sections": [
         {"title": "Content creation", "id": "contenido", "image": ("izakaya-palma-sashimi", "Sashimi with edible flowers at Izakaya Palma, photographed by Maar Studio Creativo"),
-         "html": "<p>We have photographers and videographers for every project, chosen to suit the style of your business. We shoot at your restaurant or hotel: dishes, rooms, team, atmosphere and guests. Every shoot is planned to work on social media, your website, Google and ads, in both vertical and horizontal formats.</p>"},
+         "html": "<p>We have photographers and videographers for every project, chosen to suit the style of your business. For restaurants, we do food photography: the dish, the kitchen and the dining room, lit and framed to make people hungry. We shoot at your restaurant or hotel: dishes, rooms, team, atmosphere and guests. Every shoot is planned to work on social media, your website, Google and ads, in both vertical and horizontal formats.</p>"},
         {"title": "Social media management", "id": "redes",
          "list": ["Strategy and monthly calendar aligned with your season.",
                   "Posts, reels and stories with copy in Spanish, Catalan or English.",
