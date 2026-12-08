@@ -456,8 +456,8 @@ BLOG = {
 # ---------------- Pàgines de projecte: repte i estratègia ----------------
 CASE_STORY = {
     "mallorca-restaurant-week": {
-        "challenge": "Mallorca Restaurant Week reuneix en una mateixa edició alguns dels restaurants més destacats de l'illa. El repte del 2026 era doble: donar a conèixer l'esdeveniment en conjunt i, alhora, que cada restaurant participant tingués el seu propi protagonisme davant el seu públic.",
-        "approach": "Vam plantejar una estratègia de xarxes socials que presentàs l'esdeveniment com un tot i donàs espai a cada restaurant, amb la seva cuina i la seva sala. La vam reforçar amb campanyes de Meta Ads planificades per dur aquesta comunicació més enllà dels qui ja seguien l'esdeveniment.",
+        "challenge": "Mallorca Restaurant Week reuneix alguns dels restaurants més destacats de l'illa. Per a l'edició del 2026 hi havia dos objectius: donar a conèixer l'esdeveniment en conjunt i, alhora, que cada restaurant participant tingués el seu propi protagonisme.",
+        "approach": "Vam plantejar una estratègia de xarxes socials que presentàs l'esdeveniment com un tot i donàs espai a cada restaurant, amb la seva cuina i la seva sala. La vam reforçar amb campanyes de Meta Ads planificades per arribar a més gent que els seguidors habituals de l'esdeveniment.",
         "did": ["Estratègia de xarxes socials per a l'edició del 2026", "Gestió de les xarxes de l'esdeveniment", "Planificació i gestió de campanyes a Meta Ads"],
     },
     "kno-ma": {
@@ -467,22 +467,22 @@ CASE_STORY = {
     },
     "izakaya": {
         "challenge": "Que qui encara no ha estat a Izakaya entengui, abans de reservar, què hi viurà: no només què s'hi menja, sinó l'ambient, el ritme i el caràcter d'un restaurant d'alta cuina japonesa a Palma.",
-        "approach": "Vam crear un univers de contingut amb una mirada acurada i sensorial: plats com el tataki de tonyina o el sashimi, els còctels de la barra, el menjador i les persones que hi sopen. Un llenguatge visual que explica la personalitat del restaurant abans del primer mos.",
+        "approach": "Vam crear contingut de foto i vídeo amb una mirada acurada i sensorial: plats com el tataki de tonyina o el sashimi, els còctels de la barra, el menjador i les persones que hi sopen. Imatges que transmeten la personalitat del restaurant abans del primer mos.",
         "did": ["Creació de contingut de foto i vídeo per a xarxes socials"],
     },
     "capitan-hook": {
         "challenge": "Un restaurant davant la mar amb dos públics molt diferents: el turista que és de vacances i el client local. Calia construir una presència digital sòlida i arribar a tots dos durant la temporada.",
-        "approach": "Vam desenvolupar una estratègia de xarxes amb contingut propi centrat en allò que fa únic Capitan Hook: la terrassa vora la mar, els plats i l'ambient amb amics. Les campanyes de Meta Ads van dur aquest contingut a més gent al llarg de la temporada.",
+        "approach": "Vam desenvolupar una estratègia de xarxes amb contingut propi centrat en allò que fa únic Capitan Hook: la terrassa vora la mar, els plats i l'ambient entre amics. Les campanyes de Meta Ads van dur aquest contingut a més gent al llarg de la temporada.",
         "did": ["Estratègia de xarxes socials", "Gestió de xarxes", "Creació de contingut", "Campanyes de Meta Ads durant la temporada"],
     },
     "burc": {
-        "challenge": "Una feina concentrada en la temporada d'estiu, quan la competència per l'atenció és més gran. El repte era guanyar visibilitat des del principi i mantenir una presència constant durant aquests mesos.",
+        "challenge": "La nostra feina es va centrar en la temporada d'estiu, quan més costa cridar l'atenció. El repte era guanyar visibilitat des del primer dia i mantenir-la tot l'estiu.",
         "approach": "Vam crear contingut propi amb allò que millor defineix Burc i el vam dur a més gent amb campanyes de Meta Ads. A més, vam mantenir al dia les seves fotos i la seva fitxa de Google i vam respondre les ressenyes, per reforçar la seva presència digital.",
         "did": ["Gestió de xarxes socials durant la temporada d'estiu", "Creació de contingut", "Campanyes de Meta Ads", "Actualització de fotos i de la fitxa de Google", "Resposta a ressenyes"],
     },
     "the-battle-of-stars": {
-        "challenge": "Un torneig de golf solidari amb cares molt conegudes de l'esport, com Rafa Nadal o Luis Milla, i una causa al darrere: la lluita contra l'ELA i l'esclerosi múltiple. El repte era que el que passava al camp arribàs molt més lluny i que la causa guanyàs visibilitat.",
-        "approach": "Vam plantejar la comunicació en tres moments: abans del torneig, durant i després. Vam crear una narrativa de contingut que va capturar l'energia de l'esdeveniment i dels seus protagonistes, i la vam traslladar a les xarxes per donar més visibilitat a la causa.",
+        "challenge": "Un torneig de golf solidari amb cares molt conegudes de l'esport, com Rafa Nadal o Luis Milla, i una causa al darrere: la lluita contra l'ELA i l'esclerosi múltiple. El repte era que el que passava al camp arribàs molt més enllà i que la causa guanyàs visibilitat.",
+        "approach": "Vam plantejar la comunicació en tres moments: abans del torneig, durant i després. Vam explicar el torneig amb contingut que transmetia l'energia de l'esdeveniment i dels seus protagonistes, i el vam portar a les xarxes per donar més ressò a la causa.",
         "did": ["Comunicació digital abans, durant i després del torneig", "Creació de contingut", "Gestió de xarxes socials"],
     },
 }

@@ -456,33 +456,33 @@ BLOG = {
 # ---------------- Project pages: challenge and approach ----------------
 CASE_STORY = {
     "mallorca-restaurant-week": {
-        "challenge": "Mallorca Restaurant Week brings together some of the island's most notable restaurants in a single edition. The challenge for 2026 was twofold: to promote the event as a whole and, at the same time, give each participating restaurant its own moment in front of its audience.",
-        "approach": "We planned a social media strategy that presented the event as a whole while giving space to each restaurant, its cooking and its dining room. We backed it with Meta Ads campaigns planned to take the message beyond the people who already followed the event.",
+        "challenge": "Mallorca Restaurant Week brings together some of the island's most notable restaurants. For the 2026 edition there were two goals: to promote the event as a whole and, at the same time, to give each participating restaurant its own share of the spotlight.",
+        "approach": "We planned a social media strategy that presented the event as a whole while giving space to each restaurant, its cooking and its dining room. We backed it with Meta Ads campaigns planned to reach people beyond the event's existing followers.",
         "did": ["Social media strategy for the 2026 edition", "Management of the event's social media", "Meta Ads campaign planning and management"],
     },
     "kno-ma": {
-        "challenge": "An omakase counter is a hard experience to convey on a screen: a handful of seats, the chef right in front of you and a menu revealed piece by piece. Kno-ma is the only one in Mallorca, and the challenge was to get that precision and intimacy across to people who have not been yet.",
+        "challenge": "Omakase is hard to convey on a screen: a handful of seats, the chef right in front of you and a menu revealed piece by piece. Kno-ma is the only one in Mallorca, and the challenge was to get that precision and intimacy across to people who haven't been yet.",
         "approach": "We built the content around detail: the produce, the chef at work behind the counter and every piece shown as a moment of its own. A restrained, careful style that matches the experience inside.",
         "did": ["Social media management", "Content creation"],
     },
     "izakaya": {
-        "challenge": "To help people who have never been to Izakaya understand, before they book, what they are going to experience: not just the food, but the atmosphere, the pace and the character of a fine Japanese restaurant in Palma.",
-        "approach": "We created a body of content with a careful, sensory eye: dishes such as the tuna tataki and the sashimi, the cocktails at the bar, the dining room and the people eating in it. A visual language that tells the restaurant's personality before the first bite.",
+        "challenge": "To help people who have never been to Izakaya understand, before they book, what they are going to experience: not just the food, but the atmosphere, the pace and the character of a high-end Japanese restaurant in Palma.",
+        "approach": "We produced photo and video content with a careful, sensory eye: dishes such as the tuna tataki and the sashimi, the cocktails at the bar, the dining room and the people eating in it. Visuals that convey the restaurant's personality before the first bite.",
         "did": ["Photo and video content for social media"],
     },
     "capitan-hook": {
-        "challenge": "A seafront restaurant with two very different audiences: holidaymakers and local diners. It needed a solid online presence that reached both throughout the season.",
+        "challenge": "A seafront restaurant with two very different audiences: holidaymakers and local diners. It needed a strong online presence that reached both throughout the season.",
         "approach": "We developed a social media strategy with original content built around what makes Capitan Hook unique: the terrace by the sea, the food and the feel of a meal with friends. Meta Ads campaigns took that content to more people across the season.",
         "did": ["Social media strategy", "Social media management", "Content creation", "Meta Ads campaigns during the season"],
     },
     "burc": {
-        "challenge": "Work focused on the summer season, when competition for attention is at its highest. The challenge was to gain visibility from the start and keep a steady presence throughout those months.",
+        "challenge": "Our work centred on the summer season, when competition for attention is fiercest. The challenge was to gain visibility from the start and keep it up all summer.",
         "approach": "We created original content around what best defines Burc and took it to more people with Meta Ads campaigns. We also kept its photos and Google Business Profile up to date and replied to reviews, to strengthen its online presence.",
         "did": ["Social media management during the summer season", "Content creation", "Meta Ads campaigns", "Photo and Google Business Profile updates", "Replies to reviews"],
     },
     "the-battle-of-stars": {
-        "challenge": "A charity golf tournament with well-known faces from sport, such as Rafa Nadal and Luis Milla, and a cause behind it: the fight against ALS and multiple sclerosis. The challenge was to take what happened on the course much further and give the cause more visibility.",
-        "approach": "We planned the communication in three stages: before, during and after the tournament. We created a content narrative that captured the energy of the event and its players, and brought it to social media to give the cause more visibility.",
+        "challenge": "A charity golf tournament with well-known faces from sport, such as Rafa Nadal and Luis Milla, and a cause behind it: the fight against ALS and multiple sclerosis. The challenge was to make sure what happened on the course reached far beyond it and that the cause got the attention it deserved.",
+        "approach": "We planned the communication in three stages: before, during and after the tournament. We told the story of the tournament through content that captured the energy of the event and the people taking part, and shared it on social media to raise the cause's profile.",
         "did": ["Digital communication before, during and after the tournament", "Content creation", "Social media management"],
     },
 }
