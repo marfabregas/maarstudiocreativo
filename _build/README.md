@@ -18,3 +18,8 @@ Esto reescribe los `index.html` de cada página, `sitemap.xml` y `llms.txt`.
 
 `sitemap.xml` solo cambia la fecha (`lastmod`) de las páginas cuyo HTML ha cambiado en esa generación.
 Las redirecciones 301 de direcciones antiguas están en `.htaccess`.
+
+IndexNow: el archivo de la clave está en la raíz (`e3ac8107780c5cc3ec6980c25ccb1601.txt`).
+En cada publicación que cambia el sitemap, GitHub Actions avisa a Bing y otros buscadores de las páginas
+nuevas o cambiadas (`.github/workflows/indexnow.yml`, `_build/indexnow.py`). Para enviar todas a mano:
+pestaña Actions → IndexNow → Run workflow → marcar «Enviar todas».

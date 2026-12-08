@@ -1,0 +1,23 @@
+# Avisa a IndexNow (Bing y otros buscadores) cuando se publica la web
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: [sitemap.xml]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Enviar todas las páginas del sitemap"
+        type: boolean
+        default: false
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Esperar a que Hostinger publique
+        run: sleep 60
+      - name: Enviar a IndexNow
+        run: python3 _build/indexnow.py ${{ (github.event_name == 'workflow_dispatch' && inputs.all) && '--all' || format('--base {0}', github.event.before || 'HEAD~1') }}
