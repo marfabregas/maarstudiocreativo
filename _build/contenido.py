@@ -38,12 +38,12 @@ CTA = {
 ABOUT = {
     "title": "Una periodista detrás de cada proyecto",
     "html": ("<p>Maar Studio Creativo nace de la ilusión de Mar Fàbregas, periodista de formación. Antes de fundar el estudio, "
-             "trabajó en comunicación y marketing para empresas hoteleras de lujo y para la restauración de la isla: conoce el sector desde dentro, "
-             "con sus temporadas, sus clientes y su ritmo.</p>"
+             "trabajó en los departamentos de marketing de hoteles de lujo, como St. Regis Mardavall Mallorca Resort, y para marcas como Puro Group. "
+             "Conoce el sector desde dentro: cómo se decide, cómo se reserva y qué necesita cada temporada.</p>"
              "<p>Esa mirada de periodista es la base del estudio: encontrar la historia de cada negocio y contarla bien, "
              "en el canal adecuado y en el idioma de cada cliente. Por eso trabajamos con una agenda limitada "
              "y nos implicamos en todo lo que necesita cada proyecto, desde que alguien descubre el restaurante o el hotel hasta que reserva y vuelve.</p>"),
-    "schema": "Periodista especializada en marketing para restauración y hotelería. Ha trabajado en comunicación y marketing para empresas hoteleras de lujo y para la restauración de Mallorca.",
+    "schema": "Periodista y fundadora de Maar Studio Creativo, agencia de marketing para restaurantes y hoteles en Mallorca. Antes trabajó en los departamentos de marketing de hoteles de lujo, como St. Regis Mardavall Mallorca Resort, y para marcas como Puro Group.",
 }
 
 # Datos legales del titular (aviso legal y privacidad).
@@ -549,7 +549,7 @@ LLMS_INTRO = ("Maar Studio Creativo es una agencia de marketing para restaurante
 LLMS_FACTS = [
     "Zona de trabajo: toda Mallorca.",
     "Idiomas: castellano, catalán e inglés, y otros idiomas con traductores profesionales.",
-    "Fundadora: Mar Fàbregas, periodista, con experiencia en comunicación y marketing para empresas hoteleras de lujo y restaurantes de referencia de Mallorca, con estrella Michelin.",
+    "Fundadora: Mar Fàbregas, periodista. Antes de fundar la agencia trabajó en los departamentos de marketing de hoteles de lujo, como St. Regis Mardavall Mallorca Resort, y para marcas como Puro Group, y en comunicación para restaurantes de referencia de Mallorca, algunos con estrella Michelin.",
     f"Precios orientativos: gestión de redes sociales desde {P_REDES} €/mes; creación de contenido desde {P_SESION} €; influencers y prensa desde {P_INFLUENCERS} € por campaña; Meta Ads o Google Ads desde {P_ADS} €/mes de gestión más inversión; SEO local desde {P_SEO_MES} €/mes.",
     "Proyectos destacados: Mallorca Restaurant Week, Kno-ma (la única barra omakase de Mallorca), Izakaya (Palma), Capitan Hook, Yaa Yogurt, Burc y The Battle of Stars.",
     "Contacto: marfabregas@maarstudiocreativo.com · +34 608 46 38 78 · https://maarstudiocreativo.com/contacto/",
@@ -592,3 +592,28 @@ CASE_STORY = {
 }
 for _k, _v in CASE_STORY.items():
     CASES[_k].update(_v)
+
+
+# ---------------- Página «Sobre Mar» ----------------
+ABOUT_PAGE = {
+ "title": "Mar Fàbregas, periodista y fundadora de Maar Studio Creativo",
+ "description": "Mar Fàbregas es periodista y fundadora de Maar Studio Creativo, agencia de marketing para restaurantes y hoteles en Mallorca. Antes trabajó en marketing de hoteles de lujo como St. Regis Mardavall.",
+ "h1": "Mar Fàbregas",
+ "crumb": "Sobre Mar",
+ "eyebrow": "Sobre Mar",
+ "lead": "Periodista y fundadora de Maar Studio Creativo, una agencia de marketing para restaurantes y hoteles en Mallorca.",
+ "sections": [
+  [
+   "De dónde vengo",
+   "<p>Antes de fundar la agencia trabajé en los departamentos de marketing de hoteles de lujo, como St. Regis Mardavall Mallorca Resort, y para marcas como Puro Group. Así que conozco el sector desde dentro: cómo se decide, cómo se reserva y qué necesita cada temporada.</p>"
+  ],
+  [
+   "Mirada de periodista",
+   "<p>Soy periodista de formación, y eso se nota en cómo trabajo. Busco la historia de cada restaurante y de cada hotel, y la cuento bien, en el canal adecuado y en el idioma de cada cliente.</p>"
+  ],
+  [
+   "Maar Studio Creativo",
+   "<p>Maar Studio Creativo es una agencia de marketing para restaurantes y hoteles en Mallorca. Llevamos las redes sociales, creamos contenido propio de foto y vídeo, gestionamos campañas en Meta Ads, newsletters y SEO local para restaurantes, hoteles y agroturismos de la isla. Hemos trabajado con <a href=\"/proyectos/mallorca-restaurant-week/\">Mallorca Restaurant Week</a>, <a href=\"/proyectos/kno-ma/\">Kno-ma</a>, <a href=\"/proyectos/izakaya/\">Izakaya</a>, <a href=\"/proyectos/capitan-hook/\">Capitan Hook</a>, <a href=\"/proyectos/burc/\">Burc</a> y <a href=\"/proyectos/the-battle-of-stars/\">The Battle of Stars</a>.</p><p>Somos tu equipo de marketing externalizado: estrategia, contenido y resultados, desde Mallorca.</p>"
+  ]
+ ]
+}

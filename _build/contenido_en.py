@@ -20,12 +20,12 @@ CTA = {
 ABOUT = {
     "title": "A journalist behind every project",
     "html": ("<p>Maar Studio Creativo was founded by Mar Fàbregas, a journalist by training. Before setting up the studio, "
-             "she worked in communication and marketing for luxury hotel groups and for the island's restaurant scene: she knows the industry inside out, "
-             "its seasons, its guests and its pace.</p>"
+             "she worked in the marketing departments of luxury hotels such as St. Regis Mardavall Mallorca Resort, and for brands such as Puro Group. "
+             "She knows the industry inside out: how guests decide, how they book and what each season needs.</p>"
              "<p>That journalist's eye is at the heart of everything we do: finding the story behind each business and telling it well, "
              "on the right channel and in each guest's language. That is why we keep our client list small "
              "and get involved in everything a project needs, from the moment someone first discovers the restaurant or hotel to the day they book and come back.</p>"),
-    "schema": "Journalist specialising in marketing for restaurants and hotels. She has worked in communication and marketing for luxury hotel groups and for restaurants in Mallorca.",
+    "schema": "Journalist and founder of Maar Studio Creativo, a marketing agency for restaurants and hotels in Mallorca. She previously worked in the marketing departments of luxury hotels such as St. Regis Mardavall Mallorca Resort, and for brands such as Puro Group.",
 }
 
 CASES = {
@@ -503,3 +503,28 @@ CASE_STORY = {
 }
 for _k, _v in CASE_STORY.items():
     CASES[_k].update(_v)
+
+
+# ---------------- Página «Sobre Mar» ----------------
+ABOUT_PAGE = {
+ "title": "Mar Fàbregas, journalist and founder of Maar Studio Creativo",
+ "description": "Mar Fàbregas is a journalist and the founder of Maar Studio Creativo, a marketing agency for restaurants and hotels in Mallorca. She previously worked in luxury hotel marketing, including at St. Regis Mardavall.",
+ "h1": "Mar Fàbregas",
+ "crumb": "About Mar",
+ "eyebrow": "About Mar",
+ "lead": "Journalist and founder of Maar Studio Creativo, a marketing agency for restaurants and hotels in Mallorca.",
+ "sections": [
+  [
+   "Where I come from",
+   "<p>Before founding the agency, I worked in the marketing departments of luxury hotels such as St. Regis Mardavall Mallorca Resort, and for brands such as Puro Group. So I know the industry from the inside: how guests decide, how they book and what each season needs.</p>"
+  ],
+  [
+   "A journalist's eye",
+   "<p>I'm a journalist by training, and it shows in how I work. I look for the story behind each restaurant and each hotel, and tell it well, on the right channel and in each guest's language.</p>"
+  ],
+  [
+   "Maar Studio Creativo",
+   "<p>Maar Studio Creativo is a marketing agency for restaurants and hotels in Mallorca. We run social media, create original photo and video content, and manage Meta Ads campaigns, newsletters and local SEO for restaurants, hotels and agroturismos on the island. We have worked with <a href=\"/proyectos/mallorca-restaurant-week/\">Mallorca Restaurant Week</a>, <a href=\"/proyectos/kno-ma/\">Kno-ma</a>, <a href=\"/proyectos/izakaya/\">Izakaya</a>, <a href=\"/proyectos/capitan-hook/\">Capitan Hook</a>, <a href=\"/proyectos/burc/\">Burc</a> and <a href=\"/proyectos/the-battle-of-stars/\">The Battle of Stars</a>.</p><p>We're your outsourced marketing team: strategy, content and results, from Mallorca.</p>"
+  ]
+ ]
+}

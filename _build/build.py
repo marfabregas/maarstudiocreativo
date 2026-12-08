@@ -168,7 +168,7 @@ def header(path):
     year = SITE.get("founded", "")
     since = f"<span>{T['since']} {e(year)}</span>" if year else (f"<span>{T['since']} [año]</span>" if PREVIEW else "")
     menu_links = [("/", T["nav_home"]), ("/restaurantes/", T["nav_rest"]), ("/hoteles-y-agroturismos/", T["nav_hotels_long"]),
-                  ("/#servicios", T["nav_services"]), ("/proyectos/", T["nav_projects"]), ("/contacto/", T["nav_contact"])]
+                  ("/#servicios", T["nav_services"]), ("/proyectos/", T["nav_projects"]), ("/sobre-mar/", T["nav_about"]), ("/contacto/", T["nav_contact"])]
     big = "".join(f'<li><a href="{u}"><span class="menu__n">{i:02d}</span>{e(l)}</a></li>' for i, (u, l) in enumerate(menu_links, 1))
     msub = "".join(f'<li><a href="{u}">{e(l)}</a></li>' for u, l in C.NAV_SERVICES)
     return f'''<a class="skip" href="#contenido">{T["skip"]}</a>
@@ -181,6 +181,7 @@ def header(path):
 <li>{a("/hoteles-y-agroturismos/", T["nav_hotels"])}</li>
 <li class="has-sub">{a("/#servicios", T["nav_services"])}<ul class="sub">{serv}</ul></li>
 <li>{a("/proyectos/", T["nav_projects"])}</li>
+<li>{a("/sobre-mar/", T["nav_about"])}</li>
 <li>{a("/contacto/", T["nav_contact"])}</li>
 </ul></nav>
 <nav class="top__lang" aria-label="{T["lang_aria"]}">{lang_links(path)}</nav>
@@ -225,7 +226,7 @@ def footer(path="/"):
     return f'''<footer class="foot"><div class="wrap">
 <p class="foot__mark" aria-hidden="true">Maar Studio Creativo</p>
 <div class="foot__grid">
-<div><span class="foot__label">{T["lbl_pages"]}</span><ul><li><a href="/">{T["nav_home"]}</a></li><li><a href="/restaurantes/">{T["nav_rest"]}</a></li><li><a href="/hoteles-y-agroturismos/">{T["nav_hotels_long"]}</a></li><li><a href="/proyectos/">{T["nav_projects"]}</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contacto/">{T["nav_contact"]}</a></li></ul></div>
+<div><span class="foot__label">{T["lbl_pages"]}</span><ul><li><a href="/">{T["nav_home"]}</a></li><li><a href="/restaurantes/">{T["nav_rest"]}</a></li><li><a href="/hoteles-y-agroturismos/">{T["nav_hotels_long"]}</a></li><li><a href="/proyectos/">{T["nav_projects"]}</a></li><li><a href="/sobre-mar/">{T["nav_about"]}</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contacto/">{T["nav_contact"]}</a></li></ul></div>
 <div><span class="foot__label">{T["lbl_services"]}</span><ul>{serv}</ul></div>
 <div><span class="foot__label">{T["lbl_social"]}</span><ul><li><a href="{SITE["instagram"]}" rel="noopener">Instagram</a></li><li><a href="{SITE["linkedin"]}" rel="noopener">LinkedIn</a></li></ul></div>
 <div><span class="foot__label">{T["lbl_contact"]}</span><ul><li><a href="{SITE["whatsapp"]}">WhatsApp</a></li><li><a href="tel:{SITE["phone"].replace(" ", "")}">{SITE["phone"]}</a></li><li><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></li><li>{T["where"]}</li></ul></div>
@@ -587,7 +588,7 @@ def home_team():
 <div class="team__head">{label(H["about_label"])}<h2 class="display">{e(H["about_line"])}</h2></div>
 <div class="team__grid"><div class="team__photo" data-scalein>{pic(("mar-fabregas-maar-studio", T["mar_alt"]), sizes="(min-width: 900px) 55vw, 100vw")}</div>
 <div class="team__card"><div class="team__name"><strong>Mar Fàbregas</strong><span>{T["mar_role"]}</span></div>
-<h3 class="sub">{e(A["title"])}</h3>{A["html"]}<a class="arrow" href="{SITE["linkedin"]}" rel="noopener">{T["mar_li"]}</a></div></div></div></section>'''
+<h3 class="sub">{e(A["title"])}</h3>{A["html"]}<a class="arrow" href="/sobre-mar/">{T["about_more"]}</a> <a class="arrow" href="{SITE["linkedin"]}" rel="noopener">{T["mar_li"]}</a></div></div></div></section>'''
 
 
 def home_faq():
@@ -716,6 +717,24 @@ def build_projects():
             work["image"] = [f"{SITE['url']}/assets/img/{n}-1600.webp" for n, _ in c["photos"]]
         write(path, layout(path, f"{c['name']} · {T['case_title']}", desc, body, [work, crumbs_schema(cr)],
                            og_image=c["photos"][0][0] if c["photos"] else "mar-fabregas-maar-studio"))
+
+
+def build_about():
+    P = C.ABOUT_PAGE
+    path = "/sobre-mar/"
+    crumbs = [(T["nav_home"], "/"), (P["crumb"], path)]
+    secs = "".join(f'<section class="section{" section--cream" if i % 2 == 0 else ""}"><div class="wrap prose"><h2>{e(t)}</h2>{h}</div></section>'
+                   for i, (t, h) in enumerate(P["sections"]))
+    body = f'''<section class="page-hero"><div class="wrap">{crumbs_html(crumbs)}<div class="page-hero__grid"><div><span class="eyebrow">{e(P["eyebrow"])}</span><h1>{e(P["h1"])}</h1>
+<p class="lead">{e(P["lead"])}</p>
+<div class="btns"><a class="btn" href="/contacto/">{T["book"]}</a><a class="btn btn--ghost" href="{SITE["linkedin"]}" rel="noopener">{T["mar_li"]}</a></div></div>
+<div class="page-hero__media">{img("mar-fabregas-maar-studio", T["mar_alt"], sizes="(min-width: 900px) 45vw, 100vw", eager=True)}</div></div></div></section>
+{secs}
+{cta_html()}'''
+    url = SITE["url"] + i18n.loc(path, LANG)
+    profile = {"@context": "https://schema.org", "@type": "ProfilePage", "url": url, "name": P["title"], "inLanguage": i18n.HTML_LANG[LANG],
+               "mainEntity": person_schema()}
+    write(path, layout(path, P["title"], P["description"], body, [profile, crumbs_schema(crumbs)]))
 
 
 def build_contact():
@@ -857,6 +876,7 @@ def build_llms():
     for k in C.PROJECTS["order"]:
         c = C.CASES[k]
         lines.append(f"- [{c['name']}]({SITE['url']}/proyectos/{k}/): {c['tagline']}")
+    lines.append(f"- [Sobre Mar Fàbregas]({SITE['url']}/sobre-mar/): {C.ABOUT_PAGE['description']}")
     lines.append(f"- [Contacto]({SITE['url']}/contacto/): formulario, cita y WhatsApp")
     if C.BLOG["posts"]:
         lines += ["", "## Blog", ""] + [f"- [{p['h1']}]({SITE['url']}{p['path']}): {p['description']}" for p in C.BLOG["posts"]]
@@ -879,6 +899,7 @@ if __name__ == "__main__":
         for p in C.LANDINGS:
             build_landing(p)
         build_projects()
+        build_about()
         build_contact()
         build_blog()
         build_legal()
@@ -886,7 +907,7 @@ if __name__ == "__main__":
             build_404()
     LANG, C, T = "es", C_ES, i18n.T["es"]
     SITE = C.SITE
-    indexable = ["/"] + [p["path"] for p in C.LANDINGS] + ["/proyectos/"] + [f"/proyectos/{k}/" for k in C.PROJECTS["order"]] + ["/contacto/"] + (["/blog/"] + [p["path"] for p in C.BLOG["posts"]] if C.BLOG["posts"] else [])
+    indexable = ["/"] + [p["path"] for p in C.LANDINGS] + ["/proyectos/"] + [f"/proyectos/{k}/" for k in C.PROJECTS["order"]] + ["/sobre-mar/", "/contacto/"] + (["/blog/"] + [p["path"] for p in C.BLOG["posts"]] if C.BLOG["posts"] else [])
     if not PREVIEW:
         build_sitemap(indexable)
         build_llms()

@@ -20,12 +20,12 @@ CTA = {
 ABOUT = {
     "title": "Una periodista darrere de cada projecte",
     "html": ("<p>Maar Studio Creativo neix de la il·lusió de Mar Fàbregas, periodista de formació. Abans de fundar l'estudi, "
-             "va treballar en comunicació i màrqueting per a empreses hoteleres de luxe i per a la restauració de l'illa: coneix el sector des de dins, "
-             "amb les seves temporades, els seus clients i el seu ritme.</p>"
+             "va treballar als departaments de màrqueting d'hotels de luxe, com el St. Regis Mardavall Mallorca Resort, i per a marques com Puro Group. "
+             "Coneix el sector des de dins: com es decideix, com es reserva i què necessita cada temporada.</p>"
              "<p>Aquesta mirada de periodista és la base de l'estudi: trobar la història de cada negoci i explicar-la bé, "
              "en el canal adequat i en l'idioma de cada client. Per això treballam amb una agenda limitada "
              "i ens implicam en tot el que necessita cada projecte, des que algú descobreix el restaurant o l'hotel fins que reserva i hi torna.</p>"),
-    "schema": "Periodista especialitzada en màrqueting per a la restauració i l'hoteleria. Ha treballat en comunicació i màrqueting per a empreses hoteleres de luxe i per a la restauració de Mallorca.",
+    "schema": "Periodista i fundadora de Maar Studio Creativo, agència de màrqueting per a restaurants i hotels a Mallorca. Abans va treballar als departaments de màrqueting d'hotels de luxe, com el St. Regis Mardavall Mallorca Resort, i per a marques com Puro Group.",
 }
 
 CASES = {
@@ -503,3 +503,28 @@ CASE_STORY = {
 }
 for _k, _v in CASE_STORY.items():
     CASES[_k].update(_v)
+
+
+# ---------------- Página «Sobre Mar» ----------------
+ABOUT_PAGE = {
+ "title": "Mar Fàbregas, periodista i fundadora de Maar Studio Creativo",
+ "description": "Mar Fàbregas és periodista i fundadora de Maar Studio Creativo, agència de màrqueting per a restaurants i hotels a Mallorca. Abans va treballar en màrqueting d'hotels de luxe com el St. Regis Mardavall.",
+ "h1": "Mar Fàbregas",
+ "crumb": "Sobre la Mar",
+ "eyebrow": "Sobre la Mar",
+ "lead": "Periodista i fundadora de Maar Studio Creativo, una agència de màrqueting per a restaurants i hotels a Mallorca.",
+ "sections": [
+  [
+   "D'on vinc",
+   "<p>Abans de fundar l'agència vaig treballar als departaments de màrqueting d'hotels de luxe, com el St. Regis Mardavall Mallorca Resort, i per a marques com Puro Group. Per això conec el sector des de dins: com es decideix, com es reserva i què necessita cada temporada.</p>"
+  ],
+  [
+   "Mirada de periodista",
+   "<p>Som periodista de formació, i això es nota en la manera com treball. Cerc la història de cada restaurant i de cada hotel, i l'explic bé, en el canal adequat i en l'idioma de cada client.</p>"
+  ],
+  [
+   "Maar Studio Creativo",
+   "<p>Maar Studio Creativo és una agència de màrqueting per a restaurants i hotels a Mallorca. Portam les xarxes socials, cream contingut propi de foto i vídeo, i gestionam campanyes a Meta Ads, butlletins i SEO local per a restaurants, hotels i agroturismes de l'illa. Hem treballat amb <a href=\"/proyectos/mallorca-restaurant-week/\">Mallorca Restaurant Week</a>, <a href=\"/proyectos/kno-ma/\">Kno-ma</a>, <a href=\"/proyectos/izakaya/\">Izakaya</a>, <a href=\"/proyectos/capitan-hook/\">Capitan Hook</a>, <a href=\"/proyectos/burc/\">Burc</a> i <a href=\"/proyectos/the-battle-of-stars/\">The Battle of Stars</a>.</p><p>Som el teu equip de màrqueting extern: estratègia, contingut i resultats, des de Mallorca.</p>"
+  ]
+ ]
+}
