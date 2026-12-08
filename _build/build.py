@@ -91,6 +91,7 @@ def org_schema():
         "logo": SITE["url"] + "/assets/img/logo-maar-studio.png",
         "image": SITE["url"] + "/assets/img/mar-fabregas-maar-studio-1600.webp",
         "description": C.HOME["description"],
+        "slogan": C.HOME.get("slogan", C.HOME["h1_html"]),
         "telephone": SITE["phone"],
         "email": SITE["email"],
         "address": {"@type": "PostalAddress", **({"addressLocality": SITE["locality"], "postalCode": SITE["postal_code"]} if SITE.get("locality") else {"addressLocality": "Mallorca"}),
@@ -856,7 +857,10 @@ def build_llms():
     for k in C.PROJECTS["order"]:
         c = C.CASES[k]
         lines.append(f"- [{c['name']}]({SITE['url']}/proyectos/{k}/): {c['tagline']}")
-    lines += [f"- [Contacto]({SITE['url']}/contacto/): formulario, cita y WhatsApp", "", "## Datos clave", ""]
+    lines.append(f"- [Contacto]({SITE['url']}/contacto/): formulario, cita y WhatsApp")
+    if C.BLOG["posts"]:
+        lines += ["", "## Blog", ""] + [f"- [{p['h1']}]({SITE['url']}{p['path']}): {p['description']}" for p in C.BLOG["posts"]]
+    lines += ["", "## Datos clave", ""]
     lines += [f"- {x}" for x in C.LLMS_FACTS]
     lines += ["", "## Otros idiomas", "",
               f"- English (en-GB): {SITE['url']}/en/",

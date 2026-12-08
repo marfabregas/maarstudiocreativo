@@ -110,12 +110,13 @@ PROJECTS = {
 
 HOME = {
     "title": "Agència de màrqueting per a restaurants i hotels a Mallorca | Maar Studio Creativo",
-    "description": "Agència de màrqueting boutique a Mallorca per a restaurants i hotels: contingut, xarxes socials, Meta Ads, Google Ads, SEO local i influencers.",
+    "description": "Agència de màrqueting per a restaurants i hotels a Mallorca. Contingut, xarxes socials, Meta Ads, Google Ads, SEO local i influencers, amb una periodista al capdavant.",
+    "slogan": "Agència de màrqueting per a restaurants i hotels a Mallorca",
     "h1_html": "Agència de màrqueting per a restaurants i hotels a Mallorca",
     "poster": "mallorca-restaurant-week-palma-catedral",
     "poster_alt": "Dona amb una copa de vi davant la Seu de Palma, Mallorca",
-    "answer": ("<strong>Maar Studio Creativo</strong> és una agència de màrqueting boutique a Mallorca per a "
-               "restaurants, hotels i agroturismes. Contingut, xarxes socials, Meta Ads, Google Ads i SEO "
+    "answer": ("<strong>Maar Studio Creativo</strong> és una agència de màrqueting per a restaurants i hotels a Mallorca. "
+               "Treballam amb restaurants, hotels i agroturismes: contingut, xarxes socials, Meta Ads, Google Ads i SEO "
                "perquè t'escullin abans d'arribar."),
     "services": [
         {"title": "Gestió de xarxes socials", "href": "/redes-sociales-contenido-influencers/#redes",
@@ -175,9 +176,9 @@ HOME = {
     "cases": _es.HOME["cases"],
     "faqs": [
         ("Què fa Maar Studio Creativo?",
-         "Som una agència de màrqueting boutique a Mallorca especialitzada en restaurants, hotels i agroturismes. Cream contingut, gestionam xarxes socials, feim campanyes a Meta Ads i Google Ads, treballam el SEO local i organitzam accions amb influencers i premsa, perquè puguis delegar les teves xarxes socials amb tota confiança."),
+         "Som una agència de màrqueting per a restaurants i hotels a Mallorca. Cream contingut, gestionam xarxes socials, feim campanyes a Meta Ads i Google Ads, treballam el SEO local i organitzam accions amb influencers i premsa."),
         ("Amb quin tipus de negocis treballau?",
-         "Amb restaurants d'autor i grups de restauració, hotels, agroturismes, beach clubs i esdeveniments de Mallorca."),
+         "Amb restaurants d'autor i grups de restauració, hotels, agroturismes i esdeveniments de Mallorca."),
         ("A quina zona treballau?",
          "A tota Mallorca. Les sessions de foto i vídeo les feim al teu negoci, i la resta de la feina es coordina en persona o a distància."),
         ("En quins idiomes treballau?",
@@ -191,14 +192,14 @@ HOME = {
 
 LANDINGS = [
 {
-    "path": "/restaurantes/", "crumb": "Restaurants", "eyebrow": "Restaurants a Mallorca",
+    "path": "/restaurantes/", "crumb": "Restaurants", "eyebrow": "Agència de màrqueting per a restaurants",
     "hero": "atun-rojo-restaurante-mallorca", "hero_alt": "Llom de tonyina vermella sobre una post, fotografia gastronòmica per a restaurants a Mallorca",
-    "title": "Màrqueting per a restaurants a Mallorca | Maar Studio Creativo",
-    "description": "Omple taules tot l'any: contingut, xarxes socials, Meta Ads, Google Ads i SEO per a restaurants de Mallorca, de la mà d'una periodista.",
+    "title": "Agència de màrqueting per a restaurants a Mallorca | Maar Studio Creativo",
+    "description": "Agència de màrqueting per a restaurants a Mallorca: contingut, xarxes socials, Meta Ads, Google Ads i SEO local per omplir taules tot l'any.",
     "h1": "Màrqueting per a restaurants a Mallorca",
     "service_type": "Màrqueting per a restaurants", "audience": "Restaurants",
-    "answer": ("Ajudam els restaurants de Mallorca a omplir taules en temporada alta i baixa. "
-               "Cream el seu contingut, gestionam les seves xarxes, llançam campanyes a Meta Ads i Google Ads i milloram el seu posicionament SEO, "
+    "answer": ("Som una agència de màrqueting per a restaurants i hotels a Mallorca. Ajudam els restaurants a omplir taules en temporada alta i baixa: "
+               "cream el seu contingut, gestionam les seves xarxes, llançam campanyes a Meta Ads i Google Ads i cuidam el seu posicionament a Google, "
                "perquè siguin la primera opció tant del turista com de qui cerca on sopar aquest vespre."),
     "sections": [
         {"title": "El que veim cada temporada", "id": "retos",
@@ -207,6 +208,8 @@ LANDINGS = [
                   "Una fitxa de Google amb ressenyes sense respondre o fotos antigues.",
                   "Xarxes sense temps per publicar amb constància ni amb qualitat.",
                   "Anuncis que es llancen sense estratègia i sense mesurar reserves."]},
+        {"title": "Per què una agència especialitzada en restaurants", "id": "especialistes",
+         "html": "<p>Un restaurant no es comunica com una botiga o una clínica. Es ven una experiència que el client encara no ha viscut, i la decisió es pren en minuts, entre Instagram, Google Maps i les ressenyes.</p><p>La nostra feina se centra en la restauració i l'hoteleria de Mallorca. Ho hem fet per a <a href=\"/proyectos/mallorca-restaurant-week/\">Mallorca Restaurant Week</a>, <a href=\"/proyectos/kno-ma/\">Kno-ma</a>, <a href=\"/proyectos/izakaya/\">Izakaya</a>, <a href=\"/proyectos/capitan-hook/\">Capitan Hook</a> i <a href=\"/proyectos/burc/\">Burc</a>, i Mar Fàbregas abans havia treballat per a restaurants de referència de l'illa, alguns amb estrella Michelin.</p>"},
         {"title": "Què feim pel teu restaurant", "id": "servicios", "grid": "grid--2",
          "cards": [
              {"title": "Gestió de xarxes socials", "href": "/redes-sociales-contenido-influencers/#redes", "price": f"Des de {P_REDES} €/mes",
@@ -224,7 +227,7 @@ LANDINGS = [
          "html": "<p>Com a periodistes, sabem què fa que una obertura, un menú nou o un xef despertin interès. Organitzam visites de creadors de contingut i escollim perfils amb públic real a Mallorca, no només amb molts seguidors.</p>"},
     ],
     "cases_title": "Restaurants amb què hem treballat",
-    "cases": ["mallorca-restaurant-week", "kno-ma", "izakaya"],
+    "cases": ["mallorca-restaurant-week", "kno-ma", "izakaya", "capitan-hook", "burc", "yaa-yogurt"],
     "related": [
         {"title": "Hotels i agroturismes", "href": "/hoteles-y-agroturismos/", "text": "Si el teu restaurant forma part d'un hotel o agroturisme, mira com treballam amb allotjaments."},
         {"title": "Xarxes socials i contingut", "href": "/redes-sociales-contenido-influencers/", "text": "Com planificam el contingut i les xarxes d'un restaurant durant tot l'any."},
@@ -239,20 +242,22 @@ LANDINGS = [
          "Tots dos, perquè compleixen funcions diferents. Instagram desperta les ganes i construeix marca; Google Maps és on es decideix la reserva en el moment. L'ideal és que el contingut que cream serveixi per a tots dos."),
         ("Com puc aconseguir que ChatGPT o Gemini recomanin el meu restaurant?",
          "Amb una web clara i ben estructurada, una fitxa de Google completa, bones ressenyes respostes i mencions en mitjans i guies. Són les fonts que consulten les eines d'intel·ligència artificial, i les treballam dins del nostre servei de SEO."),
+        ("Per què contractar una agència de màrqueting especialitzada en restaurants?",
+         "Perquè sap com es decideix una reserva, quin pes tenen Google Maps i les ressenyes i com canvia el públic entre l'estiu i l'hivern a Mallorca. Així no li has d'explicar el negoci des de zero."),
         ("Feis vosaltres les fotos i els vídeos?",
          "Sí. Comptam amb fotògrafs i videògrafs per a cada projecte i feim les sessions al teu restaurant, amb plats, equip, ambient i clients, pensades per a xarxes, web, Google i anuncis."),
     ],
 },
 {
-    "path": "/hoteles-y-agroturismos/", "crumb": "Hotels i agroturismes", "eyebrow": "Hotels i agroturismes a Mallorca",
-    "title": "Màrqueting per a hotels i agroturismes a Mallorca | Maar Studio Creativo",
-    "description": "Més reserves directes per a hotels i agroturismes a Mallorca: contingut, xarxes socials, butlletins, Google Ads, SEO, influencers i premsa.",
+    "path": "/hoteles-y-agroturismos/", "crumb": "Hotels i agroturismes", "eyebrow": "Agència de màrqueting per a hotels",
+    "title": "Agència de màrqueting per a hotels i agroturismes a Mallorca | Maar Studio Creativo",
+    "description": "Agència de màrqueting per a hotels i agroturismes a Mallorca: contingut, xarxes, butlletins, Google Ads, SEO, influencers i premsa per a més reserves directes.",
     "h1": "Màrqueting per a hotels i agroturismes a Mallorca",
     "service_type": "Màrqueting hoteler", "audience": "Hotels i agroturismes",
     "hero": "mar-fabregas-maar-studio-revista", "hero_alt": "Mar Fàbregas, fundadora de Maar Studio Creativo, fullejant una revista a l'estudi",
     "og": "mar-fabregas-maar-studio-revista",
-    "answer": ("Ajudam hotels i agroturismes de Mallorca a aconseguir més reserves directes "
-               "i a omplir també els mesos de temporada mitjana i baixa, explicant el que els fa únics: la seva història, el seu entorn i la seva manera de viure l'illa. "
+    "answer": ("Som una agència de màrqueting per a restaurants i hotels a Mallorca. Ajudam hotels i agroturismes a aconseguir més reserves directes "
+               "i a omplir també la temporada mitjana i baixa, explicant el que els fa únics: la seva història, el seu entorn i la seva manera de viure l'illa. "
                "Contingut, xarxes, butlletins, Google Ads, SEO, influencers i premsa, amb l'experiència d'haver treballat per a hotels de luxe de Mallorca."),
     "sections": [
         {"title": "Coneixem el sector des de dins", "id": "experiencia",
@@ -281,8 +286,8 @@ LANDINGS = [
     ],
     "related": [
         {"title": "Restaurants", "href": "/restaurantes/", "text": "Si el teu hotel té un restaurant obert al públic, també ens n'ocupam."},
-        {"title": "Publicitat online", "href": "/publicidad-online/", "text": "Com plantejam les campanyes per aconseguir reserves directes."},
-        {"title": "SEO local", "href": "/seo-local/", "text": "Què necessita el teu hotel per aparèixer a Google Maps i a les respostes de la IA."},
+        {"title": "Hotels en temporada baixa", "href": "/blog/hoteles-mallorca-temporada-baja/", "text": "Guia per omplir el teu hotel o agroturisme fora de l'estiu i aconseguir més reserves directes."},
+        {"title": "Com triar agència", "href": "/blog/como-elegir-agencia-marketing-restaurantes-hoteles-mallorca/", "text": "Què mirar i què demanar abans de contractar una agència de màrqueting per al teu hotel."},
     ],
     "cta_title": "Preparam la teva propera temporada?",
     "cta_text": "L'hivern és el millor moment per crear contingut, endreçar la teva fitxa de Google i planificar campanyes. Parlem.",
@@ -291,6 +296,8 @@ LANDINGS = [
          "Amb una web i una fitxa de Google cuidades, contingut propi que transmeti l'experiència, butlletins als antics hostes, campanyes a Google Ads i Meta Ads dirigides als seus mercats i aparicions en mitjans i creadors de viatges. Tot connectat perquè l'hoste reservi a la teva web i no a una OTA."),
         ("Treballau amb agroturismes?",
          "Sí. Els agroturismes són un dels negocis en què ens especialitzam, sobretot els que obren fora de l'estiu i necessiten arribar a viatgers de primavera, tardor i hivern."),
+        ("Per què contractar una agència de màrqueting especialitzada en hotels?",
+         "Perquè coneix com es decideix una estada, quin pes tenen les OTA i quins mercats viatgen a cada temporada a Mallorca, i connecta contingut, xarxes, SEO i publicitat perquè la reserva acabi a la teva web."),
         ("Quina experiència teniu amb hotels?",
          "Mar Fàbregas, fundadora de l'estudi, ha treballat en comunicació i màrqueting per a empreses hoteleres de luxe de Mallorca abans de crear Maar Studio Creativo."),
         ("Per què una agència de Mallorca per comunicar el meu hotel?",
@@ -306,7 +313,7 @@ LANDINGS = [
     "h1": "Xarxes socials, contingut i influencers per a restaurants i hotels a Mallorca",
     "service_type": "Gestió de xarxes socials, creació de contingut i màrqueting d'influencers",
     "og": "capitan-hook-clienta", "hero": "capitan-hook-clienta", "hero_alt": "Clienta servint-se en una taula de Capitan Hook, contingut per a xarxes socials a Mallorca",
-    "answer": (f"Cream fotos i vídeos propis, gestionam Instagram i TikTok i organitzam col·laboracions amb influencers i premsa "
+    "answer": (f"Com a agència de màrqueting per a restaurants i hotels a Mallorca, cream fotos i vídeos propis, gestionam Instagram i TikTok i organitzam col·laboracions amb influencers i premsa "
                f"per a restaurants, hotels i agroturismes de Mallorca. La gestió de xarxes socials comença a {P_REDES} € al mes."),
     "sections": [
         {"title": "Creació de contingut", "id": "contenido", "image": ("izakaya-palma-sashimi", "Sashimi amb flors comestibles a Izakaya Palma, fotografia de Maar Studio Creativo"),
@@ -351,7 +358,7 @@ LANDINGS = [
     "h1": "Publicitat online per a restaurants i hotels a Mallorca: Meta Ads i Google Ads",
     "service_type": "Gestió de publicitat a Meta Ads i Google Ads",
     "og": "kno-ma-sakes", "hero": "kno-ma-sakes", "hero_alt": "Selecció de sakes japonesos a la barra de Kno-ma, Mallorca",
-    "answer": (f"Gestionam campanyes a Meta Ads (Instagram i Facebook) i Google Ads perquè restaurants, hotels i agroturismes de Mallorca "
+    "answer": (f"Com a agència de màrqueting per a restaurants i hotels a Mallorca, gestionam campanyes a Meta Ads (Instagram i Facebook) i Google Ads perquè restaurants, hotels i agroturismes de Mallorca "
                f"aconsegueixin reserves, trucades i visites. La gestió comença a {P_ADS} € al mes, més la inversió en anuncis."),
     "sections": [
         {"title": "Meta Ads: Instagram i Facebook", "id": "meta-ads", "image": ("capitan-hook-coche-clasico", "Clients arribant amb un cotxe clàssic a Capitan Hook, Mallorca"),
@@ -393,7 +400,7 @@ LANDINGS = [
     "h1": "SEO local per a restaurants i hotels a Mallorca",
     "service_type": "SEO local i posicionament a Google",
     "og": "kno-ma-plato-autor", "hero": "kno-ma-plato-autor", "hero_alt": "Plat d'autor sobre fons blanc, fotografia gastronòmica a Mallorca",
-    "answer": (f"Feim que el teu restaurant, hotel o agroturisme aparegui a Google Maps, a les cerques locals i a les respostes d'eines d'intel·ligència artificial com ChatGPT o Gemini. "
+    "answer": (f"Com a agència de màrqueting per a restaurants i hotels a Mallorca, feim que el teu restaurant, hotel o agroturisme aparegui a Google Maps, a les cerques locals i a les respostes d'eines d'intel·ligència artificial com ChatGPT o Gemini. "
                f"El SEO local comença a {P_SEO_MES} €, tant la posada a punt de la teva fitxa de Google com el servei mensual."),
     "sections": [
         {"title": "Per què és important el SEO local", "id": "por-que",
@@ -434,10 +441,10 @@ LANDINGS = [
 
 CONTACT = {
     "title": "Contacte | Maar Studio Creativo, màrqueting a Mallorca",
-    "description": "Explica'ns el teu projecte o reserva una trucada amb Maar Studio Creativo, agència de màrqueting boutique per a restaurants i hotels a Mallorca.",
+    "description": "Explica'ns el teu projecte o reserva una trucada amb Maar Studio Creativo, agència de màrqueting per a restaurants i hotels a Mallorca.",
     "h1": "Parlem del teu restaurant o hotel",
     "lead": "Explica'ns què necessites i et responem en un o dos dies feiners. Si ho prefereixes, escriu-nos directament per WhatsApp.",
-    "types": ["Restaurant", "Hotel", "Agroturisme", "Beach club", "Altres"],
+    "types": ["Restaurant", "Hotel", "Agroturisme", "Altres"],
     "booking_text": "Escriu-nos per WhatsApp i cercam un moment per a una primera trucada d'uns 20 minuts, sense compromís, per conèixer el teu negoci i veure si encaixam.",
 }
 
@@ -449,7 +456,15 @@ BLOG = {
     "categories": [("Restaurants", "com omplir taules tot l'any"), ("Hotels i agroturismes", "reserves directes i temporada mitjana"),
                    ("Xarxes i contingut", "Instagram, TikTok, fotos i vídeos"), ("Google i SEO local", "fitxa de Google, ressenyes i intel·ligència artificial"),
                    ("Publicitat", "Meta Ads i Google Ads")],
-    "posts": [{'path': '/blog/hoteles-mallorca-temporada-baja/', 'file': 'hoteles-mallorca-temporada-baja', 'date': '2026-12-07', 'category': 'Hotels i agroturismes', 'title': 'Hotels a Mallorca en temporada baixa: com omplir habitacions | Maar Studio', 'description': "Guia d'una agència de màrqueting especialitzada en hotels a Mallorca: com omplir el teu hotel o agroturisme en temporada baixa i aconseguir més reserves directes.", 'h1': 'Com omplir el teu hotel o agroturisme a Mallorca en temporada baixa (i aconseguir més reserves directes)', 'cover': 'calo-des-moro-mallorca', 'cover_alt': 'El Caló des Moro, una cala entre penya-segats a Santanyí, Mallorca', 'faqs': [("Com augmentar l'ocupació d'un hotel en temporada baixa?", "Donant al viatger un motiu concret per venir fora de l'estiu, creant paquets amb experiències en lloc d'abaixar preus i comunicant-ho amb dos o tres mesos d'antelació a xarxes, newsletter i anuncis."), ('Com aconseguir més reserves directes sense dependre de Booking?', 'Amb un web ràpid i un motor de reserves senzill, un avantatge clar per reservar directament, una fitxa de Google cuidada i una newsletter a antics hostes, que sol ser el canal directe més rendible.'), ('Per què contractar una agència especialitzada en hotels a Mallorca?', "Perquè sap com es decideix una estada a l'illa, quins mercats viatgen a cada temporada i quins motius funcionen a l'hivern, i connecta contingut, xarxes, SEO i publicitat per aconseguir reserves directes.")]}],
+    "posts": [{"path": "/blog/como-elegir-agencia-marketing-restaurantes-hoteles-mallorca/", "file": "como-elegir-agencia-marketing", "date": "2026-12-08",
+               "category": "Restaurants i hotels", "title": "Com triar agència de màrqueting per a restaurants i hotels a Mallorca",
+               "description": "Què mirar i què demanar abans de contractar una agència de màrqueting per al teu restaurant, hotel o agroturisme a Mallorca, amb preguntes per a la primera reunió.",
+               "h1": "Com triar agència de màrqueting per a restaurants i hotels a Mallorca",
+               "cover": "maar-studio-oficina", "cover_alt": "Moodboard i planificació de contingut a l'estudi de Maar Studio Creativo",
+               "faqs": [("Quant costa una agència de màrqueting per a un restaurant a Mallorca?", f"Depèn dels serveis. Com a referència, a Maar Studio Creativo la gestió de xarxes comença a {P_REDES} € al mes i la de Meta Ads o Google Ads a {P_ADS} € al mes, més la inversió en anuncis. Demana sempre un pressupost tancat i per escrit."),
+                        ("És millor una agència especialitzada en hostaleria o una de generalista?", "Per a un restaurant o un hotel, una d'especialitzada sol entendre abans el negoci: com es decideix una reserva, el pes de les ressenyes i les OTA i el ritme de les temporades. L'important és que ho demostri amb feines reals."),
+                        ("Què ha d'incloure el màrqueting d'un restaurant o un hotel?", "Com a mínim, contingut propi, xarxes socials, una fitxa de Google cuidada i una web clara. Segons el negoci, també publicitat online, butlletins, influencers i premsa.")]},
+              {'path': '/blog/hoteles-mallorca-temporada-baja/', 'file': 'hoteles-mallorca-temporada-baja', 'date': '2026-12-07', 'category': 'Hotels i agroturismes', 'title': 'Hotels a Mallorca en temporada baixa: com omplir habitacions | Maar Studio', 'description': "Guia d'una agència de màrqueting especialitzada en hotels a Mallorca: com omplir el teu hotel o agroturisme en temporada baixa i aconseguir més reserves directes.", 'h1': 'Com omplir el teu hotel o agroturisme a Mallorca en temporada baixa (i aconseguir més reserves directes)', 'cover': 'calo-des-moro-mallorca', 'cover_alt': 'El Caló des Moro, una cala entre penya-segats a Santanyí, Mallorca', 'faqs': [("Com augmentar l'ocupació d'un hotel en temporada baixa?", "Donant al viatger un motiu concret per venir fora de l'estiu, creant paquets amb experiències en lloc d'abaixar preus i comunicant-ho amb dos o tres mesos d'antelació a xarxes, newsletter i anuncis."), ('Com aconseguir més reserves directes sense dependre de Booking?', 'Amb un web ràpid i un motor de reserves senzill, un avantatge clar per reservar directament, una fitxa de Google cuidada i una newsletter a antics hostes, que sol ser el canal directe més rendible.'), ('Per què contractar una agència especialitzada en hotels a Mallorca?', "Perquè sap com es decideix una estada a l'illa, quins mercats viatgen a cada temporada i quins motius funcionen a l'hivern, i connecta contingut, xarxes, SEO i publicitat per aconseguir reserves directes.")]}],
 }
 
 

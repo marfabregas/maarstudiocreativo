@@ -110,12 +110,13 @@ PROJECTS = {
 
 HOME = {
     "title": "Marketing agency for restaurants and hotels in Mallorca | Maar Studio Creativo",
-    "description": "Boutique marketing agency in Mallorca for restaurants and hotels: content, social media, Meta Ads, Google Ads, local SEO and influencers.",
+    "description": "Marketing agency for restaurants and hotels in Mallorca. Content, social media, Meta Ads, Google Ads, local SEO and influencers, led by a journalist.",
+    "slogan": "Marketing agency for restaurants and hotels in Mallorca",
     "h1_html": "Marketing agency for restaurants and hotels in Mallorca",
     "poster": "mallorca-restaurant-week-palma-catedral",
     "poster_alt": "Woman with a glass of wine facing Palma Cathedral, Mallorca",
-    "answer": ("<strong>Maar Studio Creativo</strong> is a boutique marketing agency in Mallorca for "
-               "restaurants, hotels and agroturismos. Content, social media, Meta Ads, Google Ads and SEO "
+    "answer": ("<strong>Maar Studio Creativo</strong> is a marketing agency for restaurants and hotels in Mallorca. "
+               "We work with restaurants, hotels and agroturismos: content, social media, Meta Ads, Google Ads and SEO "
                "that make guests choose you before they arrive."),
     "services": [
         {"title": "Social media management", "href": "/redes-sociales-contenido-influencers/#redes",
@@ -175,9 +176,9 @@ HOME = {
     "cases": _es.HOME["cases"],
     "faqs": [
         ("What does Maar Studio Creativo do?",
-         "We are a boutique marketing agency in Mallorca specialising in restaurants, hotels and agroturismos. We create content, manage social media, run Meta Ads and Google Ads campaigns, work on local SEO and organise influencer and press activity, so you can hand over your social media and stop worrying about it."),
+         "We are a marketing agency for restaurants and hotels in Mallorca. We create content, manage social media, run Meta Ads and Google Ads campaigns, work on local SEO and organise influencer and press activity."),
         ("What kinds of businesses do you work with?",
-         "Chef-led restaurants and restaurant groups, hotels, agroturismos, beach clubs and events in Mallorca."),
+         "Chef-led restaurants and restaurant groups, hotels, agroturismos and events in Mallorca."),
         ("Which areas do you cover?",
          "The whole of Mallorca. Photo and video shoots take place at your venue, and the rest of the work is coordinated in person or remotely."),
         ("Which languages do you work in?",
@@ -191,14 +192,14 @@ HOME = {
 
 LANDINGS = [
 {
-    "path": "/restaurantes/", "crumb": "Restaurants", "eyebrow": "Restaurants in Mallorca",
+    "path": "/restaurantes/", "crumb": "Restaurants", "eyebrow": "Marketing agency for restaurants",
     "hero": "atun-rojo-restaurante-mallorca", "hero_alt": "Bluefin tuna loin on a board, food photography for restaurants in Mallorca",
-    "title": "Restaurant marketing in Mallorca | Maar Studio Creativo",
-    "description": "Fill tables all year round: content, social media, Meta Ads, Google Ads and SEO for restaurants in Mallorca, led by a journalist.",
+    "title": "Marketing agency for restaurants in Mallorca | Maar Studio Creativo",
+    "description": "Marketing agency for restaurants in Mallorca: content, social media, Meta Ads, Google Ads and local SEO to fill tables all year round.",
     "h1": "Restaurant marketing in Mallorca",
     "service_type": "Restaurant marketing", "audience": "Restaurants",
-    "answer": ("We help restaurants in Mallorca fill tables in high and low season. "
-               "We create their content, manage their social media, run Meta Ads and Google Ads campaigns and improve their SEO ranking, "
+    "answer": ("We are a marketing agency for restaurants and hotels in Mallorca. We help restaurants fill tables in high and low season: "
+               "we create their content, manage their social media, run Meta Ads and Google Ads campaigns and look after how they show up on Google, "
                "so they become the first choice both for visitors and for anyone looking for somewhere to eat tonight."),
     "sections": [
         {"title": "What we see every season", "id": "retos",
@@ -207,6 +208,8 @@ LANDINGS = [
                   "A Google profile with unanswered reviews or old photos.",
                   "No time to post regularly, or to a high standard.",
                   "Ads launched without a strategy and without tracking bookings."]},
+        {"title": "Why a marketing agency that specialises in restaurants", "id": "specialists",
+         "html": "<p>A restaurant isn't marketed like a shop or a clinic. You're selling an experience the customer hasn't had yet, and the decision is made in minutes, between Instagram, Google Maps and the reviews.</p><p>Our work is focused on restaurants and hotels in Mallorca. We've done it for <a href=\"/proyectos/mallorca-restaurant-week/\">Mallorca Restaurant Week</a>, <a href=\"/proyectos/kno-ma/\">Kno-ma</a>, <a href=\"/proyectos/izakaya/\">Izakaya</a>, <a href=\"/proyectos/capitan-hook/\">Capitan Hook</a> and <a href=\"/proyectos/burc/\">Burc</a>, and before that Mar Fàbregas worked for some of the island's leading restaurants, including Michelin-starred ones.</p>"},
         {"title": "What we do for your restaurant", "id": "servicios", "grid": "grid--2",
          "cards": [
              {"title": "Social media management", "href": "/redes-sociales-contenido-influencers/#redes", "price": f"From €{P_REDES}/month",
@@ -224,7 +227,7 @@ LANDINGS = [
          "html": "<p>As journalists, we know what makes an opening, a new menu or a new chef worth talking about. We organise visits from content creators and choose profiles with a genuine audience in Mallorca, not just a large following.</p>"},
     ],
     "cases_title": "Restaurants we have worked with",
-    "cases": ["mallorca-restaurant-week", "kno-ma", "izakaya"],
+    "cases": ["mallorca-restaurant-week", "kno-ma", "izakaya", "capitan-hook", "burc", "yaa-yogurt"],
     "related": [
         {"title": "Hotels and agroturismos", "href": "/hoteles-y-agroturismos/", "text": "If your restaurant is part of a hotel or agroturismo, see how we work with places to stay."},
         {"title": "Social media and content", "href": "/redes-sociales-contenido-influencers/", "text": "How we plan a restaurant's content and social media throughout the year."},
@@ -239,19 +242,21 @@ LANDINGS = [
          "Both, because they do different jobs. Instagram builds desire and brand; Google Maps is where the booking is decided in the moment. Ideally, the content we create works for both."),
         ("How can I get ChatGPT or Gemini to recommend my restaurant?",
          "With a clear, well-structured website, a complete Google profile, good reviews that have been answered, and mentions in the media and in guides. These are the sources AI tools rely on, and we work on them as part of our SEO service."),
+        ("Why hire a marketing agency that specialises in restaurants?",
+         "Because it already knows how a booking is decided, how much Google Maps and reviews matter, and how your customers change between summer and winter in Mallorca. You don't have to explain your business from scratch."),
         ("Do you take the photos and videos yourselves?",
          "Yes. We have photographers and videographers for every project and shoot at your restaurant (dishes, team, atmosphere and guests), with content designed for social media, your website, Google and ads."),
     ],
 },
 {
-    "path": "/hoteles-y-agroturismos/", "crumb": "Hotels and agroturismos", "eyebrow": "Hotels and agroturismos in Mallorca",
-    "title": "Hotel and agroturismo marketing in Mallorca | Maar Studio Creativo",
-    "description": "More direct bookings for hotels and agroturismos in Mallorca: content, social media, newsletters, Google Ads, SEO, influencers and press.",
+    "path": "/hoteles-y-agroturismos/", "crumb": "Hotels and agroturismos", "eyebrow": "Marketing agency for hotels",
+    "title": "Marketing agency for hotels and agroturismos in Mallorca | Maar Studio Creativo",
+    "description": "Marketing agency for hotels and agroturismos in Mallorca: content, social media, newsletters, Google Ads, SEO, influencers and press for more direct bookings.",
     "h1": "Marketing for hotels and agroturismos in Mallorca",
     "service_type": "Hotel marketing", "audience": "Hotels and agroturismos",
     "hero": "mar-fabregas-maar-studio-revista", "hero_alt": "Mar Fàbregas, founder of Maar Studio Creativo, looking through a magazine in the studio",
     "og": "mar-fabregas-maar-studio-revista",
-    "answer": ("We help hotels and agroturismos (rural estate hotels) in Mallorca win more direct bookings "
+    "answer": ("We are a marketing agency for restaurants and hotels in Mallorca. We help hotels and agroturismos (rural estate hotels) win more direct bookings "
                "and fill the shoulder and low-season months too, by telling the story of what makes them unique: their history, their setting and their way of life on the island. "
                "Content, social media, newsletters, Google Ads, SEO, influencers and press, backed by experience working for luxury hotels in Mallorca."),
     "sections": [
@@ -281,8 +286,8 @@ LANDINGS = [
     ],
     "related": [
         {"title": "Restaurants", "href": "/restaurantes/", "text": "If your hotel has a restaurant open to the public, we can look after it too."},
-        {"title": "Online advertising", "href": "/publicidad-online/", "text": "How we plan campaigns to win direct bookings."},
-        {"title": "Local SEO", "href": "/seo-local/", "text": "What your hotel needs to appear on Google Maps and in AI answers."},
+        {"title": "Hotels in the low season", "href": "/blog/hoteles-mallorca-temporada-baja/", "text": "A guide to filling your hotel or agroturismo outside the summer and getting more direct bookings."},
+        {"title": "Choosing an agency", "href": "/blog/como-elegir-agencia-marketing-restaurantes-hoteles-mallorca/", "text": "What to look for and what to ask before hiring a marketing agency for your hotel."},
     ],
     "cta_title": "Shall we get your next season ready?",
     "cta_text": "Winter is the perfect time to shoot content, tidy up your Google profile and plan your campaigns. Let's talk.",
@@ -291,6 +296,8 @@ LANDINGS = [
          "With a well-kept website and Google profile, original content that conveys the experience, newsletters to past guests, Google Ads and Meta Ads campaigns aimed at its markets, and coverage from travel media and creators. All joined up so guests book on your website rather than through an OTA."),
         ("Do you work with agroturismos?",
          "Yes. Agroturismos are one of the businesses we specialise in, especially those that open outside the summer and need to reach travellers in spring, autumn and winter."),
+        ("Why hire a marketing agency that specialises in hotels?",
+         "Because it knows how guests choose a stay, how much the OTAs weigh and which markets travel in each season in Mallorca, and it connects content, social media, SEO and advertising so the booking ends up on your website."),
         ("What experience do you have with hotels?",
          "Mar Fàbregas, the studio's founder, worked in communication and marketing for luxury hotel groups in Mallorca before creating Maar Studio Creativo."),
         ("Why choose a Mallorca-based agency to market my hotel?",
@@ -306,7 +313,7 @@ LANDINGS = [
     "h1": "Social media, content and influencers for restaurants and hotels in Mallorca",
     "service_type": "Social media management, content creation and influencer marketing",
     "og": "capitan-hook-clienta", "hero": "capitan-hook-clienta", "hero_alt": "Guest helping herself at a table at Capitan Hook, social media content in Mallorca",
-    "answer": (f"We create original photos and videos, manage Instagram and TikTok and organise collaborations with influencers and the press "
+    "answer": (f"As a marketing agency for restaurants and hotels in Mallorca, we create original photos and videos, manage Instagram and TikTok and organise collaborations with influencers and the press "
                f"for restaurants, hotels and agroturismos in Mallorca. Social media management starts at €{P_REDES} a month."),
     "sections": [
         {"title": "Content creation", "id": "contenido", "image": ("izakaya-palma-sashimi", "Sashimi with edible flowers at Izakaya Palma, photographed by Maar Studio Creativo"),
@@ -351,7 +358,7 @@ LANDINGS = [
     "h1": "Online advertising for restaurants and hotels in Mallorca: Meta Ads and Google Ads",
     "service_type": "Meta Ads and Google Ads management",
     "og": "kno-ma-sakes", "hero": "kno-ma-sakes", "hero_alt": "Selection of Japanese sakes at the Kno-ma counter, Mallorca",
-    "answer": (f"We run Meta Ads (Instagram and Facebook) and Google Ads campaigns so that restaurants, hotels and agroturismos in Mallorca "
+    "answer": (f"As a marketing agency for restaurants and hotels in Mallorca, we run Meta Ads (Instagram and Facebook) and Google Ads campaigns so that restaurants, hotels and agroturismos in Mallorca "
                f"get bookings, calls and visits. Management starts at €{P_ADS} a month, plus ad spend."),
     "sections": [
         {"title": "Meta Ads: Instagram and Facebook", "id": "meta-ads", "image": ("capitan-hook-coche-clasico", "Guests arriving in a classic car at Capitan Hook, Mallorca"),
@@ -393,7 +400,7 @@ LANDINGS = [
     "h1": "Local SEO for restaurants and hotels in Mallorca",
     "service_type": "Local SEO and Google ranking",
     "og": "kno-ma-plato-autor", "hero": "kno-ma-plato-autor", "hero_alt": "Signature dish on a white background, food photography in Mallorca",
-    "answer": (f"We help your restaurant, hotel or agroturismo appear on Google Maps, in local searches and in the answers of artificial intelligence tools such as ChatGPT or Gemini. "
+    "answer": (f"As a marketing agency for restaurants and hotels in Mallorca, we help your restaurant, hotel or agroturismo appear on Google Maps, in local searches and in the answers of artificial intelligence tools such as ChatGPT or Gemini. "
                f"Local SEO starts at €{P_SEO_MES}, both for setting up your Google profile and for the monthly service."),
     "sections": [
         {"title": "Why local SEO matters", "id": "por-que",
@@ -434,10 +441,10 @@ LANDINGS = [
 
 CONTACT = {
     "title": "Contact | Maar Studio Creativo, marketing in Mallorca",
-    "description": "Tell us about your project or book a call with Maar Studio Creativo, a boutique marketing agency for restaurants and hotels in Mallorca.",
+    "description": "Tell us about your project or book a call with Maar Studio Creativo, a marketing agency for restaurants and hotels in Mallorca.",
     "h1": "Let's talk about your restaurant or hotel",
     "lead": "Tell us what you need and we'll get back to you within one or two working days. If you prefer, message us directly on WhatsApp.",
-    "types": ["Restaurant", "Hotel", "Agroturismo", "Beach club", "Other"],
+    "types": ["Restaurant", "Hotel", "Agroturismo", "Other"],
     "booking_text": "Drop us a message on WhatsApp and we'll find a time for a quick, no-obligation 20-minute call to get to know your business and see whether we're a good fit.",
 }
 
@@ -449,7 +456,15 @@ BLOG = {
     "categories": [("Restaurants", "how to fill tables all year round"), ("Hotels and agroturismos", "direct bookings and the shoulder season"),
                    ("Social media and content", "Instagram, TikTok, photos and videos"), ("Google and local SEO", "Google profile, reviews and artificial intelligence"),
                    ("Advertising", "Meta Ads and Google Ads")],
-    "posts": [{'path': '/blog/hoteles-mallorca-temporada-baja/', 'file': 'hoteles-mallorca-temporada-baja', 'date': '2026-12-07', 'category': 'Hotels and agroturismos', 'title': 'Hotels in Mallorca in low season: how to fill your rooms | Maar Studio', 'description': 'A guide from a marketing agency specialised in hotels in Mallorca: how to fill your hotel or agroturismo in the low season and get more direct bookings.', 'h1': 'How to fill your hotel or agroturismo in Mallorca in the low season (and get more direct bookings)', 'cover': 'calo-des-moro-mallorca', 'cover_alt': 'Caló des Moro, a cove between cliffs in Santanyí, Mallorca', 'faqs': [('How can a hotel increase occupancy in the low season?', 'By giving travellers a concrete reason to come outside summer, creating packages with experiences instead of cutting prices, and promoting them two or three months ahead on social media, in newsletters and in ads.'), ('How can I get more direct bookings without relying on Booking?', 'With a fast website and a simple booking engine, a clear reason to book direct, a well-kept Google Business Profile and a newsletter to past guests, which is usually the most profitable direct channel.'), ('Why hire a marketing agency specialised in hotels in Mallorca?', 'Because it knows how stays on the island are decided, which markets travel in each season and which reasons work in winter, and it connects content, social media, SEO and advertising to win direct bookings.')]}],
+    "posts": [{"path": "/blog/como-elegir-agencia-marketing-restaurantes-hoteles-mallorca/", "file": "como-elegir-agencia-marketing", "date": "2026-12-08",
+               "category": "Restaurants and hotels", "title": "How to choose a marketing agency for restaurants and hotels in Mallorca",
+               "description": "What to look for and what to ask before hiring a marketing agency for your restaurant, hotel or agroturismo in Mallorca, with questions for the first meeting.",
+               "h1": "How to choose a marketing agency for restaurants and hotels in Mallorca",
+               "cover": "maar-studio-oficina", "cover_alt": "Moodboard and content planning at the Maar Studio Creativo studio",
+               "faqs": [("How much does a marketing agency for a restaurant in Mallorca cost?", f"It depends on the services. As a guide, at Maar Studio Creativo social media management starts at €{P_REDES} a month and Meta Ads or Google Ads management at €{P_ADS} a month, plus ad spend. Always ask for a fixed quote in writing."),
+                        ("Is a specialist hospitality agency better than a generalist one?", "For a restaurant or a hotel, a specialist usually gets the business faster: how bookings are decided, how much reviews and OTAs weigh, and the rhythm of the seasons. What matters is that they can show it with real work."),
+                        ("What should restaurant or hotel marketing include?", "At the very least, original content, social media, a well-kept Google Business Profile and a clear website. Depending on the business, also online advertising, newsletters, influencers and press.")]},
+              {'path': '/blog/hoteles-mallorca-temporada-baja/', 'file': 'hoteles-mallorca-temporada-baja', 'date': '2026-12-07', 'category': 'Hotels and agroturismos', 'title': 'Hotels in Mallorca in low season: how to fill your rooms | Maar Studio', 'description': 'A guide from a marketing agency specialised in hotels in Mallorca: how to fill your hotel or agroturismo in the low season and get more direct bookings.', 'h1': 'How to fill your hotel or agroturismo in Mallorca in the low season (and get more direct bookings)', 'cover': 'calo-des-moro-mallorca', 'cover_alt': 'Caló des Moro, a cove between cliffs in Santanyí, Mallorca', 'faqs': [('How can a hotel increase occupancy in the low season?', 'By giving travellers a concrete reason to come outside summer, creating packages with experiences instead of cutting prices, and promoting them two or three months ahead on social media, in newsletters and in ads.'), ('How can I get more direct bookings without relying on Booking?', 'With a fast website and a simple booking engine, a clear reason to book direct, a well-kept Google Business Profile and a newsletter to past guests, which is usually the most profitable direct channel.'), ('Why hire a marketing agency specialised in hotels in Mallorca?', 'Because it knows how stays on the island are decided, which markets travel in each season and which reasons work in winter, and it connects content, social media, SEO and advertising to win direct bookings.')]}],
 }
 
 
