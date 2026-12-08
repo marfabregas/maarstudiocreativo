@@ -477,8 +477,8 @@ CASE_STORY = {
     },
     "burc": {
         "challenge": "Una feina concentrada en la temporada d'estiu, quan la competència per l'atenció és més gran. El repte era guanyar visibilitat des del principi i mantenir una presència constant durant aquests mesos.",
-        "approach": "Vam crear contingut propi amb allò que millor defineix Burc: plats per compartir com les aletes de pollastre, els nachos o les gyozas, els seus entrepans i els seus còctels. Amb campanyes de Meta Ads vam dur aquest contingut a més gent i vam reforçar la seva presència digital.",
-        "did": ["Gestió de xarxes socials durant la temporada d'estiu", "Creació de contingut", "Campanyes de Meta Ads"],
+        "approach": "Vam crear contingut propi amb allò que millor defineix Burc i el vam dur a més gent amb campanyes de Meta Ads. A més, vam mantenir al dia les seves fotos i la seva fitxa de Google i vam respondre les ressenyes, per reforçar la seva presència digital.",
+        "did": ["Gestió de xarxes socials durant la temporada d'estiu", "Creació de contingut", "Campanyes de Meta Ads", "Actualització de fotos i de la fitxa de Google", "Resposta a ressenyes"],
     },
     "the-battle-of-stars": {
         "challenge": "Un torneig de golf solidari amb cares molt conegudes de l'esport, com Rafa Nadal o Luis Milla, i una causa al darrere: la lluita contra l'ELA i l'esclerosi múltiple. El repte era que el que passava al camp arribàs molt més lluny i que la causa guanyàs visibilitat.",

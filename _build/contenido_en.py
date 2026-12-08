@@ -477,8 +477,8 @@ CASE_STORY = {
     },
     "burc": {
         "challenge": "Work focused on the summer season, when competition for attention is at its highest. The challenge was to gain visibility from the start and keep a steady presence throughout those months.",
-        "approach": "We created original content around what best defines Burc: sharing plates such as wings, nachos and gyozas, its sandwiches and its cocktails. Meta Ads campaigns took that content to more people and strengthened its online presence.",
-        "did": ["Social media management during the summer season", "Content creation", "Meta Ads campaigns"],
+        "approach": "We created original content around what best defines Burc and took it to more people with Meta Ads campaigns. We also kept its photos and Google Business Profile up to date and replied to reviews, to strengthen its online presence.",
+        "did": ["Social media management during the summer season", "Content creation", "Meta Ads campaigns", "Photo and Google Business Profile updates", "Replies to reviews"],
     },
     "the-battle-of-stars": {
         "challenge": "A charity golf tournament with well-known faces from sport, such as Rafa Nadal and Luis Milla, and a cause behind it: the fight against ALS and multiple sclerosis. The challenge was to take what happened on the course much further and give the cause more visibility.",
