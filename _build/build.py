@@ -84,7 +84,7 @@ PERSON_ID = SITE["url"] + "/#mar-fabregas"
 def org_schema():
     return {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
+        "@type": "LocalBusiness",
         "@id": ORG_ID,
         "name": SITE["name"],
         "url": SITE["url"] + "/",
