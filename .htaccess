@@ -13,6 +13,12 @@ RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 RewriteRule ^(_build|_interno|\.git|\.github|\.vscode)(/|$) - [F,L]
 RewriteRule ^(roadmap\.md|README\.md|\.vercelignore)$ - [F,L]
 
+# Agentes de IA que piden Markdown (Accept: text/markdown): portada en Markdown.
+# Los navegadores nunca lo piden, así que siguen recibiendo la página normal.
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteCond %{HTTP:Accept} !text/markdown\s*;\s*q=0 [NC]
+RewriteRule ^(ca/|en/)?$ /$1index.md [L]
+
 # URLs antiguas
 # /index.html y /carpeta/index.html -> /carpeta/ (solo si se pide así; no afecta a la página de índice interna)
 RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*/)?)index\.html[?\s] [NC]
@@ -35,6 +41,14 @@ Header set Cache-Control "public, max-age=2592000"
 <FilesMatch "\.(html|xml|txt)$">
 Header set Cache-Control "public, max-age=600"
 </FilesMatch>
+# La respuesta depende de la cabecera Accept; el Markdown no se guarda en ninguna caché
+<FilesMatch "^index\.(html|md)$">
+Header append Vary "Accept"
+Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+</FilesMatch>
+<FilesMatch "\.md$">
+Header set Cache-Control "private, no-store"
+</FilesMatch>
 </IfModule>
 
 <IfModule mod_deflate.c>
@@ -44,3 +58,5 @@ AddOutputFilterByType DEFLATE text/html text/css application/javascript text/pla
 AddType video/mp4 .mp4
 AddType image/webp .webp
 AddType text/plain .txt
+AddType text/markdown .md
+AddCharset utf-8 .md

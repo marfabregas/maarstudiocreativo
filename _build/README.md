@@ -13,7 +13,8 @@ Para regenerar después de un cambio (necesita Python 3 y Pillow):
 
     python3 _build/build.py
 
-Esto reescribe los `index.html` de cada página, `sitemap.xml` y `llms.txt`.
+Esto reescribe los `index.html` de cada página, `sitemap.xml`, `llms.txt` y las portadas en Markdown
+(`index.md`, `ca/index.md`, `en/index.md`), que `.htaccess` entrega solo a los agentes de IA que piden `text/markdown`.
 `_build/` e `_interno/` no se sirven en la web (bloqueados en `.htaccess`).
 
 `sitemap.xml` solo cambia la fecha (`lastmod`) de las páginas cuyo HTML ha cambiado en esa generación.

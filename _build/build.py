@@ -18,6 +18,7 @@ import contenido as C  # noqa: E402
 import contenido as C_ES  # noqa: E402
 import contenido_ca, contenido_en  # noqa: E402
 import i18n  # noqa: E402
+from markdown import page_to_md  # noqa: E402
 MODS = {"es": C_ES, "ca": contenido_ca, "en": contenido_en}
 LANG = "es"
 T = i18n.T["es"]
@@ -890,6 +891,18 @@ def build_llms():
     print("   llms.txt")
 
 
+def build_markdown():
+    """Portada de cada idioma en Markdown; .htaccess la sirve solo a quien pide text/markdown."""
+    for path in ("/", "/ca/", "/en/"):
+        folder = os.path.join(ROOT, path.strip("/"))
+        with open(os.path.join(folder, "index.html"), encoding="utf-8") as f:
+            md = page_to_md(f.read(), SITE["url"], path)
+        md += f"\n---\n\n{SITE['email']} · {SITE['phone']} · [llms.txt]({SITE['url']}/llms.txt)\n"
+        with open(os.path.join(folder, "index.md"), "w", encoding="utf-8") as f:
+            f.write(md)
+        print(f"   {path}index.md")
+
+
 if __name__ == "__main__":
     print("Generando páginas:")
     for LANG in i18n.LANGS:
@@ -911,3 +924,4 @@ if __name__ == "__main__":
     if not PREVIEW:
         build_sitemap(indexable)
         build_llms()
+        build_markdown()
