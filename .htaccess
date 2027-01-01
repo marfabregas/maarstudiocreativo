@@ -44,10 +44,11 @@ Header set Cache-Control "public, max-age=600"
 # La respuesta depende de la cabecera Accept; el Markdown no se guarda en ninguna caché
 <FilesMatch "^index\.(html|md)$">
 Header append Vary "Accept"
-Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+Header set Link "</llms.txt>; rel=describedby"
 </FilesMatch>
 <FilesMatch "\.md$">
 Header set Cache-Control "private, no-store"
+Header set Content-Type "text/markdown; charset=utf-8"
 </FilesMatch>
 </IfModule>
 
