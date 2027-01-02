@@ -4,6 +4,7 @@ La web es HTML estático. Las páginas se generan con un script de Python a part
 
 - Textos, precios y casos: `_build/contenido.py`
 - Plantillas y datos estructurados (schema): `_build/build.py`
+- Reseñas de Google de la portada: `_build/resenas.py`
 - Textos legales: `_build/legal/`
 - Estilos: `assets/css/site.css`
 - Fotos optimizadas (WebP, 800 y 1600 px): `assets/img/`

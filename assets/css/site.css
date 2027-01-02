@@ -750,3 +750,26 @@ body.menu-open{overflow:hidden}
 .project-story h2{font-size:.88rem;font-family:inherit;font-weight:400;color:var(--cocoa);margin:2.5rem 0 .6rem;letter-spacing:.02em}
 .project-story h2:first-child{margin-top:0}
 .project-meta .list{margin-top:.2rem}
+/* Portada: reseñas de Google (textos en _build/resenas.py) */
+.rev{position:relative;z-index:1;background:var(--offwhite)}
+.rev__head{display:grid;gap:2rem;margin-bottom:3rem}
+.rev__head h2{margin-bottom:0}
+.rev__score{display:flex;align-items:center;gap:1.1rem;color:var(--red);text-decoration:none}
+.rev__n{font-family:var(--serif);font-weight:200;font-size:4rem;line-height:1;letter-spacing:-.03em}
+.rev__stars{display:flex;gap:3px;margin-bottom:.3rem}.rev__stars svg{width:14px;height:14px;fill:currentColor}
+.rev__score small{display:block;font-size:.85rem;color:var(--cocoa);line-height:1.5}
+.rev__grid{display:grid;border-top:1px solid var(--line)}
+.rev__item{display:flex;flex-direction:column;padding:2rem 0;border-bottom:1px solid var(--line)}
+.rev__item blockquote{font-family:var(--serif);font-weight:300;font-size:1.4rem;line-height:1.42;color:var(--red)}
+.rev__who{margin-top:auto;padding-top:1.5rem;font-size:.95rem;line-height:1.5}
+.rev__who span{display:block;font-size:.85rem;color:var(--cocoa)}
+.rev__tr{margin-top:.9rem;font-size:.8rem;color:var(--cocoa)}
+.rev__tr summary{cursor:pointer;list-style:none;padding:.35rem 0}.rev__tr summary::-webkit-details-marker{display:none}
+.rev__tr u{text-underline-offset:3px;color:var(--red)}
+.rev__tr p{padding-top:.4rem;font-size:.95rem;line-height:1.6;color:var(--charcoal)}
+.rev__all{display:inline-block;margin-top:2rem}
+@media(min-width:900px){
+.rev__head{grid-template-columns:1fr auto;align-items:end}
+.rev__grid{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.rev__item{padding:2.25rem 2.25rem}.rev__item:first-child{padding-left:0}.rev__item:last-child{padding-right:0}.rev__item+.rev__item{border-left:1px solid var(--line)}
+}

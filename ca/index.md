@@ -132,6 +132,28 @@ Aquesta mirada de periodista és la base de l'estudi: trobar la història de cad
 
 [Coneix la Mar](https://maarstudiocreativo.com/ca/sobre-mar/) [Mar Fàbregas a LinkedIn](https://www.linkedin.com/in/marf%C3%A0bregas/)
 
+## El que diuen de nosaltres
+
+[5,0 10 ressenyes a Google](https://share.google/210k1uz6YpfDSs0L2)
+
+«Molt bona professional, amb molt de criteri i bon gust. La recomanaria sens dubte per a qualsevol feina.»
+
+### Traduïda del castellà · Veure l'original
+
+Muy buena profesional con mucho criterio y buen gusto, sin duda la recomendaría para cualquier trabajo.
+
+Joan Nicolau Santandreu Ressenya a Google
+
+«Molt bona experiència amb la Mar. Feina seriosa, bones idees i sempre disponible per resoldre dubtes. Totalment recomanable.»
+
+### Traduïda del castellà · Veure l'original
+
+Muy buena experiencia con Mar. Trabajo serio, buenas ideas y siempre disponible para resolver dudas. Totalmente recomendable.
+
+Miquel Llaneras Ressenya a Google
+
+[Veure-les totes a Google](https://share.google/210k1uz6YpfDSs0L2)
+
 ## Preguntes freqüents
 
 ### Què fa Maar Studio Creativo?

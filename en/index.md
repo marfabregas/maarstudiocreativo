@@ -132,6 +132,28 @@ That journalist's eye is at the heart of everything we do: finding the story beh
 
 [Meet Mar](https://maarstudiocreativo.com/en/about-mar/) [Mar Fàbregas on LinkedIn](https://www.linkedin.com/in/marf%C3%A0bregas/)
 
+## What people say about us
+
+[5.0 10 reviews on Google](https://share.google/210k1uz6YpfDSs0L2)
+
+“Very professional, with great judgement and good taste. I’d recommend her without hesitation for any project.”
+
+### Translated from Spanish · See original
+
+Muy buena profesional con mucho criterio y buen gusto, sin duda la recomendaría para cualquier trabajo.
+
+Joan Nicolau Santandreu Google review
+
+“A great experience working with Mar. Professional work, good ideas and always on hand to answer questions. Highly recommended.”
+
+### Translated from Spanish · See original
+
+Muy buena experiencia con Mar. Trabajo serio, buenas ideas y siempre disponible para resolver dudas. Totalmente recomendable.
+
+Miquel Llaneras Google review
+
+[See them all on Google](https://share.google/210k1uz6YpfDSs0L2)
+
 ## Frequently asked questions
 
 ### What does Maar Studio Creativo do?

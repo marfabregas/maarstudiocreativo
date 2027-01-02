@@ -132,6 +132,20 @@ Esa mirada de periodista es la base del estudio: encontrar la historia de cada n
 
 [Conoce a Mar](https://maarstudiocreativo.com/sobre-mar/) [Mar Fàbregas en LinkedIn](https://www.linkedin.com/in/marf%C3%A0bregas/)
 
+## Lo que dicen de nosotros
+
+[5,0 10 reseñas en Google](https://share.google/210k1uz6YpfDSs0L2)
+
+«Muy buena profesional con mucho criterio y buen gusto, sin duda la recomendaría para cualquier trabajo.»
+
+Joan Nicolau Santandreu Reseña en Google
+
+«Muy buena experiencia con Mar. Trabajo serio, buenas ideas y siempre disponible para resolver dudas. Totalmente recomendable.»
+
+Miquel Llaneras Reseña en Google
+
+[Ver todas en Google](https://share.google/210k1uz6YpfDSs0L2)
+
 ## Preguntas frecuentes
 
 ### ¿Qué hace Maar Studio Creativo?

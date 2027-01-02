@@ -18,6 +18,7 @@ import contenido as C  # noqa: E402
 import contenido as C_ES  # noqa: E402
 import contenido_ca, contenido_en  # noqa: E402
 import i18n  # noqa: E402
+import resenas as RS  # noqa: E402
 from markdown import page_to_md  # noqa: E402
 MODS = {"es": C_ES, "ca": contenido_ca, "en": contenido_en}
 LANG = "es"
@@ -592,6 +593,23 @@ def home_team():
 <h3 class="sub">{e(A["title"])}</h3>{A["html"]}<a class="arrow" href="/sobre-mar/">{T["about_more"]}</a> <a class="arrow" href="{SITE["linkedin"]}" rel="noopener">{T["mar_li"]}</a></div></div></div></section>'''
 
 
+def home_reviews():
+    R = RS.T[LANG]
+    star = '<svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg>'
+    items = ""
+    for r in RS.RESENAS:
+        o = r["orig"]
+        tr = "" if o == LANG else (f'<details class="rev__tr"><summary>{e(R["from"][o])} · <u>{e(R["see"])}</u></summary>'
+                                   f'<p lang="{i18n.HTML_LANG[o]}">{e(r["text"][o])}</p></details>')
+        items += (f'<figure class="rev__item"><blockquote><p>{R["quotes"][0]}{e(r["text"][LANG])}{R["quotes"][1]}</p></blockquote>{tr}'
+                  f'<figcaption class="rev__who">{e(r["name"])}<span>{e(R["source"])}</span></figcaption></figure>')
+    return f'''<section class="section rev" id="resenas"><div class="wrap">
+<div class="rev__head"><div>{label(R["label"])}<h2 class="display">{e(R["title"])}</h2></div>
+<a class="rev__score" href="{RS.FICHA}" rel="noopener"><span class="rev__n">{RS.NOTA[LANG]}</span><span><span class="rev__stars" aria-hidden="true">{star * 5}</span><small>{e(R["count"].format(n=RS.TOTAL))}</small></span></a></div>
+<div class="rev__grid">{items}</div>
+<a class="link rev__all" href="{RS.FICHA}" rel="noopener">{e(R["all"])}</a></div></section>'''
+
+
 def home_faq():
     H = C.HOME
     items = "".join(f'<details class="acc"><summary><span class="acc__n">{i:02d}</span><span class="acc__t">{e(q)}</span><i aria-hidden="true"></i></summary><p>{e(a)}</p></details>'
@@ -619,6 +637,7 @@ def build_home():
 {home_panels()}
 {home_clients()}
 {home_team()}
+{home_reviews()}
 {home_faq()}
 {cta_html()}'''
     schemas = [org_schema(), person_schema(),
